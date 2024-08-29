@@ -1,3 +1,9 @@
-[gd_scene format=3 uid="uid://crlfkk3x3qf2f"]
+[gd_scene load_steps=2 format=3 uid="uid://crlfkk3x3qf2f"]
+
+[ext_resource type="Texture2D" uid="uid://drf7cxnbb6llw" path="res://LogoCircle.png" id="1_ts36i"]
 
 [node name="Node2D" type="Node2D"]
+
+[node name="LogoCircle" type="Sprite2D" parent="."]
+position = Vector2(0, 3)
+texture = ExtResource("1_ts36i")
