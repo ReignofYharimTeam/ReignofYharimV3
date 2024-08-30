@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://co7b0cplc78er"
-path="res://.godot/imported/Player.png-3b381e068d1d74cc2895fb9be41402b0.ctex"
+uid="uid://drf7cxnbb6llw"
+path="res://.godot/imported/LogoCircle.png-2f0fa0bb3a5a2f1823ab1faca3ee1c1b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Player.png"
-dest_files=["res://.godot/imported/Player.png-3b381e068d1d74cc2895fb9be41402b0.ctex"]
+source_file="res://Textures/MiscTextures/LogoCircle.png"
+dest_files=["res://.godot/imported/LogoCircle.png-2f0fa0bb3a5a2f1823ab1faca3ee1c1b.ctex"]
 
 [params]
 

@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://tc0eouch7sy8"]
+
+[ext_resource type="Script" path="res://Scripts/PlayerCode/PlayerScript.cs" id="1_7bor8"]
+[ext_resource type="Texture2D" uid="uid://co7b0cplc78er" path="res://Textures/PlayerTextures/Player.png" id="1_nvdgw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enasi"]
+size = Vector2(13, 28)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+disable_mode = 2
+collision_mask = 65535
+platform_on_leave = 2
+script = ExtResource("1_7bor8")
+
+[node name="CoolSprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_nvdgw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 4)
+shape = SubResource("RectangleShape2D_enasi")
+
+[node name="CoyoteTimer" type="Timer" parent="."]
+process_callback = 0
+wait_time = 0.4
+one_shot = true
+
+[node name="JumpVerticalVelocityHeldTimer" type="Timer" parent="."]
+process_callback = 0
+wait_time = 0.2
+one_shot = true
+
+[connection signal="timeout" from="CoyoteTimer" to="." method="onCoyoteTimerTimeOut"]
+[connection signal="timeout" from="JumpVerticalVelocityHeldTimer" to="." method="onJumpHeldTimerTimeOut"]
