@@ -6,7 +6,9 @@ public partial class PlayerScript : CharacterBody2D
     [Export] public float frictionCoefficient = 0.8f;
     [Export] public float accelerationCoefficient = .3f;
     [Export] public float maxSpeed = 170.0f;
-    [Export] public float JumpVelocity = -170.0f;
+    [Export] public float jumpVelocity = -170.0f;
+    [Export] public float slamSpeedCoefficient = 1.5f;
+    [Export] public float slamSpeed = 250.0f;
     [Export] public bool Jumping = false;
 
     private bool coyoteTicker = false;
@@ -29,10 +31,13 @@ public partial class PlayerScript : CharacterBody2D
     {
         Vector2 velocity = Velocity;
 
-        // Add the gravity.
+        // Add the gravity
         if (!IsOnFloor())
         {
-            velocity = GameManager.CalculateGravity(velocity, GetGravity(), (float)delta);
+            if (Input.IsActionPressed("Player_SlamDown"))
+                velocity = GameManager.CalculatePlayerSlamVelocity(velocity, GetGravity(), (float)delta, slamSpeed, slamSpeedCoefficient);
+            else
+                velocity = GameManager.CalculateGravity(velocity, GetGravity(), (float)delta);
         }
 
 
@@ -61,7 +66,7 @@ public partial class PlayerScript : CharacterBody2D
 
         if (Jumping && Input.IsActionPressed("Player_Jump"))
         {
-            velocity.Y = JumpVelocity;
+            velocity.Y = jumpVelocity;
         }
 
 
