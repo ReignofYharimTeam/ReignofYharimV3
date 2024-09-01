@@ -7,11 +7,11 @@ public partial class PlayerScript : CharacterBody2D
     [Export] public float accelerationCoefficient = .3f;
     [Export] public float maxSpeed = 170.0f;
     [Export] public float jumpVelocity = -170.0f;
-    [Export] public float slamSpeedCoefficient = 1.5f;
-    [Export] public float slamSpeed = 250.0f;
+    [Export] public float slamSpeedCoefficient = 5f;
+    [Export] public float slamSpeed = 350.0f;
     [Export] public bool Jumping = false;
 
-    private bool coyoteTicker = false;
+    private bool jumpBufferTicker = false;
 
     Sprite2D label;
     Timer timer;
@@ -22,9 +22,6 @@ public partial class PlayerScript : CharacterBody2D
         label = GetNode<Sprite2D>("CoolSprite");
         timer = GetNode<Timer>("CoyoteTimer");
         jumpTimeTimer = GetNode<Timer>("JumpVerticalVelocityHeldTimer");
-        GD.Print(timer);
-        GD.Print("gamer test done :D");
-        GD.Print(label.Skew);
     }
 
     public override void _PhysicsProcess(double delta)
@@ -49,12 +46,12 @@ public partial class PlayerScript : CharacterBody2D
 
         if (Input.IsActionJustPressed("Player_Jump") && !IsOnFloor())
         {
-            coyoteTicker = true;
+            jumpBufferTicker = true;
             timer.Start();
         }
-        if (IsOnFloor() && coyoteTicker)
+        if (IsOnFloor() && jumpBufferTicker)
         {
-            coyoteTicker = false;
+            jumpBufferTicker = false;
             Jumping = true;
             jumpTimeTimer.Start();
         }
@@ -95,7 +92,7 @@ public partial class PlayerScript : CharacterBody2D
     ///////////////////////////////
     private void onCoyoteTimerTimeOut()
     {
-        coyoteTicker = false;
+        jumpBufferTicker = false;
     }
 
     private void onJumpHeldTimerTimeOut()
