@@ -1,10 +1,14 @@
 using Godot;
 using System;
 
-public static partial class GameManager
+public partial class GameManager : Node2D
 {
-    public static float TerminalVelocity = 200f;
+    public static GameManager manager;
 
+    public static PlayerScript playerScript;
+    public static CameraController cameraController;
+
+    public static float TerminalVelocity = 200f;
     public static Vector2 CalculateGravity(Vector2 currentVel, Vector2 GravityVector, float deltaTime)
     {
         return new Vector2(currentVel.X, Mathf.MoveToward(currentVel.Y, TerminalVelocity, GravityVector.Y * deltaTime));
@@ -13,5 +17,18 @@ public static partial class GameManager
     public static Vector2 CalculatePlayerSlamVelocity(Vector2 currentVel, Vector2 GravityVector, float deltaTime, float slamVel, float slamCoefficient)
     {
         return new Vector2(currentVel.X, Mathf.MoveToward(currentVel.Y, slamVel, GravityVector.Y * deltaTime * slamCoefficient));
+    }
+
+    public override void _Ready()
+    {
+        playerScript = GetNode<PlayerScript>("Player");
+        cameraController = GetNode<CameraController>("MainCamera");
+        
+        manager = this;
+    }
+
+    public override void _Process(double delta)
+    {
+        GD.Print(playerScript.Velocity);
     }
 }

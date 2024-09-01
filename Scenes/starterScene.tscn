@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=4 uid="uid://crlfkk3x3qf2f"]
+[gd_scene load_steps=6 format=4 uid="uid://crlfkk3x3qf2f"]
 
-[ext_resource type="PackedScene" uid="uid://tc0eouch7sy8" path="res://GameObjects/Player/Player.tscn" id="1_fb6dd"]
+[ext_resource type="PackedScene" uid="uid://b5a0a8iaxxm4f" path="res://GameObjects/Temp Shit (delete later)/TempPlatform.tscn" id="2_26qjo"]
 [ext_resource type="Texture2D" uid="uid://23nu3wb7kvgh" path="res://Textures/TileTextures/Grass_Sheet.png" id="2_oi07k"]
+[ext_resource type="PackedScene" uid="uid://ckmugo35slc4g" path="res://GameObjects/Systems.tscn" id="3_tgtfq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4jvb0"]
 texture = ExtResource("2_oi07k")
@@ -106,12 +107,47 @@ sources/0 = SubResource("TileSetAtlasSource_4jvb0")
 
 [node name="Node2D" type="Node2D"]
 
-[node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(3, 3)
-
-[node name="CharacterBody2D" parent="." instance=ExtResource("1_fb6dd")]
-position = Vector2(20, -37)
-
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 tile_map_data = PackedByteArray("AAD5/wIAAAAAAAAAAAD6/wIAAAAAAAAAAAD7/wIAAAAAAAAAAAD8/wIAAAAAAAAAAAD9/wIAAAAAAAAAAAD+/wIAAAAAAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAD4/wIAAAAAAAAAAAD3/wIAAAAAAAAAAAD2/wIAAAAAAAAAAAD1/wIAAAAAAAAAAAD0/wIAAAAAAAAAAAD0/wMAAAAAAAAAAAAJAAIAAAAAAAAAAAAKAAEAAAAEAAEAAAALAAAAAAAEAAEAAAAMAP//AAAEAAEAAAAKAAIAAAABAAgAAAALAAEAAAABAAgAAAAMAAAAAAABAAgAAAA=")
 tile_set = SubResource("TileSet_gp4c0")
+
+[node name="TempPlatform" parent="." instance=ExtResource("2_26qjo")]
+position = Vector2(-56, 0)
+
+[node name="TempPlatform2" parent="." instance=ExtResource("2_26qjo")]
+position = Vector2(-56, -32)
+
+[node name="TempPlatform3" parent="." instance=ExtResource("2_26qjo")]
+position = Vector2(-56, -64)
+
+[node name="TempPlatform4" parent="." instance=ExtResource("2_26qjo")]
+position = Vector2(-56, -96)
+
+[node name="TempPlatform5" parent="." instance=ExtResource("2_26qjo")]
+position = Vector2(-56, -128)
+
+[node name="TempPlatform6" parent="." instance=ExtResource("2_26qjo")]
+position = Vector2(-56, -160)
+
+[node name="TempPlatform7" parent="." instance=ExtResource("2_26qjo")]
+position = Vector2(-56, -192)
+
+[node name="TempPlatform8" parent="." instance=ExtResource("2_26qjo")]
+position = Vector2(-56, -224)
+
+[node name="TempPlatform9" parent="." instance=ExtResource("2_26qjo")]
+position = Vector2(-56, -256)
+
+[node name="TempPlatform10" parent="." instance=ExtResource("2_26qjo")]
+position = Vector2(-56, -288)
+
+[node name="TempPlatform11" parent="." instance=ExtResource("2_26qjo")]
+position = Vector2(-56, -320)
+
+[node name="TempPlatform12" parent="." instance=ExtResource("2_26qjo")]
+position = Vector2(-56, -352)
+
+[node name="TempPlatform13" parent="." instance=ExtResource("2_26qjo")]
+position = Vector2(-56, -384)
+
+[node name="Systems" parent="." instance=ExtResource("3_tgtfq")]
