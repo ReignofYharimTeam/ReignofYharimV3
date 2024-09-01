@@ -1,0 +1,12 @@
+[gd_scene load_steps=4 format=3 uid="uid://ckmugo35slc4g"]
+
+[ext_resource type="Script" path="res://Scripts/GameManager.cs" id="1_fcbhq"]
+[ext_resource type="PackedScene" uid="uid://tc0eouch7sy8" path="res://GameObjects/Player/Player.tscn" id="2_pdsoj"]
+[ext_resource type="PackedScene" uid="uid://c1ik3broq2gn4" path="res://GameObjects/Player/MainCamera.tscn" id="3_wpdiu"]
+
+[node name="Systems" type="Node2D"]
+script = ExtResource("1_fcbhq")
+
+[node name="Player" parent="." instance=ExtResource("2_pdsoj")]
+
+[node name="MainCamera" parent="." instance=ExtResource("3_wpdiu")]
