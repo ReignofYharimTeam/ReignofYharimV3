@@ -26,9 +26,4 @@ public partial class GameManager : Node2D
         
         manager = this;
     }
-
-    public override void _Process(double delta)
-    {
-        GD.Print(playerScript.Velocity);
-    }
 }
