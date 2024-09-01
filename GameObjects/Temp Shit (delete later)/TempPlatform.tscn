@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5a0a8iaxxm4f"]
+
+[ext_resource type="Texture2D" uid="uid://piwl2k1dqam4" path="res://icon.svg" id="1_kx71j"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_wvw2a"]
+a = Vector2(-24, 0)
+b = Vector2(24, 0)
+
+[node name="TempPlatform" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("SegmentShape2D_wvw2a")
+one_way_collision = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 2.5)
+scale = Vector2(0.375, 0.0625)
+texture = ExtResource("1_kx71j")
