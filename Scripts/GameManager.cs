@@ -7,6 +7,7 @@ public partial class GameManager : Node2D
 
     public static PlayerScript playerScript;
     public static CameraController cameraController;
+    public static BuffSystem buffSystem;
 
     public static float TerminalVelocity = 200f;
     public static Vector2 CalculateGravity(Vector2 currentVel, Vector2 GravityVector, float deltaTime)
@@ -23,7 +24,8 @@ public partial class GameManager : Node2D
     {
         playerScript = GetNode<PlayerScript>("Player");
         cameraController = GetNode<CameraController>("MainCamera");
-        
+        buffSystem = GetNode<BuffSystem>("BuffSystem");
+
         manager = this;
     }
 }
