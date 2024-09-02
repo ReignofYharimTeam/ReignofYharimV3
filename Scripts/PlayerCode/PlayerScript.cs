@@ -5,13 +5,20 @@ public partial class PlayerScript : CharacterBody2D
 {
     [Export] public float frictionCoefficient = 0.8f;
     [Export] public float accelerationCoefficient = .3f;
+    [Export] public float baseAccelerationCoefficient = .3f;
     [Export] public float maxSpeed = 170.0f;
+    [Export] public float baseMaxSpeed = 170.0f;
     [Export] public float jumpVelocity = -170.0f;
+    [Export] public float baseJumpVelocity = -170.0f;
     [Export] public float slamSpeedCoefficient = 5f;
     [Export] public float slamSpeed = 350.0f;
     [Export] public bool Jumping = false;
 
     private bool jumpBufferTicker = false;
+
+    public int health = 100;
+    public int baseMaxHealth = 100;
+    public int maxHealth = 100;
 
     Sprite2D label;
     Timer timer;
@@ -68,19 +75,13 @@ public partial class PlayerScript : CharacterBody2D
 
 
         // Basic bitch movement lmao
-        if (Input.IsActionPressed("Player_RightMovement") && Input.IsActionPressed("Player_LeftMovement")) { /* lmao */ }
-        else if (Input.IsActionPressed("Player_RightMovement"))
-        {
-            velocity.X = Mathf.MoveToward(Velocity.X, maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
-        }
-        else if (Input.IsActionPressed("Player_LeftMovement"))
-        {
-            velocity.X = Mathf.MoveToward(Velocity.X, -maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
-        }
-        else
-        {
+        if (Input.IsActionPressed("Player_RightMovement") && Input.IsActionPressed("Player_LeftMovement")) 
             velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
-        }
+        else if (Input.IsActionPressed("Player_RightMovement"))
+            velocity.X = Mathf.MoveToward(Velocity.X, maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
+        else if (Input.IsActionPressed("Player_LeftMovement"))
+            velocity.X = Mathf.MoveToward(Velocity.X, -maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
+        else velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
 
 
         Velocity = velocity;
