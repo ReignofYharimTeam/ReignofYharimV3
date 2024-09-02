@@ -10,7 +10,7 @@ public enum CameraType
 
 public partial class CameraController : Camera2D
 {
-    public CameraType cameraType = CameraType.FollowPlayer;
+    [Export] public CameraType cameraType = CameraType.FollowPlayer;
     public Vector2 JitterOffset = Vector2.Zero;
     public bool hitstopped = false;
     public bool hitstopJit = false;
@@ -61,6 +61,8 @@ public partial class CameraController : Camera2D
             await ToSignal(GetTree().CreateTimer(secs, true, false, true), SceneTreeTimer.SignalName.Timeout);
             Engine.TimeScale = 1;
         }
+
+        cameraType = CameraType.FollowPlayer;
     }
 
     private void jitterTimerTimeOut()
