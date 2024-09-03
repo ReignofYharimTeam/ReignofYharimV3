@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://tc0eouch7sy8"]
+[gd_scene load_steps=5 format=3 uid="uid://tc0eouch7sy8"]
 
 [ext_resource type="Script" path="res://Scripts/PlayerCode/PlayerScript.cs" id="1_7bor8"]
 [ext_resource type="Texture2D" uid="uid://co7b0cplc78er" path="res://Textures/PlayerTextures/Player.png" id="1_nvdgw"]
+[ext_resource type="PackedScene" uid="uid://dxspm5ao7d0n2" path="res://GameObjects/Boxes/Hitboxes/PlayerHitBox.tscn" id="3_mukj0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enasi"]
 size = Vector2(13, 28)
@@ -28,6 +29,10 @@ one_shot = true
 process_callback = 0
 wait_time = 0.2
 one_shot = true
+
+[node name="HitBox" parent="." instance=ExtResource("3_mukj0")]
+position = Vector2(0, 4)
+scale = Vector2(1, 3)
 
 [connection signal="timeout" from="CoyoteTimer" to="." method="onCoyoteTimerTimeOut"]
 [connection signal="timeout" from="JumpVerticalVelocityHeldTimer" to="." method="onJumpHeldTimerTimeOut"]

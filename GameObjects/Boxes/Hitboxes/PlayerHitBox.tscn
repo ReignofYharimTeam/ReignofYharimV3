@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxspm5ao7d0n2"]
+
+[ext_resource type="Script" path="res://Scripts/Boxes/Player/PlayerHitBox.cs" id="1_yx0q5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7r0es"]
+size = Vector2(8, 8)
+
+[node name="Area2D" type="Area2D"]
+collision_layer = 0
+collision_mask = 15
+script = ExtResource("1_yx0q5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_7r0es")

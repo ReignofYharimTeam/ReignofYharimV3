@@ -1,5 +1,6 @@
-[gd_scene load_steps=6 format=4 uid="uid://crlfkk3x3qf2f"]
+[gd_scene load_steps=7 format=4 uid="uid://crlfkk3x3qf2f"]
 
+[ext_resource type="Script" path="res://Scenes/StarterScene.cs" id="1_xkxli"]
 [ext_resource type="PackedScene" uid="uid://b5a0a8iaxxm4f" path="res://GameObjects/Temp Shit (delete later)/TempPlatform.tscn" id="2_26qjo"]
 [ext_resource type="Texture2D" uid="uid://23nu3wb7kvgh" path="res://Textures/TileTextures/Grass_Sheet.png" id="2_oi07k"]
 [ext_resource type="PackedScene" uid="uid://ckmugo35slc4g" path="res://GameObjects/Systems.tscn" id="3_tgtfq"]
@@ -106,6 +107,8 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_4jvb0")
 
 [node name="Node2D" type="Node2D"]
+script = ExtResource("1_xkxli")
+instantiationTest = ExtResource("2_26qjo")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 tile_map_data = PackedByteArray("AAD5/wIAAAAAAAAAAAD6/wIAAAAAAAAAAAD7/wIAAAAAAAAAAAD8/wIAAAAAAAAAAAD9/wIAAAAAAAAAAAD+/wIAAAAAAAAAAAD//wIAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAD4/wIAAAAAAAAAAAD3/wIAAAAAAAAAAAD2/wIAAAAAAAAAAAD1/wIAAAAAAAAAAAD0/wIAAAAAAAAAAAD0/wMAAAAAAAAAAAAJAAIAAAAAAAAAAAAKAAEAAAAEAAEAAAALAAAAAAAEAAEAAAAMAP//AAAEAAEAAAAKAAIAAAABAAgAAAALAAEAAAABAAgAAAAMAAAAAAABAAgAAAA=")
