@@ -19,8 +19,14 @@ public partial class PlayerHitBox : Area2D
             if (ProjHurtBox != null)
             {
                 if (ProjHurtBox.parentProj.IsInsideTree())
+                {
                     ProjHurtBox.parentProj.ParentNPC.DamagePlayer(ProjHurtBox.parentProj.KnockbackX, ProjHurtBox.parentProj.KnockbackY, ProjHurtBox.parentProj.KnockbackYJump,
                         ProjHurtBox.parentProj.damage, false);
+
+                    ProjHurtBox.parentProj.OnPlayerHit();
+
+                    ProjHurtBox.QueueFree();
+                }
             }
 
             NPCHurtBox? NpcHurtBox = collided.GetNodeOrNull<NPCHurtBox>(".");

@@ -5,9 +5,6 @@ using System.Diagnostics;
 public partial class ProjectileBase : Node2D
 {
     [Export] public float speed = 200f;
-    [Export] public bool canCollideWithWalls = true;
-    [Export] public bool pierces = false;
-    [Export] public Sprite2D Renderer;
 
     public static readonly float MAXIMUM_DISTANCE_TIL_DELETION_QUEUE = 30f;
 
