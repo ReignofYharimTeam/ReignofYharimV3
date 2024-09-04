@@ -13,7 +13,7 @@ public partial class PlayerScript : CharacterBody2D
     [Export] public float slamSpeedCoefficient = 5f;
     [Export] public float slamSpeed = 350.0f;
     [Export] public bool Jumping = false;
-
+    
     private bool jumpBufferTicker = false;
 
     public int health = 100;
@@ -23,6 +23,20 @@ public partial class PlayerScript : CharacterBody2D
     Sprite2D label;
     Timer timer;
     Timer jumpTimeTimer;
+
+    public void Damage(int damage)
+    {
+        health = Mathf.FloorToInt(health - (damage * (1/GameManager.buffSystem.GENERIC_damageReductionMultiplierPercentage)));
+        if (health <= 0)
+        {
+            OnPlayerDeath();
+        }
+    }
+
+    public void OnPlayerDeath()
+    {
+        // TODO: this
+    }
 
     public override void _Ready()
     {
@@ -88,9 +102,7 @@ public partial class PlayerScript : CharacterBody2D
         MoveAndSlide();
     }
 
-    ///////////////////////////////
-    ////*--TIMER CONNECTIONS--*////
-    ///////////////////////////////
+
     private void onCoyoteTimerTimeOut()
     {
         jumpBufferTicker = false;
