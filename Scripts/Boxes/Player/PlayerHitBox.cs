@@ -4,17 +4,32 @@ using System;
 
 public partial class PlayerHitBox : Area2D
 {
-	public override void _Ready()
-	{
-	}
+    [Export] float knockBackX;
+    [Export] float knockBackY;
+    [Export] float knockBackYJump;
 
     public override void _PhysicsProcess(double delta)
     {
-        Array<Node2D> collisions = GetOverlappingBodies();
+        Array<Area2D> collisions = GetOverlappingAreas();
 
         foreach (var collided in collisions)
         {
-            // TODO: Collision detection and damage player
+            EnemyProjectileHurtBox? ProjHurtBox = collided.GetNodeOrNull<EnemyProjectileHurtBox>(".");
+
+            if (ProjHurtBox != null)
+            {
+                if (ProjHurtBox.parentProj.IsInsideTree())
+                    ProjHurtBox.parentProj.ParentNPC.DamagePlayer(ProjHurtBox.parentProj.KnockbackX, ProjHurtBox.parentProj.KnockbackY, ProjHurtBox.parentProj.KnockbackYJump,
+                        ProjHurtBox.parentProj.damage, false);
+            }
+
+            NPCHurtBox? NpcHurtBox = collided.GetNodeOrNull<NPCHurtBox>(".");
+
+            if (NpcHurtBox != null)
+            {
+                if (ProjHurtBox.parentProj.IsInsideTree())
+                    NpcHurtBox.ParentNPC.DamagePlayer(knockBackX, knockBackY, knockBackYJump, NpcHurtBox.ParentNPC.ContactDamage, true);
+            }
         }
     }
 }

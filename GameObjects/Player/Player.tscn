@@ -30,9 +30,9 @@ process_callback = 0
 wait_time = 0.2
 one_shot = true
 
-[node name="HitBox" parent="." instance=ExtResource("3_mukj0")]
+[node name="PlayerHitBox" parent="." instance=ExtResource("3_mukj0")]
 position = Vector2(0.5, 4)
-scale = Vector2(0.9, 3)
+scale = Vector2(0.7, 2.4)
 
 [connection signal="timeout" from="CoyoteTimer" to="." method="onCoyoteTimerTimeOut"]
 [connection signal="timeout" from="JumpVerticalVelocityHeldTimer" to="." method="onJumpHeldTimerTimeOut"]
