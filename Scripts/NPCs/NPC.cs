@@ -1,0 +1,103 @@
+using Godot;
+using System;
+
+public partial class NPCs : CharacterBody2D
+{
+    [Export] public int MaxHealth = 100;
+    [Export] public int ContactDamage = 2;
+    [Export] public bool CanContactDamage = false;
+    [Export] public bool DiesInWater = true; // TODO: ADD WATER
+    [Export] public bool Invulnerable = true;
+    [Export] public bool CanDamage = true;
+    [Export] public bool TakesKnockback = false;
+
+    [Export] public bool GravityEnabled = true;
+    [Export] public float GravityMultiplier = 1f;
+    [Export] public float TerminalVelocity = GameManager.TerminalVelocity;
+
+    public int health;
+    public bool parryable = false;
+
+
+    public bool iFrameImmune { get; private set; } = false;
+    public bool damageIFrame { get; private set; } = false;
+
+    public virtual void AIStart() {/*...*/ }
+    public virtual void AI(float DeltaTime) { /*...*/ }
+    public virtual void Parried() {/*...*/ }
+    public virtual void Damaged() {/*...*/ }
+    public virtual void Killed() {/*...*/ }
+    public virtual void DamageDealt() {/*...*/ }
+
+
+    public override void _Ready()
+    {
+        health = MaxHealth;
+
+        AIStart();
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        Vector2 velocity = Velocity;
+
+        if (!IsOnFloor() && GravityEnabled)
+        {
+            velocity = GameManager.CalculateGravity(velocity, GetGravity() * GravityMultiplier, (float)delta, TerminalVelocity);
+        }
+
+        AI((float)delta);
+
+        Velocity = velocity;
+    }
+
+    public async void DoAfterPhysicsTime(float time, Action FUNC)
+    {
+        await ToSignal(GetTree().CreateTimer(time, true, true, false), SceneTreeTimer.SignalName.Timeout);
+        FUNC();
+    }
+
+    public void DamagePlayer(float XKnockback, float YKnockback, float YKnockbackJumpUp, int damage)
+    {
+        if (CanDamage && !damageIFrame)
+        {
+            damageIFrame = true;
+            GameManager.playerScript.Damage(damage);
+            Vector2 knockback = (GameManager.playerScript.Position - Position).Normalized();
+            if (knockback.X >= 0) knockback.X = 1;
+            else knockback.X = -1;
+
+            GameManager.playerScript.Velocity = new Vector2(knockback.X * XKnockback, knockback.Y * YKnockback + YKnockbackJumpUp);
+
+            DamageDealt();
+
+            DoAfterPhysicsTime(GameManager.PlayerIFrameTime, () =>
+            {
+                damageIFrame = false;
+            });
+        }
+    }
+
+    public void Damage(float XKnockback, float YKnockback, float YKnockbackJumpUp, int damage, bool crit)
+    {
+        if (!Invulnerable && !iFrameImmune)
+        {
+            iFrameImmune = true;
+
+            health -= damage;
+
+            if (TakesKnockback)
+            {
+                Vector2 knockback = (Position - GameManager.playerScript.Position).Normalized();
+                Velocity = new Vector2(knockback.X * XKnockback, knockback.Y * YKnockback + YKnockbackJumpUp);
+            }
+
+            Damaged();
+
+            DoAfterPhysicsTime(GameManager.EnemyIFrameTime, () =>
+            {
+                iFrameImmune = false;
+            });
+        }
+    }
+}
