@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class NPCs : CharacterBody2D
+public partial class NPC : CharacterBody2D
 {
     [Export] public int MaxHealth = 100;
     [Export] public int ContactDamage = 2;
@@ -57,24 +57,27 @@ public partial class NPCs : CharacterBody2D
         FUNC();
     }
 
-    public void DamagePlayer(float XKnockback, float YKnockback, float YKnockbackJumpUp, int damage)
+    public void DamagePlayer(float XKnockback, float YKnockback, float YKnockbackJumpUp, int damage, bool isContactDamage = true)
     {
         if (CanDamage && !damageIFrame)
         {
-            damageIFrame = true;
-            GameManager.playerScript.Damage(damage);
-            Vector2 knockback = (GameManager.playerScript.Position - Position).Normalized();
-            if (knockback.X >= 0) knockback.X = 1;
-            else knockback.X = -1;
-
-            GameManager.playerScript.Velocity = new Vector2(knockback.X * XKnockback, knockback.Y * YKnockback + YKnockbackJumpUp);
-
-            DamageDealt();
-
-            DoAfterPhysicsTime(GameManager.PlayerIFrameTime, () =>
+            if (isContactDamage == CanContactDamage)
             {
-                damageIFrame = false;
-            });
+                damageIFrame = true;
+                GameManager.playerScript.Damage(damage);
+                Vector2 knockback = (GameManager.playerScript.Position - Position).Normalized();
+                if (knockback.X >= 0) knockback.X = 1;
+                else knockback.X = -1;
+
+                GameManager.playerScript.Velocity = new Vector2(knockback.X * XKnockback, knockback.Y * YKnockback + YKnockbackJumpUp);
+
+                DamageDealt();
+
+                DoAfterPhysicsTime(GameManager.PlayerIFrameTime, () =>
+                {
+                    damageIFrame = false;
+                });
+            }
         }
     }
 
