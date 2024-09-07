@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://ckmugo35slc4g"]
+[gd_scene load_steps=7 format=3 uid="uid://du7w2ysm6fpiy"]
 
 [ext_resource type="Script" path="res://Scripts/GameManager.cs" id="1_fcbhq"]
 [ext_resource type="Texture2D" uid="uid://clwg7pnvfe7yq" path="res://Textures/PlayerTextures/ISlot.png" id="2_n1uvp"]
