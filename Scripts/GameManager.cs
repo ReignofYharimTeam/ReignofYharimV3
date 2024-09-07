@@ -3,6 +3,9 @@ using System;
 
 public partial class GameManager : Node2D
 {
+    [Export] public Texture2D UnselectedSlot;
+    [Export] public Texture2D SelectedSlot;
+
     public static GameManager manager;
 
     public static PlayerScript playerScript;
