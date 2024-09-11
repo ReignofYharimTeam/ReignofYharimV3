@@ -1,68 +1,304 @@
-[gd_scene load_steps=6 format=3 uid="uid://tk53bql4t0yb"]
+[gd_scene load_steps=19 format=3 uid="uid://tk53bql4t0yb"]
 
 [ext_resource type="Script" path="res://Scripts/GUIs/PlayerGUI.cs" id="1_6f0f7"]
-[ext_resource type="Texture2D" uid="uid://6ybaheq17jdx" path="res://Textures/PlayerTextures/HealthBarBackgound.png" id="1_er564"]
-[ext_resource type="Texture2D" uid="uid://b64jloxuof3qi" path="res://Textures/PlayerTextures/HealthBarProgressBar.png" id="2_2qcka"]
-[ext_resource type="Script" path="res://Scripts/GUIs/HealthBar.cs" id="3_so6dp"]
-[ext_resource type="PackedScene" uid="uid://ck1qca8r8liaw" path="res://GameObjects/GUI/ItemSlot.tscn" id="4_eqib1"]
+[ext_resource type="Texture2D" uid="uid://dgy103hcwuf2x" path="res://Textures/PlayerTextures/PlayerUI/InventoryBottom.png" id="2_b7efn"]
+[ext_resource type="Texture2D" uid="uid://ohgapy6weapo" path="res://Textures/PlayerTextures/PlayerUI/InventoryTopUnselected.png" id="3_3syv8"]
+[ext_resource type="Texture2D" uid="uid://dn842ad7sgkik" path="res://Textures/PlayerTextures/PlayerUI/HealthUnderlay.png" id="4_owlbk"]
+[ext_resource type="Texture2D" uid="uid://w0jqp1raisek" path="res://Textures/PlayerTextures/PlayerUI/HealthOverlay.png" id="5_7pwd1"]
+[ext_resource type="Texture2D" uid="uid://c18g1wlb72u5d" path="res://Textures/PlayerTextures/PlayerUI/Heart.png" id="6_xn05r"]
+[ext_resource type="Shader" path="res://Shaders/GUI/HeartOverlay/HeartOverlay.gdshader" id="7_hx6yg"]
+[ext_resource type="Texture2D" uid="uid://b3ghq8on0x04x" path="res://Textures/PlayerTextures/PlayerUI/ManaUnderlay.png" id="7_jgt1y"]
+[ext_resource type="Texture2D" uid="uid://cjb1fcqmgo2cd" path="res://Textures/PlayerTextures/PlayerUI/ManaOverlay.png" id="8_6khx5"]
+[ext_resource type="Texture2D" uid="uid://dsu0pnettdtol" path="res://Textures/PlayerTextures/PlayerUI/HeartCrack.png" id="8_wy7fn"]
+[ext_resource type="Texture2D" uid="uid://d3g4r87lxqdh3" path="res://Textures/PlayerTextures/PlayerUI/ManaStar.png" id="9_en06i"]
 
-[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("MeleeSlot", "RangedSlot", "MagicSlot", "HealthBar")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4d6k"]
+shader = ExtResource("7_hx6yg")
+shader_parameter/AlphaChannelMultiplier = 0.0
+
+[sub_resource type="Animation" id="Animation_gwumf"]
+resource_name = "HeartMotion"
+length = 5.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0872665, -0.0872665]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(576, 0), Vector2(576, -2), Vector2(576, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_v0wt3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0872665]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(576, -2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8enpf"]
+_data = {
+"HeartMotion": SubResource("Animation_gwumf"),
+"RESET": SubResource("Animation_v0wt3")
+}
+
+[sub_resource type="Animation" id="Animation_tpbvx"]
+resource_name = "ManaMotion"
+length = 6.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.0872665, 0.0872665]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3, 6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-17, 2), Vector2(-17, 0), Vector2(-17, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_f3dt4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-17, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nn58s"]
+_data = {
+"ManaMotion": SubResource("Animation_tpbvx"),
+"RESET": SubResource("Animation_f3dt4")
+}
+
+[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar")]
 layer = 2
 follow_viewport_enabled = true
 script = ExtResource("1_6f0f7")
-MeleeSlot = NodePath("Control/MarginContainer/VBoxContainer/HBoxContainer/ItemSlot")
-RangedSlot = NodePath("Control/MarginContainer/VBoxContainer/HBoxContainer/ItemSlot2")
-MagicSlot = NodePath("Control/MarginContainer/VBoxContainer/HBoxContainer/ItemSlot3")
-HealthBar = NodePath("Control/MarginContainer/VBoxContainer/HealthBar")
+HealthBar = NodePath("Control/MarginContainer/VBoxContainer/Health/HealthBar")
+ManaBar = NodePath("Control/MarginContainer/VBoxContainer/Mana/ManaBar")
+HeartOverlay = NodePath("Control/MarginContainer/VBoxContainer/Health/HealthHeart/HealthHeartCracks")
+Heart = NodePath("Control/MarginContainer/VBoxContainer/Health/HealthHeart")
+HeartPlayer = NodePath("Control/MarginContainer/VBoxContainer/Health/HealthHeart/HeartMotion")
+ManaPlayer = NodePath("Control/MarginContainer/VBoxContainer/Mana/ManaStar/ManaMotion")
+Hotbar = NodePath("Control/MarginContainer/Inventory/HotbarSelect")
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -1440.0
-offset_bottom = -810.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(4, 4)
+scale = Vector2(3, 3)
 
 [node name="MarginContainer" type="MarginContainer" parent="Control"]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = -1
+anchor_right = 0.333
+anchor_bottom = 0.333
+offset_right = 0.640015
+offset_bottom = 0.359985
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+
+[node name="Inventory" type="Control" parent="Control/MarginContainer"]
+layout_mode = 2
+
+[node name="HotbarUnderlay" type="TextureRect" parent="Control/MarginContainer/Inventory"]
+layout_mode = 2
+offset_right = 96.0
+offset_bottom = 27.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("2_b7efn")
+stretch_mode = 4
+
+[node name="HotbarSelect" type="TextureRect" parent="Control/MarginContainer/Inventory"]
+layout_mode = 2
+offset_right = 96.0
+offset_bottom = 27.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("3_3syv8")
+stretch_mode = 4
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer"]
 layout_mode = 2
+theme_override_constants/separation = 30
 
-[node name="HealthBar" type="TextureProgressBar" parent="Control/MarginContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 2
-size_flags_stretch_ratio = 0.0
-value = 100.0
-texture_under = ExtResource("1_er564")
-texture_progress = ExtResource("2_2qcka")
-script = ExtResource("3_so6dp")
-metadata/_edit_use_anchors_ = true
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 4
-theme_override_constants/separation = 2
-
-[node name="ItemSlot" parent="Control/MarginContainer/VBoxContainer/HBoxContainer" instance=ExtResource("4_eqib1")]
+[node name="Health" type="Control" parent="Control/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="ItemSlot2" parent="Control/MarginContainer/VBoxContainer/HBoxContainer" instance=ExtResource("4_eqib1")]
-layout_mode = 2
+[node name="HealthBar" type="TextureProgressBar" parent="Control/MarginContainer/VBoxContainer/Health"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+value = 39.0
+fill_mode = 1
+stretch_margin_left = 2
+stretch_margin_right = 2
+texture_under = ExtResource("4_owlbk")
+texture_over = ExtResource("4_owlbk")
+texture_progress = ExtResource("5_7pwd1")
+texture_progress_offset = Vector2(8, 3)
 
-[node name="ItemSlot3" parent="Control/MarginContainer/VBoxContainer/HBoxContainer" instance=ExtResource("4_eqib1")]
+[node name="HealthHeart" type="TextureRect" parent="Control/MarginContainer/VBoxContainer/Health"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = 25.0
+grow_horizontal = 0
+rotation = 0.0872665
+pivot_offset = Vector2(13.5, 13.5)
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture = ExtResource("6_xn05r")
+stretch_mode = 5
+
+[node name="HealthHeartCracks" type="TextureRect" parent="Control/MarginContainer/VBoxContainer/Health/HealthHeart"]
+material = SubResource("ShaderMaterial_g4d6k")
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -27.0
+offset_bottom = 27.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture = ExtResource("8_wy7fn")
+stretch_mode = 5
+
+[node name="HeatBeat" type="Timer" parent="Control/MarginContainer/VBoxContainer/Health/HealthHeart"]
+wait_time = 0.5
+autostart = true
+
+[node name="HeartMotion" type="AnimationPlayer" parent="Control/MarginContainer/VBoxContainer/Health/HealthHeart"]
+libraries = {
+"": SubResource("AnimationLibrary_8enpf")
+}
+
+[node name="Mana" type="Control" parent="Control/MarginContainer/VBoxContainer"]
 layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="ManaBar" type="TextureProgressBar" parent="Control/MarginContainer/VBoxContainer/Mana"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+value = 52.0
+fill_mode = 1
+stretch_margin_left = 2
+stretch_margin_right = 2
+texture_under = ExtResource("7_jgt1y")
+texture_over = ExtResource("7_jgt1y")
+texture_progress = ExtResource("8_6khx5")
+texture_progress_offset = Vector2(8, 3)
+tint_progress = Color(0.357571, 0.468953, 0.843972, 1)
+
+[node name="ManaStar" type="TextureRect" parent="Control/MarginContainer/VBoxContainer/Mana"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -17.0
+offset_right = 7.0
+offset_bottom = 22.0
+grow_horizontal = 0
+pivot_offset = Vector2(12, 11)
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture = ExtResource("9_en06i")
+stretch_mode = 5
+
+[node name="ManaMotion" type="AnimationPlayer" parent="Control/MarginContainer/VBoxContainer/Mana/ManaStar"]
+libraries = {
+"": SubResource("AnimationLibrary_nn58s")
+}
+
+[connection signal="timeout" from="Control/MarginContainer/VBoxContainer/Health/HealthHeart/HeatBeat" to="." method="HeartBeat"]

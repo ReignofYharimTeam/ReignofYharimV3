@@ -4,7 +4,9 @@ using System;
 public partial class GameManager : Node2D
 {
     [Export] public Texture2D UnselectedSlot;
-    [Export] public Texture2D SelectedSlot;
+    [Export] public Texture2D MeleeSelectedSlot;
+    [Export] public Texture2D RangeSelectedSlot;
+    [Export] public Texture2D MagicSelectedSlot;
 
     public static GameManager manager;
 
@@ -16,6 +18,7 @@ public partial class GameManager : Node2D
     public static float PlayerIFrameTime = 1f;
 
     public static float TerminalVelocity = 200f;
+
     public static Vector2 CalculateGravity(Vector2 currentVel, Vector2 GravityVector, float deltaTime, float? TerminalVel = null)
     {
         if (TerminalVel.HasValue) 
@@ -33,6 +36,8 @@ public partial class GameManager : Node2D
         playerScript = GetNode<PlayerScript>("Player");
         cameraController = GetNode<CameraController>("MainCamera");
         buffSystem = GetNode<BuffSystem>("BuffSystem");
+
+        cameraController.MakeCurrent();
 
         manager = this;
     }

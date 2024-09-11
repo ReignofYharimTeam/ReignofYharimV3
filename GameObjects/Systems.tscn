@@ -1,19 +1,29 @@
-[gd_scene load_steps=7 format=3 uid="uid://du7w2ysm6fpiy"]
+[gd_scene load_steps=10 format=3 uid="uid://du7w2ysm6fpiy"]
 
 [ext_resource type="Script" path="res://Scripts/GameManager.cs" id="1_fcbhq"]
 [ext_resource type="Texture2D" uid="uid://clwg7pnvfe7yq" path="res://Textures/PlayerTextures/ISlot.png" id="2_n1uvp"]
 [ext_resource type="PackedScene" uid="uid://tc0eouch7sy8" path="res://GameObjects/Player/Player.tscn" id="2_pdsoj"]
-[ext_resource type="Texture2D" uid="uid://1dwpeaw58ecl" path="res://Textures/PlayerTextures/ISlotSelected.png" id="3_mltfh"]
+[ext_resource type="Texture2D" uid="uid://b4p7tfo25vjhr" path="res://Textures/PlayerTextures/PlayerUI/InventoryTopMeleeSelected.png" id="3_qgec8"]
 [ext_resource type="PackedScene" uid="uid://c1ik3broq2gn4" path="res://GameObjects/Player/MainCamera.tscn" id="3_wpdiu"]
+[ext_resource type="Texture2D" uid="uid://6418ade4nc5" path="res://Textures/PlayerTextures/PlayerUI/InventoryTopRangedSelected.png" id="4_ejkwc"]
 [ext_resource type="PackedScene" uid="uid://b6fyf5nnuvx5b" path="res://GameObjects/Buffs/BuffSystem.tscn" id="4_icl10"]
+[ext_resource type="Texture2D" uid="uid://bi7slo6t8gnue" path="res://Textures/PlayerTextures/PlayerUI/InventoryTopMagicSelected.png" id="5_3mlv6"]
+[ext_resource type="PackedScene" uid="uid://tk53bql4t0yb" path="res://GameObjects/GUI/PlayerGUI.tscn" id="6_br7sj"]
 
 [node name="Systems" type="Node2D"]
 script = ExtResource("1_fcbhq")
 UnselectedSlot = ExtResource("2_n1uvp")
-SelectedSlot = ExtResource("3_mltfh")
+MeleeSelectedSlot = ExtResource("3_qgec8")
+RangeSelectedSlot = ExtResource("4_ejkwc")
+MagicSelectedSlot = ExtResource("5_3mlv6")
 
 [node name="Player" parent="." instance=ExtResource("2_pdsoj")]
 
 [node name="MainCamera" parent="." instance=ExtResource("3_wpdiu")]
+process_callback = 0
+position_smoothing_speed = 25.0
 
 [node name="BuffSystem" parent="." instance=ExtResource("4_icl10")]
+
+[node name="PlayerGUI" parent="." instance=ExtResource("6_br7sj")]
+follow_viewport_enabled = false
