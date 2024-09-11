@@ -20,6 +20,10 @@ public partial class PlayerScript : CharacterBody2D
     public int baseMaxHealth = 100;
     public int maxHealth = 100;
 
+    public int mana = 100;
+    public int baseMaxMana = 100;
+    public int maxMana = 100;
+
     Sprite2D label;
     Timer timer;
     Timer jumpTimeTimer;
@@ -90,12 +94,12 @@ public partial class PlayerScript : CharacterBody2D
 
         // Basic bitch movement lmao
         if (Input.IsActionPressed("Player_RightMovement") && Input.IsActionPressed("Player_LeftMovement")) 
-            velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
+            velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
         else if (Input.IsActionPressed("Player_RightMovement"))
-            velocity.X = Mathf.MoveToward(Velocity.X, maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
+            velocity.X = Mathf.MoveToward(velocity.X, maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
         else if (Input.IsActionPressed("Player_LeftMovement"))
-            velocity.X = Mathf.MoveToward(Velocity.X, -maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
-        else velocity.X = Mathf.MoveToward(Velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
+            velocity.X = Mathf.MoveToward(velocity.X, -maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
+        else velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
 
 
         Velocity = velocity;
