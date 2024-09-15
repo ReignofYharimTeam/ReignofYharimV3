@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://tk53bql4t0yb"]
+[gd_scene load_steps=32 format=3 uid="uid://tk53bql4t0yb"]
 
 [ext_resource type="Script" path="res://Scripts/GUIs/PlayerGUI.cs" id="1_6f0f7"]
 [ext_resource type="Texture2D" uid="uid://dgy103hcwuf2x" path="res://Textures/PlayerTextures/PlayerUI/InventoryBottom.png" id="2_b7efn"]
@@ -11,6 +11,19 @@
 [ext_resource type="Texture2D" uid="uid://cjb1fcqmgo2cd" path="res://Textures/PlayerTextures/PlayerUI/ManaOverlay.png" id="8_6khx5"]
 [ext_resource type="Texture2D" uid="uid://dsu0pnettdtol" path="res://Textures/PlayerTextures/PlayerUI/HeartCrack.png" id="8_wy7fn"]
 [ext_resource type="Texture2D" uid="uid://d3g4r87lxqdh3" path="res://Textures/PlayerTextures/PlayerUI/ManaStar.png" id="9_en06i"]
+[ext_resource type="Texture2D" uid="uid://da17uk8h32em5" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/NineTileInventoryBackground.png" id="12_u8wdm"]
+[ext_resource type="Texture2D" uid="uid://bafjtjy3y4m8l" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/EquipmentTabUnselected.png" id="13_dbul4"]
+[ext_resource type="Texture2D" uid="uid://dpujrabht4r2c" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/NineTileSideTabBackground.png" id="13_dnyqr"]
+[ext_resource type="Texture2D" uid="uid://bo8ksdchlo6y0" path="res://Textures/MiscTextures/White.png" id="13_hacgd"]
+[ext_resource type="Texture2D" uid="uid://dc4wp36y2y8qr" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/EquipmentTabSelected.png" id="14_e6u13"]
+[ext_resource type="Texture2D" uid="uid://bb5bqx4wbu0ux" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/InventoryTabUnselected.png" id="15_t7d3r"]
+[ext_resource type="Texture2D" uid="uid://bgrutycgls8i3" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/InventoryTabSelected.png" id="16_4hbq3"]
+[ext_resource type="Texture2D" uid="uid://dep2jk05msu0u" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/MaterialUnselected.png" id="18_ws22h"]
+[ext_resource type="Texture2D" uid="uid://8onyyikacaow" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/MaterialSelected.png" id="19_cqpwb"]
+[ext_resource type="Texture2D" uid="uid://bgxid6oqesh08" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/IngredientUnselected.png" id="20_k4ykw"]
+[ext_resource type="Texture2D" uid="uid://c3iawd2rql6e7" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/IngredientSelected.png" id="21_ctma5"]
+[ext_resource type="Texture2D" uid="uid://bi0cdhi4e3wdg" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/KeyItemUnselected.png" id="22_kalqy"]
+[ext_resource type="Texture2D" uid="uid://c31f83ubq4cv0" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/KeyItemSelected.png" id="23_5xh8e"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4d6k"]
 shader = ExtResource("7_hx6yg")
@@ -140,19 +153,20 @@ _data = {
 "RESET": SubResource("Animation_f3dt4")
 }
 
-[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar")]
+[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "InventoryUI")]
 layer = 2
 follow_viewport_enabled = true
 script = ExtResource("1_6f0f7")
-HealthBar = NodePath("Control/MarginContainer/VBoxContainer/Health/HealthBar")
-ManaBar = NodePath("Control/MarginContainer/VBoxContainer/Mana/ManaBar")
-HeartOverlay = NodePath("Control/MarginContainer/VBoxContainer/Health/HealthHeart/HealthHeartCracks")
-Heart = NodePath("Control/MarginContainer/VBoxContainer/Health/HealthHeart")
-HeartPlayer = NodePath("Control/MarginContainer/VBoxContainer/Health/HealthHeart/HeartMotion")
-ManaPlayer = NodePath("Control/MarginContainer/VBoxContainer/Mana/ManaStar/ManaMotion")
-Hotbar = NodePath("Control/MarginContainer/Inventory/HotbarSelect")
+HealthBar = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthBar")
+ManaBar = NodePath("OverUI/MarginContainer/VBoxContainer/Mana/ManaBar")
+HeartOverlay = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HealthHeartCracks")
+Heart = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthHeart")
+HeartPlayer = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HeartMotion")
+ManaPlayer = NodePath("OverUI/MarginContainer/VBoxContainer/Mana/ManaStar/ManaMotion")
+Hotbar = NodePath("OverUI/MarginContainer/Inventory/HotbarSelect")
+InventoryUI = NodePath("InventoryUI")
 
-[node name="Control" type="Control" parent="."]
+[node name="OverUI" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -161,7 +175,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(3, 3)
 
-[node name="MarginContainer" type="MarginContainer" parent="Control"]
+[node name="MarginContainer" type="MarginContainer" parent="OverUI"]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.333
@@ -174,10 +188,10 @@ theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 
-[node name="Inventory" type="Control" parent="Control/MarginContainer"]
+[node name="Inventory" type="Control" parent="OverUI/MarginContainer"]
 layout_mode = 2
 
-[node name="HotbarUnderlay" type="TextureRect" parent="Control/MarginContainer/Inventory"]
+[node name="HotbarUnderlay" type="TextureRect" parent="OverUI/MarginContainer/Inventory"]
 layout_mode = 2
 offset_right = 96.0
 offset_bottom = 27.0
@@ -186,7 +200,7 @@ size_flags_vertical = 0
 texture = ExtResource("2_b7efn")
 stretch_mode = 4
 
-[node name="HotbarSelect" type="TextureRect" parent="Control/MarginContainer/Inventory"]
+[node name="HotbarSelect" type="TextureRect" parent="OverUI/MarginContainer/Inventory"]
 layout_mode = 2
 offset_right = 96.0
 offset_bottom = 27.0
@@ -195,14 +209,14 @@ size_flags_vertical = 0
 texture = ExtResource("3_3syv8")
 stretch_mode = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="OverUI/MarginContainer"]
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="Health" type="Control" parent="Control/MarginContainer/VBoxContainer"]
+[node name="Health" type="Control" parent="OverUI/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="HealthBar" type="TextureProgressBar" parent="Control/MarginContainer/VBoxContainer/Health"]
+[node name="HealthBar" type="TextureProgressBar" parent="OverUI/MarginContainer/VBoxContainer/Health"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -219,7 +233,7 @@ texture_over = ExtResource("4_owlbk")
 texture_progress = ExtResource("5_7pwd1")
 texture_progress_offset = Vector2(8, 3)
 
-[node name="HealthHeart" type="TextureRect" parent="Control/MarginContainer/VBoxContainer/Health"]
+[node name="HealthHeart" type="TextureRect" parent="OverUI/MarginContainer/VBoxContainer/Health"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -236,7 +250,7 @@ size_flags_vertical = 0
 texture = ExtResource("6_xn05r")
 stretch_mode = 5
 
-[node name="HealthHeartCracks" type="TextureRect" parent="Control/MarginContainer/VBoxContainer/Health/HealthHeart"]
+[node name="HealthHeartCracks" type="TextureRect" parent="OverUI/MarginContainer/VBoxContainer/Health/HealthHeart"]
 material = SubResource("ShaderMaterial_g4d6k")
 layout_mode = 1
 anchors_preset = 1
@@ -250,20 +264,20 @@ size_flags_vertical = 0
 texture = ExtResource("8_wy7fn")
 stretch_mode = 5
 
-[node name="HeatBeat" type="Timer" parent="Control/MarginContainer/VBoxContainer/Health/HealthHeart"]
+[node name="HeatBeat" type="Timer" parent="OverUI/MarginContainer/VBoxContainer/Health/HealthHeart"]
 wait_time = 0.5
 autostart = true
 
-[node name="HeartMotion" type="AnimationPlayer" parent="Control/MarginContainer/VBoxContainer/Health/HealthHeart"]
+[node name="HeartMotion" type="AnimationPlayer" parent="OverUI/MarginContainer/VBoxContainer/Health/HealthHeart"]
 libraries = {
 "": SubResource("AnimationLibrary_8enpf")
 }
 
-[node name="Mana" type="Control" parent="Control/MarginContainer/VBoxContainer"]
+[node name="Mana" type="Control" parent="OverUI/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 8
 
-[node name="ManaBar" type="TextureProgressBar" parent="Control/MarginContainer/VBoxContainer/Mana"]
+[node name="ManaBar" type="TextureProgressBar" parent="OverUI/MarginContainer/VBoxContainer/Mana"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -281,7 +295,7 @@ texture_progress = ExtResource("8_6khx5")
 texture_progress_offset = Vector2(8, 3)
 tint_progress = Color(0.357571, 0.468953, 0.843972, 1)
 
-[node name="ManaStar" type="TextureRect" parent="Control/MarginContainer/VBoxContainer/Mana"]
+[node name="ManaStar" type="TextureRect" parent="OverUI/MarginContainer/VBoxContainer/Mana"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -296,9 +310,202 @@ size_flags_vertical = 0
 texture = ExtResource("9_en06i")
 stretch_mode = 5
 
-[node name="ManaMotion" type="AnimationPlayer" parent="Control/MarginContainer/VBoxContainer/Mana/ManaStar"]
+[node name="ManaMotion" type="AnimationPlayer" parent="OverUI/MarginContainer/VBoxContainer/Mana/ManaStar"]
 libraries = {
 "": SubResource("AnimationLibrary_nn58s")
 }
 
-[connection signal="timeout" from="Control/MarginContainer/VBoxContainer/Health/HealthHeart/HeatBeat" to="." method="HeartBeat"]
+[node name="InventoryUI" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1280.0
+offset_bottom = -720.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+
+[node name="TextureRect" type="TextureRect" parent="InventoryUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_hacgd")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="InventoryUI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 192.0
+offset_top = 72.0
+offset_right = -192.0
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_u8wdm")
+patch_margin_left = 5
+patch_margin_top = 7
+patch_margin_right = 5
+patch_margin_bottom = 7
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="InventoryUI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 197.0
+offset_top = 32.0
+offset_right = -197.0
+offset_bottom = -291.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_dnyqr")
+patch_margin_left = 5
+patch_margin_top = 7
+patch_margin_right = 5
+patch_margin_bottom = 7
+
+[node name="RichTextLabel" type="RichTextLabel" parent="InventoryUI/NinePatchRect2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.024
+anchor_top = 0.216
+anchor_right = 0.977
+anchor_bottom = 0.808
+offset_left = 0.0959997
+offset_top = 0.0079999
+offset_right = 546.658
+offset_bottom = 51.104
+grow_horizontal = 2
+scale = Vector2(0.3, 0.3)
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/bold_italics_font_size = 30
+theme_override_font_sizes/italics_font_size = 30
+theme_override_font_sizes/mono_font_size = 30
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+bbcode_enabled = true
+text = "[center][color=#999999]INVENTORY[/color]
+[color=#f7c316]MATERIALS[/color]"
+scroll_active = false
+tab_size = 24
+shortcut_keys_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+
+[node name="NinePatchRect3" type="NinePatchRect" parent="InventoryUI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 451.0
+offset_top = 80.0
+offset_right = -43.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_dnyqr")
+patch_margin_left = 5
+patch_margin_top = 7
+patch_margin_right = 5
+patch_margin_bottom = 7
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryUI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 149.333
+offset_top = 80.0
+offset_right = -450.667
+offset_bottom = -80.0
+alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="InventoryUI/VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("13_dbul4")
+texture_pressed = ExtResource("14_e6u13")
+
+[node name="TextureButton2" type="TextureButton" parent="InventoryUI/VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("15_t7d3r")
+texture_pressed = ExtResource("16_4hbq3")
+
+[node name="TextureButton3" type="TextureButton" parent="InventoryUI/VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("15_t7d3r")
+texture_pressed = ExtResource("16_4hbq3")
+
+[node name="TextureButton4" type="TextureButton" parent="InventoryUI/VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("15_t7d3r")
+texture_pressed = ExtResource("16_4hbq3")
+
+[node name="InventoryTab" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 600.0
+offset_top = 240.0
+offset_right = 1320.0
+offset_bottom = 840.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="InventoryTab"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.2
+offset_bottom = -47.91
+grow_horizontal = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="InventoryTab/HBoxContainer"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+action_mode = 0
+keep_pressed_outside = true
+texture_normal = ExtResource("18_ws22h")
+texture_pressed = ExtResource("19_cqpwb")
+stretch_mode = 5
+
+[node name="TextureButton2" type="TextureButton" parent="InventoryTab/HBoxContainer"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+action_mode = 0
+keep_pressed_outside = true
+texture_normal = ExtResource("20_k4ykw")
+texture_pressed = ExtResource("21_ctma5")
+stretch_mode = 5
+
+[node name="TextureButton3" type="TextureButton" parent="InventoryTab/HBoxContainer"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+action_mode = 0
+keep_pressed_outside = true
+texture_normal = ExtResource("22_kalqy")
+texture_pressed = ExtResource("23_5xh8e")
+stretch_mode = 5
+
+[node name="ScrollContainer" type="ScrollContainer" parent="InventoryTab"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.056
+anchor_top = 0.24
+anchor_right = 0.944
+anchor_bottom = 1.0
+offset_left = -0.32
+offset_right = 48.3199
+
+[node name="GridContainer" type="GridContainer" parent="InventoryTab/ScrollContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 7
+
+[connection signal="timeout" from="OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HeatBeat" to="." method="HeartBeat"]

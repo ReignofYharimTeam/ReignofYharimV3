@@ -1,5 +1,13 @@
 using Godot;
 using System;
+using System.Collections.Generic;
+
+public enum HotbarValues
+{
+    Melee,
+    Range,
+    Magic
+}
 
 public partial class GameManager : Node2D
 {
@@ -7,17 +15,23 @@ public partial class GameManager : Node2D
     [Export] public Texture2D MeleeSelectedSlot;
     [Export] public Texture2D RangeSelectedSlot;
     [Export] public Texture2D MagicSelectedSlot;
+    [Export] public PackedScene EmptyWorldItemStack;
 
     public static GameManager manager;
 
     public static PlayerScript playerScript;
     public static CameraController cameraController;
     public static BuffSystem buffSystem;
+    public static PlayerGUI playerGUI;
 
     public static float EnemyIFrameTime = 0.15f;
     public static float PlayerIFrameTime = 1f;
 
     public static float TerminalVelocity = 200f;
+
+    public static List<ItemBase> Inventory;
+
+    public static HotbarValues CurrentlySelectedHotbar;
 
     public static Vector2 CalculateGravity(Vector2 currentVel, Vector2 GravityVector, float deltaTime, float? TerminalVel = null)
     {
@@ -36,8 +50,12 @@ public partial class GameManager : Node2D
         playerScript = GetNode<PlayerScript>("Player");
         cameraController = GetNode<CameraController>("MainCamera");
         buffSystem = GetNode<BuffSystem>("BuffSystem");
-
+        playerGUI = GetNode<PlayerGUI>("PlayerGUI");
         cameraController.MakeCurrent();
+
+        Inventory = new List<ItemBase>();
+        CurrentlySelectedHotbar = HotbarValues.Melee;
+        playerGUI.Hotbar.Texture = MeleeSelectedSlot;
 
         manager = this;
     }

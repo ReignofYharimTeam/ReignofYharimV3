@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class ItemSlot : TextureRect
+public partial class ItemSlot : TextureButton
 {
 	[Export] public TextureRect ItemImgContainer;
 }

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://du7w2ysm6fpiy"]
+[gd_scene load_steps=11 format=3 uid="uid://du7w2ysm6fpiy"]
 
 [ext_resource type="Script" path="res://Scripts/GameManager.cs" id="1_fcbhq"]
 [ext_resource type="Texture2D" uid="uid://clwg7pnvfe7yq" path="res://Textures/PlayerTextures/ISlot.png" id="2_n1uvp"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://b6fyf5nnuvx5b" path="res://GameObjects/Buffs/BuffSystem.tscn" id="4_icl10"]
 [ext_resource type="Texture2D" uid="uid://bi7slo6t8gnue" path="res://Textures/PlayerTextures/PlayerUI/InventoryTopMagicSelected.png" id="5_3mlv6"]
 [ext_resource type="PackedScene" uid="uid://tk53bql4t0yb" path="res://GameObjects/GUI/PlayerGUI.tscn" id="6_br7sj"]
+[ext_resource type="PackedScene" uid="uid://ck7ydtag2t3si" path="res://GameObjects/Items/EmptyWorldItemStack.tscn" id="6_om62j"]
 
 [node name="Systems" type="Node2D"]
 script = ExtResource("1_fcbhq")
@@ -16,6 +17,7 @@ UnselectedSlot = ExtResource("2_n1uvp")
 MeleeSelectedSlot = ExtResource("3_qgec8")
 RangeSelectedSlot = ExtResource("4_ejkwc")
 MagicSelectedSlot = ExtResource("5_3mlv6")
+EmptyWorldItemStack = ExtResource("6_om62j")
 
 [node name="Player" parent="." instance=ExtResource("2_pdsoj")]
 

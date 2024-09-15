@@ -9,8 +9,8 @@ size = Vector2(13, 28)
 
 [node name="Player" type="CharacterBody2D"]
 disable_mode = 2
-collision_mask = 65535
 platform_on_leave = 2
+platform_floor_layers = 4278190081
 script = ExtResource("1_7bor8")
 
 [node name="CoolSprite" type="Sprite2D" parent="."]

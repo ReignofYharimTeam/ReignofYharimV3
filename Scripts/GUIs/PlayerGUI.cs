@@ -1,8 +1,15 @@
 using Godot;
 using System;
+using System.Security.Principal;
 
 public partial class PlayerGUI : CanvasLayer
 {
+    private readonly String EQUIPMENT_TAB_STRING = "[center][color=#f7c316]EQUIPMENT[/color]";
+    private readonly String MATERIALS_TAB_STRING = "[center][color=#999999]INVENTORY[/color]\r\n[color=#f7c316]MATERIALS[/color]";
+    private readonly String INGREDIENT_TAB_STRING = "[center][color=#999999]INVENTORY[/color]\r\n[color=#f7c316]INGREDIENTS[/color]";
+    private readonly String KEY_ITEMS_TAB_STRING = "[center][color=#999999]INVENTORY[/color]\r\n[color=#f7c316]KEY ITEMS[/color]";
+
+
     [Export] public TextureProgressBar HealthBar;
     [Export] public TextureProgressBar ManaBar;
     [Export] public TextureRect HeartOverlay;
@@ -11,13 +18,15 @@ public partial class PlayerGUI : CanvasLayer
     [Export] public AnimationPlayer HeartPlayer;
     [Export] public AnimationPlayer ManaPlayer;
 
-
     [Export] public TextureRect Hotbar;
+    [Export] public Control InventoryUI;
 
     public bool Beat = false;
     public bool UnBeating = false;
     public float HeartCrackVisibility = 0;
     public int BeatCount = 0;
+
+    public bool inventoryOpened = false;
 
     public override void _Ready()
     {
@@ -27,6 +36,67 @@ public partial class PlayerGUI : CanvasLayer
 
     public override void _PhysicsProcess(double delta)
     {
+        if (Input.IsActionJustPressed("UI_Inventory_ToggleOpen"))
+        {
+            inventoryOpened = !inventoryOpened;
+            if (inventoryOpened) InventoryUI.Show();
+            else InventoryUI.Hide();
+        }
+
+        if (Input.IsActionJustPressed("UI_HotbarSelectMelee"))
+        {
+            Hotbar.Texture = GameManager.manager.MeleeSelectedSlot;
+            GameManager.CurrentlySelectedHotbar = HotbarValues.Melee;
+        }
+        if (Input.IsActionJustPressed("UI_HotbarSelectRange"))
+        {
+            Hotbar.Texture = GameManager.manager.RangeSelectedSlot;
+            GameManager.CurrentlySelectedHotbar = HotbarValues.Range;
+        }
+        if (Input.IsActionJustPressed("UI_HotbarSelectMagic"))
+        {
+            Hotbar.Texture = GameManager.manager.MagicSelectedSlot;
+            GameManager.CurrentlySelectedHotbar = HotbarValues.Magic;
+        }
+        if (Input.IsActionJustPressed("UI_HotbarSelectMoveRight"))
+        {
+            switch (GameManager.CurrentlySelectedHotbar)
+            {
+                case HotbarValues.Melee:
+                    Hotbar.Texture = GameManager.manager.RangeSelectedSlot;
+                    GameManager.CurrentlySelectedHotbar = HotbarValues.Range;
+                    break;
+                case HotbarValues.Range:
+                    Hotbar.Texture = GameManager.manager.MagicSelectedSlot;
+                    GameManager.CurrentlySelectedHotbar = HotbarValues.Magic;
+                    break;
+                case HotbarValues.Magic:
+                    Hotbar.Texture = GameManager.manager.MeleeSelectedSlot;
+                    GameManager.CurrentlySelectedHotbar = HotbarValues.Melee;
+                    break;
+            }
+        }
+        if (Input.IsActionJustPressed("UI_HotbarSelectMoveLeft"))
+        {
+            switch (GameManager.CurrentlySelectedHotbar)
+            {
+                case HotbarValues.Melee:
+                    Hotbar.Texture = GameManager.manager.MagicSelectedSlot;
+                    GameManager.CurrentlySelectedHotbar = HotbarValues.Magic;
+                    break;
+                case HotbarValues.Range:
+                    Hotbar.Texture = GameManager.manager.MeleeSelectedSlot;
+                    GameManager.CurrentlySelectedHotbar = HotbarValues.Melee;
+                    break;
+                case HotbarValues.Magic:
+                    Hotbar.Texture = GameManager.manager.RangeSelectedSlot;
+                    GameManager.CurrentlySelectedHotbar = HotbarValues.Range;
+                    break;
+            }
+        }
+
+
+
         // SET HEALTH + MANA
         HealthBar.MaxValue = GameManager.playerScript.maxHealth;
         HealthBar.Value = GameManager.playerScript.health;
@@ -44,9 +114,9 @@ public partial class PlayerGUI : CanvasLayer
             float scale = (float)Mathf.MoveToward(Heart.Scale.X, 1.2f, delta);
             Heart.Scale = new Vector2(scale, scale);
             if (HealthPercentage <= 0.75)
-                HeartCrackVisibility = Mathf.MoveToward(HeartCrackVisibility, 1-HealthPercentage, (float)delta * 4);
+                HeartCrackVisibility = Mathf.MoveToward(HeartCrackVisibility, 1 - HealthPercentage, (float)delta * 4);
 
-            if (scale == 1.2f && (HeartCrackVisibility == 1-HealthPercentage || HealthPercentage >= 0.75))
+            if (scale == 1.2f && (HeartCrackVisibility == 1 - HealthPercentage || HealthPercentage >= 0.75))
             {
                 UnBeating = true;
                 Beat = false;
@@ -64,6 +134,11 @@ public partial class PlayerGUI : CanvasLayer
         }
 
         material.SetShaderParameter("AlphaChannelMultiplier", HeartCrackVisibility);
+    }
+
+    private async void InventoryOpenDebounce()
+    {
+
     }
 
     private void HeartBeat()

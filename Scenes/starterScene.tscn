@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=4 uid="uid://duoqal8o2utob"]
+[gd_scene load_steps=7 format=4 uid="uid://duoqal8o2utob"]
 
 [ext_resource type="PackedScene" uid="uid://du7w2ysm6fpiy" path="res://GameObjects/Systems.tscn" id="1_xuo0y"]
 [ext_resource type="Texture2D" uid="uid://23nu3wb7kvgh" path="res://Textures/TileTextures/Grass_Sheet.png" id="2_el3yy"]
+[ext_resource type="Texture2D" uid="uid://piwl2k1dqam4" path="res://icon.svg" id="3_y3u86"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ovqms"]
 texture = ExtResource("2_el3yy")
@@ -101,8 +102,12 @@ separation = Vector2i(1, 1)
 5:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSet" id="TileSet_yafs2"]
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 15
+physics_layer_0/collision_mask = 15
 sources/0 = SubResource("TileSetAtlasSource_ovqms")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqwdq"]
+size = Vector2(10, 10)
 
 [node name="StarterScene" type="Node2D"]
 
@@ -111,3 +116,16 @@ sources/0 = SubResource("TileSetAtlasSource_ovqms")
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 tile_map_data = PackedByteArray("AAD2/wMAAAAAAAAAAAD3/wMAAAAAAAAAAAD4/wMAAAAAAAAAAAD5/wMAAAAAAAAAAAD6/wMAAAAAAAAAAAD7/wMAAAAAAAAAAAD8/wMAAAAAAAAAAAD9/wMAAAAAAAAAAAD+/wMAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAD0/wMAAAAAAAAAAADz/wMAAAAAAAAAAADy/wMAAAAAAAAAAADx/wMAAAAAAAAAAAD1/wMAAAAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAADt/wMAAAAAAAAAAADu/wMAAAAAAAAAAADv/wMAAAAAAAAAAADw/wMAAAAAAAAAAAD8/wIAAAACAAIAAAD9/wIAAAACAAIAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAASAAMAAAAAAAAAAAD8/wEAAAACAAIAAAD9/wEAAAACAAIAAAD7/wEAAAACAAIAAAD6/wEAAAACAAIAAAD5/wIAAAACAAIAAAD6/wIAAAACAAIAAAD5/wEAAAACAAIAAAD7/wIAAAACAAIAAAA=")
 tile_set = SubResource("TileSet_yafs2")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="."]
+position = Vector2(-31, -41)
+collision_layer = 2
+gravity_scale = 0.1
+lock_rotation = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
+shape = SubResource("RectangleShape2D_aqwdq")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D"]
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("3_y3u86")
