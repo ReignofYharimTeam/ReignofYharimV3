@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://tk53bql4t0yb"]
+[gd_scene load_steps=39 format=3 uid="uid://tk53bql4t0yb"]
 
 [ext_resource type="Script" path="res://Scripts/GUIs/PlayerGUI.cs" id="1_6f0f7"]
 [ext_resource type="Texture2D" uid="uid://dgy103hcwuf2x" path="res://Textures/PlayerTextures/PlayerUI/InventoryBottom.png" id="2_b7efn"]
@@ -25,6 +25,12 @@
 [ext_resource type="Texture2D" uid="uid://bi0cdhi4e3wdg" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/KeyItemUnselected.png" id="22_kalqy"]
 [ext_resource type="Texture2D" uid="uid://c31f83ubq4cv0" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/KeyItemSelected.png" id="23_5xh8e"]
 [ext_resource type="PackedScene" uid="uid://ck1qca8r8liaw" path="res://GameObjects/GUI/ItemSlot.tscn" id="25_6ynui"]
+[ext_resource type="Texture2D" uid="uid://b54dvvk33j640" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/GunSlot.png" id="26_6xo2h"]
+[ext_resource type="Texture2D" uid="uid://tm1g0u4b4p8d" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/GunSlotSelected.png" id="27_ifpr3"]
+[ext_resource type="Texture2D" uid="uid://djw1yku36xbqt" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/MagicSlot.png" id="28_enh18"]
+[ext_resource type="Texture2D" uid="uid://d2oc52i8fi7mx" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/MagicSlotSelected.png" id="29_jobl6"]
+[ext_resource type="Texture2D" uid="uid://dliepmgb06tdg" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlot.png" id="30_kcb1g"]
+[ext_resource type="Texture2D" uid="uid://cqke74lk7erby" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlotSelected.png" id="31_e4cxl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4d6k"]
 shader = ExtResource("7_hx6yg")
@@ -419,6 +425,7 @@ texture_normal = ExtResource("15_t7d3r")
 texture_pressed = ExtResource("16_4hbq3")
 
 [node name="InventoryTab" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 600.0
@@ -583,6 +590,96 @@ layout_mode = 2
 
 [node name="ItemSlot35" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
+
+[node name="MainTab" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 600.0
+offset_top = 240.0
+offset_right = 840.0
+offset_bottom = 440.0
+scale = Vector2(3, 3)
+
+[node name="TextureButton3" type="TextureButton" parent="MainTab"]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("15_t7d3r")
+texture_hover = ExtResource("16_4hbq3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainTab"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -157.0
+offset_bottom = 80.0
+grow_horizontal = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="MainTab/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("13_dbul4")
+texture_hover = ExtResource("14_e6u13")
+
+[node name="TextureButton2" type="TextureButton" parent="MainTab/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("26_6xo2h")
+texture_hover = ExtResource("27_ifpr3")
+
+[node name="TextureButton4" type="TextureButton" parent="MainTab/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("28_enh18")
+texture_hover = ExtResource("29_jobl6")
+
+[node name="GridContainer" type="GridContainer" parent="MainTab"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -70.0
+offset_top = -99.0
+offset_right = 70.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="TextureButton" type="TextureButton" parent="MainTab/GridContainer"]
+layout_mode = 2
+texture_normal = ExtResource("30_kcb1g")
+texture_hover = ExtResource("31_e4cxl")
+
+[node name="TextureButton2" type="TextureButton" parent="MainTab/GridContainer"]
+layout_mode = 2
+texture_normal = ExtResource("30_kcb1g")
+texture_hover = ExtResource("31_e4cxl")
+
+[node name="TextureButton3" type="TextureButton" parent="MainTab/GridContainer"]
+layout_mode = 2
+texture_normal = ExtResource("30_kcb1g")
+texture_hover = ExtResource("31_e4cxl")
+
+[node name="TextureButton4" type="TextureButton" parent="MainTab/GridContainer"]
+layout_mode = 2
+texture_normal = ExtResource("30_kcb1g")
+texture_hover = ExtResource("31_e4cxl")
+
+[node name="TextureButton5" type="TextureButton" parent="MainTab/GridContainer"]
+layout_mode = 2
+texture_normal = ExtResource("30_kcb1g")
+texture_hover = ExtResource("31_e4cxl")
+
+[node name="TextureButton6" type="TextureButton" parent="MainTab/GridContainer"]
+layout_mode = 2
+texture_normal = ExtResource("30_kcb1g")
+texture_hover = ExtResource("31_e4cxl")
 
 [node name="SideTabLabel" type="RichTextLabel" parent="."]
 anchors_preset = 15
