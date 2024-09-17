@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/PixelFlexure.ttf-341c3f6c3eeb5bfe460a6c019137
 [params]
 
 Rendering=null
-antialiasing=0
+antialiasing=1
 generate_mipmaps=true
 disable_embedded_bitmaps=true
 multichannel_signed_distance_field=false

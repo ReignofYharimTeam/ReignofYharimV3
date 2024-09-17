@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://tk53bql4t0yb"]
+[gd_scene load_steps=33 format=3 uid="uid://tk53bql4t0yb"]
 
 [ext_resource type="Script" path="res://Scripts/GUIs/PlayerGUI.cs" id="1_6f0f7"]
 [ext_resource type="Texture2D" uid="uid://dgy103hcwuf2x" path="res://Textures/PlayerTextures/PlayerUI/InventoryBottom.png" id="2_b7efn"]
@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://c3iawd2rql6e7" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/IngredientSelected.png" id="21_ctma5"]
 [ext_resource type="Texture2D" uid="uid://bi0cdhi4e3wdg" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/KeyItemUnselected.png" id="22_kalqy"]
 [ext_resource type="Texture2D" uid="uid://c31f83ubq4cv0" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/KeyItemSelected.png" id="23_5xh8e"]
+[ext_resource type="PackedScene" uid="uid://ck1qca8r8liaw" path="res://GameObjects/GUI/ItemSlot.tscn" id="25_6ynui"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4d6k"]
 shader = ExtResource("7_hx6yg")
@@ -316,7 +317,6 @@ libraries = {
 }
 
 [node name="InventoryUI" type="Control" parent="."]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -370,34 +370,6 @@ patch_margin_top = 7
 patch_margin_right = 5
 patch_margin_bottom = 7
 
-[node name="RichTextLabel" type="RichTextLabel" parent="InventoryUI/NinePatchRect2"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.024
-anchor_top = 0.216
-anchor_right = 0.977
-anchor_bottom = 0.808
-offset_left = 0.0959997
-offset_top = 0.0079999
-offset_right = 546.658
-offset_bottom = 51.104
-grow_horizontal = 2
-scale = Vector2(0.3, 0.3)
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/bold_italics_font_size = 30
-theme_override_font_sizes/italics_font_size = 30
-theme_override_font_sizes/mono_font_size = 30
-theme_override_font_sizes/normal_font_size = 30
-theme_override_font_sizes/bold_font_size = 30
-bbcode_enabled = true
-text = "[center][color=#999999]INVENTORY[/color]
-[color=#f7c316]MATERIALS[/color]"
-scroll_active = false
-tab_size = 24
-shortcut_keys_enabled = false
-deselect_on_focus_loss_enabled = false
-drag_and_drop_selection_enabled = false
-
 [node name="NinePatchRect3" type="NinePatchRect" parent="InventoryUI"]
 layout_mode = 1
 anchors_preset = -1
@@ -426,28 +398,27 @@ offset_right = -450.667
 offset_bottom = -80.0
 alignment = 1
 
-[node name="TextureButton" type="TextureButton" parent="InventoryUI/VBoxContainer"]
+[node name="MainTabButton" type="TextureButton" parent="InventoryUI/VBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("13_dbul4")
 texture_pressed = ExtResource("14_e6u13")
 
-[node name="TextureButton2" type="TextureButton" parent="InventoryUI/VBoxContainer"]
+[node name="InventoryTabButton" type="TextureButton" parent="InventoryUI/VBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("15_t7d3r")
 texture_pressed = ExtResource("16_4hbq3")
 
-[node name="TextureButton3" type="TextureButton" parent="InventoryUI/VBoxContainer"]
+[node name="BeastiaryTabButton" type="TextureButton" parent="InventoryUI/VBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("15_t7d3r")
 texture_pressed = ExtResource("16_4hbq3")
 
-[node name="TextureButton4" type="TextureButton" parent="InventoryUI/VBoxContainer"]
+[node name="MapTabButton" type="TextureButton" parent="InventoryUI/VBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("15_t7d3r")
 texture_pressed = ExtResource("16_4hbq3")
 
 [node name="InventoryTab" type="Control" parent="."]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 600.0
@@ -465,7 +436,7 @@ grow_horizontal = 2
 theme_override_constants/separation = 15
 alignment = 1
 
-[node name="TextureButton" type="TextureButton" parent="InventoryTab/HBoxContainer"]
+[node name="MaterialsButton" type="TextureButton" parent="InventoryTab/HBoxContainer"]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 action_mode = 0
@@ -474,7 +445,7 @@ texture_normal = ExtResource("18_ws22h")
 texture_pressed = ExtResource("19_cqpwb")
 stretch_mode = 5
 
-[node name="TextureButton2" type="TextureButton" parent="InventoryTab/HBoxContainer"]
+[node name="IngredientsButton" type="TextureButton" parent="InventoryTab/HBoxContainer"]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 action_mode = 0
@@ -483,7 +454,7 @@ texture_normal = ExtResource("20_k4ykw")
 texture_pressed = ExtResource("21_ctma5")
 stretch_mode = 5
 
-[node name="TextureButton3" type="TextureButton" parent="InventoryTab/HBoxContainer"]
+[node name="KeyItemsButton" type="TextureButton" parent="InventoryTab/HBoxContainer"]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 action_mode = 0
@@ -507,5 +478,168 @@ layout_mode = 2
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
 columns = 7
+
+[node name="ItemSlot" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot2" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot3" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot4" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot5" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot6" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot7" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot8" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot9" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot10" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot11" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot12" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot13" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot14" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot15" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot16" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot17" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot18" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot19" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot20" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot21" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot22" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot23" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot24" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot25" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot26" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot27" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot28" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot29" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot30" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot31" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot32" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot33" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot34" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot35" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="SideTabLabel" type="RichTextLabel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1384.0
+offset_top = 264.0
+offset_right = -160.0
+offset_bottom = -264.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/bold_italics_font_size = 30
+theme_override_font_sizes/italics_font_size = 30
+theme_override_font_sizes/mono_font_size = 30
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+bbcode_enabled = true
+text = "[font_size=30][center][color=#999999]LOREM[/color]
+[color=#f7c316]IPSUM[/color][/center]
+[font_size=25]
+IN [color=#00FF00]BRIGHTEST[/color] DAY,
+IN [color=#FFFF00]BLACKEST[/color] NIGHT,
+NO [color=#FFFF00]EVIL[/color] SHALL ESCAPE MY [color=#00FF00]SIGHT[/color].
+LET THOSE WHO WORSHIP [color=#FFFF00]EVIL'S[/color] MIGHT 
+BEWARE MY [color=#00FF00]POWER... [/color]
+
+[color=#00FF00]GREEN LANTERN'S LIGHT!"
+tab_size = 24
+shortcut_keys_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+
+[node name="TabLabel" type="RichTextLabel" parent="."]
+anchors_preset = -1
+anchor_left = 0.024
+anchor_top = 0.216
+anchor_right = 0.977
+anchor_bottom = 0.808
+offset_left = 561.92
+offset_top = -113.28
+offset_right = -563.84
+offset_bottom = -688.64
+grow_horizontal = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/bold_italics_font_size = 30
+theme_override_font_sizes/italics_font_size = 30
+theme_override_font_sizes/mono_font_size = 30
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+bbcode_enabled = true
+text = "[center][color=#999999]INVENTORY[/color]
+[color=#f7c316]MATERIALS[/color]"
+scroll_active = false
+tab_size = 24
+shortcut_keys_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
 
 [connection signal="timeout" from="OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HeatBeat" to="." method="HeartBeat"]
