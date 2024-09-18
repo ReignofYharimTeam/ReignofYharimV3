@@ -337,6 +337,7 @@ layout_mode = 2
 theme_override_constants/separation = 5
 
 [node name="InventoryUI" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -439,6 +440,7 @@ texture_normal = ExtResource("15_t7d3r")
 texture_pressed = ExtResource("16_4hbq3")
 
 [node name="InventoryTab" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 600.0

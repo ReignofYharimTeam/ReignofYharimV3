@@ -227,12 +227,14 @@ public partial class PlayerGUI : CanvasLayer
         {
             slot.ItemImgContainer.Texture = null;
             slot.ItemStackNumContainer.Text = string.Empty;
+            slot.item = null;
         }
 
         for (int i = 0; i < GameManager.MaterialInventory.Count; i++)
         {
             InventorySlots[i].ItemImgContainer.Texture = GameManager.MaterialInventory[i].Item.ItemSlotTexture;
             InventorySlots[i].ItemStackNumContainer.Text = GameManager.MaterialInventory[i].Num.ToString();
+            InventorySlots[i].item = GameManager.MaterialInventory[i].Item;
         }
     }
 
@@ -270,12 +272,14 @@ public partial class PlayerGUI : CanvasLayer
         {
             slot.ItemImgContainer.Texture = null;
             slot.ItemStackNumContainer.Text = string.Empty;
+            slot.item = null;
         }
 
         for (int i = 0; i < GameManager.IngredientInventory.Count; i++)
         {
             InventorySlots[i].ItemImgContainer.Texture = GameManager.IngredientInventory[i].Item.ItemSlotTexture;
             InventorySlots[i].ItemStackNumContainer.Text = GameManager.IngredientInventory[i].Num.ToString();
+            InventorySlots[i].item = GameManager.IngredientInventory[i].Item;
         }
     }
     private void ShowKeyItemsTab()
@@ -312,12 +316,14 @@ public partial class PlayerGUI : CanvasLayer
         {
             slot.ItemImgContainer.Texture = null;
             slot.ItemStackNumContainer.Text = string.Empty;
+            slot.item = null;
         }
 
         for (int i = 0; i < GameManager.KeyItemInventory.Count; i++)
         {
             InventorySlots[i].ItemImgContainer.Texture = GameManager.KeyItemInventory[i].Item.ItemSlotTexture;
             InventorySlots[i].ItemStackNumContainer.Text = GameManager.KeyItemInventory[i].Num.ToString();
+            InventorySlots[i].item = GameManager.KeyItemInventory[i].Item;
         }
     }
 
