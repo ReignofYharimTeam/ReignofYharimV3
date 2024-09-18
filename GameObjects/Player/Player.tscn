@@ -11,6 +11,7 @@ size = Vector2(13, 28)
 disable_mode = 2
 platform_on_leave = 2
 platform_floor_layers = 4278190081
+platform_wall_layers = 1
 script = ExtResource("1_7bor8")
 
 [node name="CoolSprite" type="Sprite2D" parent="."]

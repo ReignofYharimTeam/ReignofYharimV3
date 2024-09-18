@@ -18,17 +18,7 @@ public partial class WorldItemStack : RigidBody2D
             PlayerHitBox hitbox = box.GetNodeOrNull<PlayerHitBox>(".");
             if (hitbox != null)
             {
-                if (Item.Item.itemType.Equals(ItemType.Material))
-                {
-
-                } else if (Item.Item.itemType.Equals(ItemType.Ingredient))
-                {
-
-                } else if (Item.Item.itemType.Equals(ItemType.KeyItem))
-                {
-
-                }
-                
+                GameManager.PickUpItemOffGround(Item);
                 QueueFree();
             }
         }

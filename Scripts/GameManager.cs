@@ -33,7 +33,6 @@ public partial class GameManager : Node2D
     public static List<ItemStack<ItemBase>> IngredientInventory;
     public static List<ItemStack<ItemBase>> KeyItemInventory;
 
-
     public static HotbarValues CurrentlySelectedHotbar;
 
     public static Vector2 CalculateGravity(Vector2 currentVel, Vector2 GravityVector, float deltaTime, float? TerminalVel = null)
@@ -46,6 +45,63 @@ public partial class GameManager : Node2D
     public static Vector2 CalculatePlayerSlamVelocity(Vector2 currentVel, Vector2 GravityVector, float deltaTime, float slamVel, float slamCoefficient)
     {
         return new Vector2(currentVel.X, Mathf.MoveToward(currentVel.Y, slamVel, GravityVector.Y * deltaTime * slamCoefficient));
+    }
+
+    public static void PickUpItemOffGround(ItemStack<ItemBase> item)
+    {
+        bool found = false;
+
+        switch (item.Item.itemType)
+        {
+            case ItemType.Material:
+                foreach (var searchItem in MaterialInventory)
+                {
+                    if (searchItem.Item.ResourcePath.Equals(item.Item.ResourcePath))
+                    {
+                        searchItem.Num += item.Num;
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found)
+                {
+                    MaterialInventory.Add(item);
+                }
+                break;
+            case ItemType.Ingredient:
+                foreach (var searchItem in IngredientInventory)
+                {
+                    if (searchItem.Item.ResourcePath.Equals(item.Item.ResourcePath))
+                    {
+                        searchItem.Num += item.Num;
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found)
+                {
+                    IngredientInventory.Add(item);
+                }
+                break;
+            case ItemType.KeyItem:
+                foreach (var searchItem in KeyItemInventory)
+                {
+                    if (searchItem.Item.ResourcePath.Equals(item.Item.ResourcePath))
+                    {
+                        searchItem.Num += item.Num;
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found)
+                {
+                    KeyItemInventory.Add(item);
+                }
+                break;
+        }
     }
 
     public override void _Ready()

@@ -1,20 +1,25 @@
 ﻿using Godot;
 using System;
 
-public partial class ItemStack<T> : RigidBody2D where T : ItemBase
+public partial class ItemStack<T> where T : ItemBase
 {
     public T Item = null;
     public int Num = 0;
 
-    public static ItemStack<T> SpawnItemStackInWorld(T item, Vector2 positionInWorld, uint stackNum = 1)
+    public static ItemStack<ItemBase> SpawnItemStackInWorld(T item, Vector2 positionInWorld, uint stackNum = 1)
     {
         if (stackNum > 0)
         {
-            ItemStack<T> Stack = new ItemStack<T>();
-            Stack.Item = item;
-            Stack.Num = (int)stackNum;
+            WorldItemStack GeneratedStack = GameManager.manager.EmptyWorldItemStack.Instantiate<WorldItemStack>();
 
-            return Stack;
+            GeneratedStack.Item = new ItemStack<ItemBase>();
+
+            GeneratedStack.Item.Item = item;
+            GeneratedStack.Item.Num = (int)stackNum;
+            GeneratedStack.GlobalPosition = positionInWorld;
+            GeneratedStack.Reparent(GameManager.manager, true);
+
+            return GeneratedStack.Item;
         }
         else
         {
