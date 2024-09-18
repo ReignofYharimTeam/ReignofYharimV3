@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
 public partial class PlayerGUI : CanvasLayer
 {
@@ -7,8 +8,8 @@ public partial class PlayerGUI : CanvasLayer
     private readonly String MATERIALS_TAB_STRING = "[center][color=#999999]INVENTORY[/color]\r\n[color=#f7c316]MATERIALS[/color]";
     private readonly String INGREDIENT_TAB_STRING = "[center][color=#999999]INVENTORY[/color]\r\n[color=#f7c316]INGREDIENTS[/color]";
     private readonly String KEY_ITEMS_TAB_STRING = "[center][color=#999999]INVENTORY[/color]\r\n[color=#f7c316]KEY ITEMS[/color]";
-    private readonly int MINIMUM_ITEM_SLOT = 35;
-    private readonly int ITEM_SLOT_ROW_NUM = 7;
+    private readonly int MINIMUM_ITEM_SLOT = 40;
+    private readonly int ITEM_SLOT_ROW_NUM = 8;
 
     [Export] public PackedScene ItemSlotBase;
 
@@ -28,6 +29,8 @@ public partial class PlayerGUI : CanvasLayer
     [Export] public RichTextLabel SideTabLabel;
     [Export] public RichTextLabel TabLabel;
 
+    [Export] public Control InventoryTabGridContainer;
+
 
     public bool Beat = false;
     public bool UnBeating = false;
@@ -36,10 +39,19 @@ public partial class PlayerGUI : CanvasLayer
 
     public bool inventoryOpened = false;
 
+    private List<ItemSlot> InventorySlots;
+
     public override void _Ready()
     {
         HeartPlayer.Play("HeartMotion");
         ManaPlayer.Play("ManaMotion");
+
+        InventorySlots = new List<ItemSlot>();
+
+        foreach (var slot in InventoryTabGridContainer.GetChildren())
+        {
+            InventorySlots.Add(slot.GetNode<ItemSlot>("."));
+        }
     }
 
     public override void _PhysicsProcess(double delta)
@@ -179,48 +191,159 @@ public partial class PlayerGUI : CanvasLayer
         ShowMaterialsTab();
     }
 
+    // For those reading the inventory slot recount logic,
+    // I'm sorry...
     private void ShowMaterialsTab()
     {
         TabLabel.Text = MATERIALS_TAB_STRING;
+
+        int requiredExtraInvSpace = InventorySlots.Count / ITEM_SLOT_ROW_NUM;
+
+        if (GameManager.MaterialInventory.Count / ITEM_SLOT_ROW_NUM > MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM)
+        {
+            requiredExtraInvSpace = Mathf.CeilToInt(GameManager.MaterialInventory.Count / ITEM_SLOT_ROW_NUM) - (MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM);
+        }
+
+        if (requiredExtraInvSpace > InventorySlots.Count / ITEM_SLOT_ROW_NUM)
+        {
+            for (int i = 0; i < requiredExtraInvSpace * ITEM_SLOT_ROW_NUM; i++)
+            {
+                ItemSlot newSlot = ItemSlotBase.Instantiate<ItemSlot>();
+                newSlot.Reparent(InventoryTabGridContainer, false);
+
+                InventorySlots.Add(newSlot);
+            }
+        }
+        else if (requiredExtraInvSpace < InventorySlots.Count / ITEM_SLOT_ROW_NUM)
+        {
+            for (int i = 0; i < ((requiredExtraInvSpace - (InventorySlots.Count / ITEM_SLOT_ROW_NUM)) * ITEM_SLOT_ROW_NUM); i++)
+            {
+                InventorySlots[InventorySlots.Count - 1].QueueFree();
+                InventorySlots.RemoveAt(InventorySlots.Count - 1);
+            }
+        }
+
+        foreach (var slot in InventorySlots)
+        {
+            slot.ItemImgContainer.Texture = null;
+            slot.ItemStackNumContainer.Text = string.Empty;
+        }
+
+        for (int i = 0; i < GameManager.MaterialInventory.Count; i++)
+        {
+            InventorySlots[i].ItemImgContainer.Texture = GameManager.MaterialInventory[i].Item.ItemSlotTexture;
+            InventorySlots[i].ItemStackNumContainer.Text = GameManager.MaterialInventory[i].Num.ToString();
+        }
     }
 
     private void ShowIngredientsTab()
     {
         TabLabel.Text = INGREDIENT_TAB_STRING;
+
+        int requiredExtraInvSpace = InventorySlots.Count / ITEM_SLOT_ROW_NUM;
+
+        if (GameManager.IngredientInventory.Count / ITEM_SLOT_ROW_NUM > MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM)
+        {
+            requiredExtraInvSpace = Mathf.CeilToInt(GameManager.IngredientInventory.Count / ITEM_SLOT_ROW_NUM) - (MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM);
+        }
+
+        if (requiredExtraInvSpace > InventorySlots.Count / ITEM_SLOT_ROW_NUM)
+        {
+            for (int i = 0; i < requiredExtraInvSpace * ITEM_SLOT_ROW_NUM; i++)
+            {
+                ItemSlot newSlot = ItemSlotBase.Instantiate<ItemSlot>();
+                newSlot.Reparent(InventoryTabGridContainer, false);
+
+                InventorySlots.Add(newSlot);
+            }
+        }
+        else if (requiredExtraInvSpace < InventorySlots.Count / ITEM_SLOT_ROW_NUM)
+        {
+            for (int i = 0; i < ((requiredExtraInvSpace - (InventorySlots.Count / ITEM_SLOT_ROW_NUM)) * ITEM_SLOT_ROW_NUM); i++)
+            {
+                InventorySlots[InventorySlots.Count - 1].QueueFree();
+                InventorySlots.RemoveAt(InventorySlots.Count - 1);
+            }
+        }
+
+        foreach (var slot in InventorySlots)
+        {
+            slot.ItemImgContainer.Texture = null;
+            slot.ItemStackNumContainer.Text = string.Empty;
+        }
+
+        for (int i = 0; i < GameManager.IngredientInventory.Count; i++)
+        {
+            InventorySlots[i].ItemImgContainer.Texture = GameManager.IngredientInventory[i].Item.ItemSlotTexture;
+            InventorySlots[i].ItemStackNumContainer.Text = GameManager.IngredientInventory[i].Num.ToString();
+        }
     }
     private void ShowKeyItemsTab()
     {
         TabLabel.Text = KEY_ITEMS_TAB_STRING;
+
+        int requiredExtraInvSpace = InventorySlots.Count / ITEM_SLOT_ROW_NUM;
+
+        if (GameManager.KeyItemInventory.Count / ITEM_SLOT_ROW_NUM > MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM)
+        {
+            requiredExtraInvSpace = Mathf.CeilToInt(GameManager.KeyItemInventory.Count / ITEM_SLOT_ROW_NUM) - (MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM);
+        }
+
+        if (requiredExtraInvSpace > InventorySlots.Count / ITEM_SLOT_ROW_NUM)
+        {
+            for (int i = 0; i < requiredExtraInvSpace * ITEM_SLOT_ROW_NUM; i++)
+            {
+                ItemSlot newSlot = ItemSlotBase.Instantiate<ItemSlot>();
+                newSlot.Reparent(InventoryTabGridContainer, false);
+
+                InventorySlots.Add(newSlot);
+            }
+        }
+        else if (requiredExtraInvSpace < InventorySlots.Count / ITEM_SLOT_ROW_NUM)
+        {
+            for (int i = 0; i < ((requiredExtraInvSpace - (InventorySlots.Count / ITEM_SLOT_ROW_NUM)) * ITEM_SLOT_ROW_NUM); i++)
+            {
+                InventorySlots[InventorySlots.Count - 1].QueueFree();
+                InventorySlots.RemoveAt(InventorySlots.Count - 1);
+            }
+        }
+
+        foreach (var slot in InventorySlots)
+        {
+            slot.ItemImgContainer.Texture = null;
+            slot.ItemStackNumContainer.Text = string.Empty;
+        }
+
+        for (int i = 0; i < GameManager.KeyItemInventory.Count; i++)
+        {
+            InventorySlots[i].ItemImgContainer.Texture = GameManager.KeyItemInventory[i].Item.ItemSlotTexture;
+            InventorySlots[i].ItemStackNumContainer.Text = GameManager.KeyItemInventory[i].Num.ToString();
+        }
     }
 
     private void HeartBeat()
     {
         BeatCount++;
         float HealthPercentage = (float)GameManager.playerScript.health / (float)GameManager.playerScript.maxHealth;
-        GD.Print(HealthPercentage);
         if (!Beat && !UnBeating && HealthPercentage <= 1 && HealthPercentage > 0.75 && BeatCount >= 6)
         {
             Beat = true;
             BeatCount = 0;
-            GD.Print("beat 6 tick");
         }
         else if (!Beat && !UnBeating && HealthPercentage <= 0.75 && HealthPercentage > 0.5 && BeatCount >= 4)
         {
             Beat = true;
             BeatCount = 0;
-            GD.Print("beat 4 tick");
         }
         else if (!Beat && !UnBeating && HealthPercentage <= 0.5 && HealthPercentage > 0.25 && BeatCount >= 2)
         {
             Beat = true;
             BeatCount = 0;
-            GD.Print("beat 2 tick");
         }
         else if (!Beat && !UnBeating && HealthPercentage <= 0.25 && HealthPercentage >= 0 && BeatCount >= 1)
         {
             Beat = true;
             BeatCount = 0;
-            GD.Print("beat 1 tick");
         }
     }
 }

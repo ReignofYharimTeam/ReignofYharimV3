@@ -161,10 +161,10 @@ _data = {
 "RESET": SubResource("Animation_f3dt4")
 }
 
-[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel")]
+[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer")]
 layer = 2
-follow_viewport_enabled = true
 script = ExtResource("1_6f0f7")
+ItemSlotBase = ExtResource("25_6ynui")
 HealthBar = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthBar")
 ManaBar = NodePath("OverUI/MarginContainer/VBoxContainer/Mana/ManaBar")
 HeartOverlay = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HealthHeartCracks")
@@ -177,6 +177,7 @@ MainTab = NodePath("MainTab")
 InventoryTab = NodePath("InventoryTab")
 SideTabLabel = NodePath("SideTabLabel")
 TabLabel = NodePath("TabLabel")
+InventoryTabGridContainer = NodePath("InventoryTab/ScrollContainer/InventoryTabGridContainer")
 
 [node name="OverUI" type="Control" parent="."]
 layout_mode = 3
@@ -336,7 +337,6 @@ layout_mode = 2
 theme_override_constants/separation = 5
 
 [node name="InventoryUI" type="Control" parent="."]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -439,7 +439,6 @@ texture_normal = ExtResource("15_t7d3r")
 texture_pressed = ExtResource("16_4hbq3")
 
 [node name="InventoryTab" type="Control" parent="."]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 600.0
@@ -486,123 +485,140 @@ stretch_mode = 5
 
 [node name="ScrollContainer" type="ScrollContainer" parent="InventoryTab"]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.056
-anchor_top = 0.24
-anchor_right = 0.944
-anchor_bottom = 1.0
-offset_left = -0.32
-offset_right = 48.3199
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -156.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="GridContainer" type="GridContainer" parent="InventoryTab/ScrollContainer"]
+[node name="InventoryTabGridContainer" type="GridContainer" parent="InventoryTab/ScrollContainer"]
 layout_mode = 2
+size_flags_horizontal = 8
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
-columns = 7
+columns = 8
 
-[node name="ItemSlot" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot2" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot2" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot3" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot3" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot4" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot4" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot5" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot5" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot6" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot6" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot7" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot7" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot8" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot8" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot9" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot9" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot10" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot10" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot11" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot11" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot12" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot12" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot13" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot13" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot14" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot14" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot15" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot15" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot16" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot16" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot17" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot17" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot18" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot18" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot19" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot19" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot20" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot20" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot21" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot21" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot22" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot22" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot23" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot23" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot24" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot24" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot25" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot25" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot26" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot26" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot27" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot27" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot28" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot28" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot29" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot29" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot30" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot30" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot31" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot31" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot32" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot32" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot33" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot33" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot34" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot34" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
-[node name="ItemSlot35" parent="InventoryTab/ScrollContainer/GridContainer" instance=ExtResource("25_6ynui")]
+[node name="ItemSlot35" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot36" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot37" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot38" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot39" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
+layout_mode = 2
+
+[node name="ItemSlot40" parent="InventoryTab/ScrollContainer/InventoryTabGridContainer" instance=ExtResource("25_6ynui")]
 layout_mode = 2
 
 [node name="MainTab" type="Control" parent="."]
