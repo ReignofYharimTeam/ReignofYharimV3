@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://knd67qkm31l1"]
+
+[ext_resource type="Texture2D" uid="uid://dkypeiaj6mgau" path="res://Textures/ItemTextures/MaterialTextures/WulfrumPlating.png" id="1_fyxni"]
+[ext_resource type="Script" path="res://Scripts/Items/ItemBase.cs" id="2_u2gqd"]
+
+[resource]
+script = ExtResource("2_u2gqd")
+ItemName = "Wulfrum Plating"
+itemType = 0
+ItemDescription = "Crafting material or something idk
+
+[color=#f7c316]Feels kind of malleable[/color]"
+DespawnAtDistance = true
+AffectedByWorldGravity = true
+SingleStack = false
+ItemSlotTexture = ExtResource("1_fyxni")

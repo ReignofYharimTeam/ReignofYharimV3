@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://Scripts/GUIs/ItemSlot.cs" id="2_mao4o"]
 [ext_resource type="Texture2D" uid="uid://b3o56on22f217" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/ItemSlotSelected.png" id="2_rqlix"]
 
-[node name="ItemSlot" type="TextureButton" node_paths=PackedStringArray("ItemImgContainer")]
+[node name="ItemSlot" type="TextureButton" node_paths=PackedStringArray("ItemImgContainer", "ItemStackNumContainer")]
 custom_minimum_size = Vector2(80, 80)
 button_mask = 0
 shortcut_feedback = false
@@ -14,6 +14,7 @@ texture_hover = ExtResource("2_rqlix")
 stretch_mode = 5
 script = ExtResource("2_mao4o")
 ItemImgContainer = NodePath("TextureRect")
+ItemStackNumContainer = NodePath("Label")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 0
@@ -23,3 +24,20 @@ offset_right = 64.0
 offset_bottom = 64.0
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -24.0
+offset_right = 40.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+uppercase = true

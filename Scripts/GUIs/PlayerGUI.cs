@@ -1,6 +1,5 @@
 using Godot;
 using System;
-using System.Security.Principal;
 
 public partial class PlayerGUI : CanvasLayer
 {
@@ -8,7 +7,10 @@ public partial class PlayerGUI : CanvasLayer
     private readonly String MATERIALS_TAB_STRING = "[center][color=#999999]INVENTORY[/color]\r\n[color=#f7c316]MATERIALS[/color]";
     private readonly String INGREDIENT_TAB_STRING = "[center][color=#999999]INVENTORY[/color]\r\n[color=#f7c316]INGREDIENTS[/color]";
     private readonly String KEY_ITEMS_TAB_STRING = "[center][color=#999999]INVENTORY[/color]\r\n[color=#f7c316]KEY ITEMS[/color]";
+    private readonly int MINIMUM_ITEM_SLOT = 35;
+    private readonly int ITEM_SLOT_ROW_NUM = 7;
 
+    [Export] public PackedScene ItemSlotBase;
 
     [Export] public TextureProgressBar HealthBar;
     [Export] public TextureProgressBar ManaBar;
@@ -19,7 +21,13 @@ public partial class PlayerGUI : CanvasLayer
     [Export] public AnimationPlayer ManaPlayer;
 
     [Export] public TextureRect Hotbar;
+
     [Export] public Control InventoryUI;
+    [Export] public Control MainTab;
+    [Export] public Control InventoryTab;
+    [Export] public RichTextLabel SideTabLabel;
+    [Export] public RichTextLabel TabLabel;
+
 
     public bool Beat = false;
     public bool UnBeating = false;
@@ -39,8 +47,8 @@ public partial class PlayerGUI : CanvasLayer
         if (Input.IsActionJustPressed("UI_Inventory_ToggleOpen"))
         {
             inventoryOpened = !inventoryOpened;
-            if (inventoryOpened) InventoryUI.Show();
-            else InventoryUI.Hide();
+            if (inventoryOpened) OpenInventory();
+            else CloseInventory();
         }
 
         if (Input.IsActionJustPressed("UI_HotbarSelectMelee"))
@@ -136,9 +144,53 @@ public partial class PlayerGUI : CanvasLayer
         material.SetShaderParameter("AlphaChannelMultiplier", HeartCrackVisibility);
     }
 
-    private async void InventoryOpenDebounce()
+    private void OpenInventory()
     {
+        SideTabLabel.Text = string.Empty;
+        TabLabel.Text = EQUIPMENT_TAB_STRING;
 
+        InventoryUI.Show();
+        MainTab.Show();
+        SideTabLabel.Show();
+        TabLabel.Show();
+    }
+    private void CloseInventory()
+    {
+        InventoryUI.Hide();
+        MainTab.Hide();
+        InventoryTab.Hide();
+        SideTabLabel.Hide();
+        TabLabel.Hide();
+    }
+
+    private void MainTabButtonPressed()
+    {
+        InventoryTab.Hide();
+        MainTab.Show();
+
+        TabLabel.Text = EQUIPMENT_TAB_STRING;
+    }
+
+    private void InventoryTabButtonPressed()
+    {
+        InventoryTab.Show();
+        MainTab.Hide();
+
+        ShowMaterialsTab();
+    }
+
+    private void ShowMaterialsTab()
+    {
+        TabLabel.Text = MATERIALS_TAB_STRING;
+    }
+
+    private void ShowIngredientsTab()
+    {
+        TabLabel.Text = INGREDIENT_TAB_STRING;
+    }
+    private void ShowKeyItemsTab()
+    {
+        TabLabel.Text = KEY_ITEMS_TAB_STRING;
     }
 
     private void HeartBeat()

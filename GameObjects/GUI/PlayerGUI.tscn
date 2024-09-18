@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://tk53bql4t0yb"]
+[gd_scene load_steps=40 format=3 uid="uid://tk53bql4t0yb"]
 
 [ext_resource type="Script" path="res://Scripts/GUIs/PlayerGUI.cs" id="1_6f0f7"]
 [ext_resource type="Texture2D" uid="uid://dgy103hcwuf2x" path="res://Textures/PlayerTextures/PlayerUI/InventoryBottom.png" id="2_b7efn"]
@@ -31,6 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://d2oc52i8fi7mx" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/MagicSlotSelected.png" id="29_jobl6"]
 [ext_resource type="Texture2D" uid="uid://dliepmgb06tdg" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlot.png" id="30_kcb1g"]
 [ext_resource type="Texture2D" uid="uid://cqke74lk7erby" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlotSelected.png" id="31_e4cxl"]
+[ext_resource type="Texture2D" uid="uid://bwtldv7yf3alv" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlotDisabled.png" id="32_maqha"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4d6k"]
 shader = ExtResource("7_hx6yg")
@@ -160,7 +161,7 @@ _data = {
 "RESET": SubResource("Animation_f3dt4")
 }
 
-[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "InventoryUI")]
+[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel")]
 layer = 2
 follow_viewport_enabled = true
 script = ExtResource("1_6f0f7")
@@ -170,8 +171,12 @@ HeartOverlay = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthHeart
 Heart = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthHeart")
 HeartPlayer = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HeartMotion")
 ManaPlayer = NodePath("OverUI/MarginContainer/VBoxContainer/Mana/ManaStar/ManaMotion")
-Hotbar = NodePath("OverUI/MarginContainer/Inventory/HotbarSelect")
+Hotbar = NodePath("OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect")
 InventoryUI = NodePath("InventoryUI")
+MainTab = NodePath("MainTab")
+InventoryTab = NodePath("InventoryTab")
+SideTabLabel = NodePath("SideTabLabel")
+TabLabel = NodePath("TabLabel")
 
 [node name="OverUI" type="Control" parent="."]
 layout_mode = 3
@@ -194,27 +199,6 @@ grow_vertical = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
-
-[node name="Inventory" type="Control" parent="OverUI/MarginContainer"]
-layout_mode = 2
-
-[node name="HotbarUnderlay" type="TextureRect" parent="OverUI/MarginContainer/Inventory"]
-layout_mode = 2
-offset_right = 96.0
-offset_bottom = 27.0
-size_flags_horizontal = 0
-size_flags_vertical = 0
-texture = ExtResource("2_b7efn")
-stretch_mode = 4
-
-[node name="HotbarSelect" type="TextureRect" parent="OverUI/MarginContainer/Inventory"]
-layout_mode = 2
-offset_right = 96.0
-offset_bottom = 27.0
-size_flags_horizontal = 0
-size_flags_vertical = 0
-texture = ExtResource("3_3syv8")
-stretch_mode = 4
 
 [node name="VBoxContainer" type="VBoxContainer" parent="OverUI/MarginContainer"]
 layout_mode = 2
@@ -322,7 +306,37 @@ libraries = {
 "": SubResource("AnimationLibrary_nn58s")
 }
 
+[node name="VBoxContainer2" type="VBoxContainer" parent="OverUI/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Inventory" type="Control" parent="OverUI/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+
+[node name="HotbarUnderlay" type="TextureRect" parent="OverUI/MarginContainer/VBoxContainer2/Inventory"]
+layout_mode = 2
+offset_right = 96.0
+offset_bottom = 27.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("2_b7efn")
+stretch_mode = 4
+
+[node name="HotbarSelect" type="TextureRect" parent="OverUI/MarginContainer/VBoxContainer2/Inventory"]
+layout_mode = 2
+offset_right = 96.0
+offset_bottom = 27.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("3_3syv8")
+stretch_mode = 4
+
+[node name="BuffSlotContainer" type="HBoxContainer" parent="OverUI/MarginContainer/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
 [node name="InventoryUI" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -624,16 +638,19 @@ alignment = 1
 layout_mode = 2
 texture_normal = ExtResource("13_dbul4")
 texture_hover = ExtResource("14_e6u13")
+stretch_mode = 5
 
 [node name="TextureButton2" type="TextureButton" parent="MainTab/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("26_6xo2h")
 texture_hover = ExtResource("27_ifpr3")
+stretch_mode = 5
 
 [node name="TextureButton4" type="TextureButton" parent="MainTab/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("28_enh18")
 texture_hover = ExtResource("29_jobl6")
+stretch_mode = 5
 
 [node name="GridContainer" type="GridContainer" parent="MainTab"]
 layout_mode = 1
@@ -655,33 +672,44 @@ columns = 3
 layout_mode = 2
 texture_normal = ExtResource("30_kcb1g")
 texture_hover = ExtResource("31_e4cxl")
+texture_disabled = ExtResource("32_maqha")
 
 [node name="TextureButton2" type="TextureButton" parent="MainTab/GridContainer"]
 layout_mode = 2
 texture_normal = ExtResource("30_kcb1g")
 texture_hover = ExtResource("31_e4cxl")
+texture_disabled = ExtResource("32_maqha")
 
 [node name="TextureButton3" type="TextureButton" parent="MainTab/GridContainer"]
 layout_mode = 2
+disabled = true
 texture_normal = ExtResource("30_kcb1g")
 texture_hover = ExtResource("31_e4cxl")
+texture_disabled = ExtResource("32_maqha")
 
 [node name="TextureButton4" type="TextureButton" parent="MainTab/GridContainer"]
 layout_mode = 2
+disabled = true
 texture_normal = ExtResource("30_kcb1g")
 texture_hover = ExtResource("31_e4cxl")
+texture_disabled = ExtResource("32_maqha")
 
 [node name="TextureButton5" type="TextureButton" parent="MainTab/GridContainer"]
 layout_mode = 2
+disabled = true
 texture_normal = ExtResource("30_kcb1g")
 texture_hover = ExtResource("31_e4cxl")
+texture_disabled = ExtResource("32_maqha")
 
 [node name="TextureButton6" type="TextureButton" parent="MainTab/GridContainer"]
 layout_mode = 2
+disabled = true
 texture_normal = ExtResource("30_kcb1g")
 texture_hover = ExtResource("31_e4cxl")
+texture_disabled = ExtResource("32_maqha")
 
 [node name="SideTabLabel" type="RichTextLabel" parent="."]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -714,6 +742,7 @@ deselect_on_focus_loss_enabled = false
 drag_and_drop_selection_enabled = false
 
 [node name="TabLabel" type="RichTextLabel" parent="."]
+visible = false
 anchors_preset = -1
 anchor_left = 0.024
 anchor_top = 0.216
@@ -740,3 +769,8 @@ deselect_on_focus_loss_enabled = false
 drag_and_drop_selection_enabled = false
 
 [connection signal="timeout" from="OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HeatBeat" to="." method="HeartBeat"]
+[connection signal="pressed" from="InventoryUI/VBoxContainer/MainTabButton" to="." method="MainTabButtonPressed"]
+[connection signal="pressed" from="InventoryUI/VBoxContainer/InventoryTabButton" to="." method="InventoryTabButtonPressed"]
+[connection signal="pressed" from="InventoryTab/HBoxContainer/MaterialsButton" to="." method="ShowMaterialsTab"]
+[connection signal="pressed" from="InventoryTab/HBoxContainer/IngredientsButton" to="." method="ShowIngredientsTab"]
+[connection signal="pressed" from="InventoryTab/HBoxContainer/KeyItemsButton" to="." method="ShowKeyItemsTab"]

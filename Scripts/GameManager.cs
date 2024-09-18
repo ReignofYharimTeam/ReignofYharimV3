@@ -29,7 +29,10 @@ public partial class GameManager : Node2D
 
     public static float TerminalVelocity = 200f;
 
-    public static List<ItemBase> Inventory;
+    public static List<ItemStack<ItemBase>> MaterialInventory;
+    public static List<ItemStack<ItemBase>> IngredientInventory;
+    public static List<ItemStack<ItemBase>> KeyItemInventory;
+
 
     public static HotbarValues CurrentlySelectedHotbar;
 
@@ -53,7 +56,9 @@ public partial class GameManager : Node2D
         playerGUI = GetNode<PlayerGUI>("PlayerGUI");
         cameraController.MakeCurrent();
 
-        Inventory = new List<ItemBase>();
+        MaterialInventory = new List<ItemStack<ItemBase>>();
+        IngredientInventory = new List<ItemStack<ItemBase>>();
+        KeyItemInventory = new List<ItemStack<ItemBase>>();
         CurrentlySelectedHotbar = HotbarValues.Melee;
         playerGUI.Hotbar.Texture = MeleeSelectedSlot;
 
