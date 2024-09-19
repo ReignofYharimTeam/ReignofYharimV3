@@ -1,15 +1,12 @@
 using Godot;
 using System;
 
-public partial class EquipmentItem : Node
+public abstract partial class EquipmentItem : Node
 {
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
-	{
-	}
+    [Export] public Sprite2D weaponSpriteInHand;
+    [Export] ItemBase itemBase;
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
+    public virtual void onInteraction(bool Success) { /*...*/ }
+    public virtual void onAltInteraction(bool Success) { /*...*/ }
+    public virtual void onEnemyHit(NPCHitBox hitBox) { /*...*/ }
 }
