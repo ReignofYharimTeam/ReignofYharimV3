@@ -7,11 +7,13 @@ public partial class ItemSlot : TextureButton
     [Export] public Label ItemStackNumContainer;
 
     public ItemBase item;
+    public int slotNum = 0;
 
     private void OnMouseEntered()
     {
-        if (item != null) GameManager.playerGUI.SideTabLabel.Text =
-                "[font_size=30][center]" + item.ItemName + "[color=#999999](" + ItemStackNumContainer.Text + ")[/color][/center][font_size=25]\n"
-                + item.ItemDescription;
+        GameManager.playerGUI.InventorySlots[GameManager.playerGUI.CurrentlySelectedInvSlot].TextureNormal = GameManager.playerGUI.unselectedItemSlotTex;
+        GameManager.playerGUI.InventorySlots[slotNum].TextureNormal = GameManager.playerGUI.selectedItemSlotTex;
+
+        GameManager.playerGUI.CurrentlySelectedInvSlot = slotNum;
     }
 }

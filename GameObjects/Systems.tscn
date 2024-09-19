@@ -28,4 +28,3 @@ position_smoothing_speed = 25.0
 [node name="BuffSystem" parent="." instance=ExtResource("4_icl10")]
 
 [node name="PlayerGUI" parent="." instance=ExtResource("6_br7sj")]
-follow_viewport_enabled = false

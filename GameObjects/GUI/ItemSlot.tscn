@@ -1,8 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://ck1qca8r8liaw"]
+[gd_scene load_steps=3 format=3 uid="uid://ck1qca8r8liaw"]
 
 [ext_resource type="Texture2D" uid="uid://baclnbxicuafw" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/ItemSlotUnselected.png" id="1_0shx6"]
 [ext_resource type="Script" path="res://Scripts/GUIs/ItemSlot.cs" id="2_mao4o"]
-[ext_resource type="Texture2D" uid="uid://b3o56on22f217" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/ItemSlotSelected.png" id="2_rqlix"]
 
 [node name="ItemSlot" type="TextureButton" node_paths=PackedStringArray("ItemImgContainer", "ItemStackNumContainer")]
 custom_minimum_size = Vector2(80, 80)
@@ -10,7 +9,6 @@ button_mask = 0
 shortcut_feedback = false
 shortcut_in_tooltip = false
 texture_normal = ExtResource("1_0shx6")
-texture_hover = ExtResource("2_rqlix")
 stretch_mode = 5
 script = ExtResource("2_mao4o")
 ItemImgContainer = NodePath("TextureRect")
@@ -41,3 +39,5 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
 uppercase = true
+
+[connection signal="mouse_entered" from="." to="." method="OnMouseEntered"]

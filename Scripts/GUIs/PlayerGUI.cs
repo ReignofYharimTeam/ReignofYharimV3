@@ -2,6 +2,15 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
+public enum CurrentOpenTab
+{
+    Closed,
+    MainTab,
+    InventoryTab_Material,
+    InventoryTab_Ingredient,
+    InventoryTab_KeyItem,
+}
+
 public partial class PlayerGUI : CanvasLayer
 {
     private readonly String EQUIPMENT_TAB_STRING = "[center][color=#f7c316]EQUIPMENT[/color]";
@@ -12,6 +21,8 @@ public partial class PlayerGUI : CanvasLayer
     private readonly int ITEM_SLOT_ROW_NUM = 8;
 
     [Export] public PackedScene ItemSlotBase;
+    [Export] public Texture2D selectedItemSlotTex;
+    [Export] public Texture2D unselectedItemSlotTex;
 
     [Export] public TextureProgressBar HealthBar;
     [Export] public TextureProgressBar ManaBar;
@@ -31,6 +42,8 @@ public partial class PlayerGUI : CanvasLayer
 
     [Export] public Control InventoryTabGridContainer;
 
+    public CurrentOpenTab CurrentTab = CurrentOpenTab.Closed;
+    public int CurrentlySelectedInvSlot = 0;
 
     public bool Beat = false;
     public bool UnBeating = false;
@@ -39,7 +52,7 @@ public partial class PlayerGUI : CanvasLayer
 
     public bool inventoryOpened = false;
 
-    private List<ItemSlot> InventorySlots;
+    public List<ItemSlot> InventorySlots;
 
     public override void _Ready()
     {
@@ -63,58 +76,118 @@ public partial class PlayerGUI : CanvasLayer
             else CloseInventory();
         }
 
-        if (Input.IsActionJustPressed("UI_HotbarSelectMelee"))
+        if (!inventoryOpened)
         {
-            Hotbar.Texture = GameManager.manager.MeleeSelectedSlot;
-            GameManager.CurrentlySelectedHotbar = HotbarValues.Melee;
-        }
-        if (Input.IsActionJustPressed("UI_HotbarSelectRange"))
-        {
-            Hotbar.Texture = GameManager.manager.RangeSelectedSlot;
-            GameManager.CurrentlySelectedHotbar = HotbarValues.Range;
-        }
-        if (Input.IsActionJustPressed("UI_HotbarSelectMagic"))
-        {
-            Hotbar.Texture = GameManager.manager.MagicSelectedSlot;
-            GameManager.CurrentlySelectedHotbar = HotbarValues.Magic;
-        }
-        if (Input.IsActionJustPressed("UI_HotbarSelectMoveRight"))
-        {
-            switch (GameManager.CurrentlySelectedHotbar)
+            if (Input.IsActionJustPressed("UI_HotbarSelectMelee"))
             {
-                case HotbarValues.Melee:
-                    Hotbar.Texture = GameManager.manager.RangeSelectedSlot;
-                    GameManager.CurrentlySelectedHotbar = HotbarValues.Range;
-                    break;
-                case HotbarValues.Range:
-                    Hotbar.Texture = GameManager.manager.MagicSelectedSlot;
-                    GameManager.CurrentlySelectedHotbar = HotbarValues.Magic;
-                    break;
-                case HotbarValues.Magic:
-                    Hotbar.Texture = GameManager.manager.MeleeSelectedSlot;
-                    GameManager.CurrentlySelectedHotbar = HotbarValues.Melee;
-                    break;
+                Hotbar.Texture = GameManager.manager.MeleeSelectedSlot;
+                GameManager.CurrentlySelectedHotbar = HotbarValues.Melee;
             }
-        }
-        if (Input.IsActionJustPressed("UI_HotbarSelectMoveLeft"))
-        {
-            switch (GameManager.CurrentlySelectedHotbar)
+            if (Input.IsActionJustPressed("UI_HotbarSelectRange"))
             {
-                case HotbarValues.Melee:
-                    Hotbar.Texture = GameManager.manager.MagicSelectedSlot;
-                    GameManager.CurrentlySelectedHotbar = HotbarValues.Magic;
-                    break;
-                case HotbarValues.Range:
-                    Hotbar.Texture = GameManager.manager.MeleeSelectedSlot;
-                    GameManager.CurrentlySelectedHotbar = HotbarValues.Melee;
-                    break;
-                case HotbarValues.Magic:
-                    Hotbar.Texture = GameManager.manager.RangeSelectedSlot;
-                    GameManager.CurrentlySelectedHotbar = HotbarValues.Range;
-                    break;
+                Hotbar.Texture = GameManager.manager.RangeSelectedSlot;
+                GameManager.CurrentlySelectedHotbar = HotbarValues.Range;
+            }
+            if (Input.IsActionJustPressed("UI_HotbarSelectMagic"))
+            {
+                Hotbar.Texture = GameManager.manager.MagicSelectedSlot;
+                GameManager.CurrentlySelectedHotbar = HotbarValues.Magic;
+            }
+            if (Input.IsActionJustPressed("UI_HotbarSelectMoveRight"))
+            {
+                switch (GameManager.CurrentlySelectedHotbar)
+                {
+                    case HotbarValues.Melee:
+                        Hotbar.Texture = GameManager.manager.RangeSelectedSlot;
+                        GameManager.CurrentlySelectedHotbar = HotbarValues.Range;
+                        break;
+                    case HotbarValues.Range:
+                        Hotbar.Texture = GameManager.manager.MagicSelectedSlot;
+                        GameManager.CurrentlySelectedHotbar = HotbarValues.Magic;
+                        break;
+                    case HotbarValues.Magic:
+                        Hotbar.Texture = GameManager.manager.MeleeSelectedSlot;
+                        GameManager.CurrentlySelectedHotbar = HotbarValues.Melee;
+                        break;
+                }
+            }
+            if (Input.IsActionJustPressed("UI_HotbarSelectMoveLeft"))
+            {
+                switch (GameManager.CurrentlySelectedHotbar)
+                {
+                    case HotbarValues.Melee:
+                        Hotbar.Texture = GameManager.manager.MagicSelectedSlot;
+                        GameManager.CurrentlySelectedHotbar = HotbarValues.Magic;
+                        break;
+                    case HotbarValues.Range:
+                        Hotbar.Texture = GameManager.manager.MeleeSelectedSlot;
+                        GameManager.CurrentlySelectedHotbar = HotbarValues.Melee;
+                        break;
+                    case HotbarValues.Magic:
+                        Hotbar.Texture = GameManager.manager.RangeSelectedSlot;
+                        GameManager.CurrentlySelectedHotbar = HotbarValues.Range;
+                        break;
+                }
             }
         }
 
+        if (inventoryOpened)
+        {
+            if (CurrentTab == CurrentOpenTab.InventoryTab_Material ||
+                CurrentTab == CurrentOpenTab.InventoryTab_Ingredient ||
+                CurrentTab == CurrentOpenTab.InventoryTab_KeyItem)
+            {
+                if (Input.IsActionJustPressed("UI_InventoryLeft"))
+                {
+                    if (CurrentTab == CurrentOpenTab.InventoryTab_KeyItem)
+                    {
+                        ShowIngredientsTab();
+                    } else if (CurrentTab == CurrentOpenTab.InventoryTab_Ingredient)
+                    {
+                        ShowMaterialsTab();
+                    }
+                } else if (Input.IsActionJustPressed("UI_InventoryRight")) {
+                    if (CurrentTab == CurrentOpenTab.InventoryTab_Material)
+                    {
+                        ShowIngredientsTab();
+                    }
+                    else if (CurrentTab == CurrentOpenTab.InventoryTab_Ingredient)
+                    {
+                        ShowKeyItemsTab();
+                    }
+                }
+
+                int currentSlot = CurrentlySelectedInvSlot;
+
+                if (Input.IsActionJustPressed("UI_SelectionMoveUp")) CurrentlySelectedInvSlot -= ITEM_SLOT_ROW_NUM;
+                else if (Input.IsActionJustPressed("UI_SelectionMoveDown")) CurrentlySelectedInvSlot += ITEM_SLOT_ROW_NUM;
+                else if (Input.IsActionJustPressed("UI_SelectionMoveLeft")) CurrentlySelectedInvSlot -= 1;
+                else if (Input.IsActionJustPressed("UI_SelectionMoveRight")) CurrentlySelectedInvSlot += 1;
+
+                if (CurrentlySelectedInvSlot < 0) CurrentlySelectedInvSlot = 0;
+                if (CurrentlySelectedInvSlot > InventorySlots.Count - 1) CurrentlySelectedInvSlot = InventorySlots.Count - 1;
+
+                InventorySlots[currentSlot].TextureNormal = unselectedItemSlotTex;
+                InventorySlots[CurrentlySelectedInvSlot].TextureNormal = selectedItemSlotTex;
+
+                if (InventorySlots[currentSlot].item != null) 
+                    GameManager.playerGUI.SideTabLabel.Text =
+                        "[font_size=30][center]" + InventorySlots[currentSlot].item.ItemName + "[color=#999999]("
+                        + InventorySlots[currentSlot].ItemStackNumContainer.Text + ")[/color][/center][font_size=25]\n"
+                        + InventorySlots[currentSlot].item.ItemDescription;
+            }
+
+            // TODO: when beastiary and the other thing is
+            // added, make sure to set this up correctly
+            if (Input.IsActionJustPressed("UI_TabMoveUp"))
+            {
+                MainTabButtonPressed();
+            }
+            if (Input.IsActionJustPressed("UI_TabMoveDown"))
+            {
+                InventoryTabButtonPressed();
+            }
+        }
 
 
         // SET HEALTH + MANA
@@ -156,10 +229,12 @@ public partial class PlayerGUI : CanvasLayer
         material.SetShaderParameter("AlphaChannelMultiplier", HeartCrackVisibility);
     }
 
+
     private void OpenInventory()
     {
         SideTabLabel.Text = string.Empty;
         TabLabel.Text = EQUIPMENT_TAB_STRING;
+        CurrentTab = CurrentOpenTab.MainTab;
 
         InventoryUI.Show();
         MainTab.Show();
@@ -168,6 +243,7 @@ public partial class PlayerGUI : CanvasLayer
     }
     private void CloseInventory()
     {
+        CurrentTab = CurrentOpenTab.Closed;
         InventoryUI.Hide();
         MainTab.Hide();
         InventoryTab.Hide();
@@ -181,6 +257,7 @@ public partial class PlayerGUI : CanvasLayer
         MainTab.Show();
 
         TabLabel.Text = EQUIPMENT_TAB_STRING;
+        CurrentTab = CurrentOpenTab.MainTab;
     }
 
     private void InventoryTabButtonPressed()
@@ -195,6 +272,9 @@ public partial class PlayerGUI : CanvasLayer
     // I'm sorry...
     private void ShowMaterialsTab()
     {
+        CurrentlySelectedInvSlot = 0;
+        CurrentTab = CurrentOpenTab.InventoryTab_Material;
+
         TabLabel.Text = MATERIALS_TAB_STRING;
 
         int requiredExtraInvSpace = InventorySlots.Count / ITEM_SLOT_ROW_NUM;
@@ -223,11 +303,13 @@ public partial class PlayerGUI : CanvasLayer
             }
         }
 
-        foreach (var slot in InventorySlots)
+        for (int i = 0; i < InventorySlots.Count; i++)
         {
-            slot.ItemImgContainer.Texture = null;
-            slot.ItemStackNumContainer.Text = string.Empty;
-            slot.item = null;
+            InventorySlots[i].ItemImgContainer.Texture = null;
+            InventorySlots[i].ItemStackNumContainer.Text = string.Empty;
+            InventorySlots[i].TextureNormal = unselectedItemSlotTex;
+            InventorySlots[i].item = null;
+            InventorySlots[i].slotNum = i;
         }
 
         for (int i = 0; i < GameManager.MaterialInventory.Count; i++)
@@ -240,6 +322,9 @@ public partial class PlayerGUI : CanvasLayer
 
     private void ShowIngredientsTab()
     {
+        CurrentlySelectedInvSlot = 0;
+        CurrentTab = CurrentOpenTab.InventoryTab_Ingredient;
+
         TabLabel.Text = INGREDIENT_TAB_STRING;
 
         int requiredExtraInvSpace = InventorySlots.Count / ITEM_SLOT_ROW_NUM;
@@ -268,11 +353,13 @@ public partial class PlayerGUI : CanvasLayer
             }
         }
 
-        foreach (var slot in InventorySlots)
+        for (int i = 0; i < InventorySlots.Count; i++)
         {
-            slot.ItemImgContainer.Texture = null;
-            slot.ItemStackNumContainer.Text = string.Empty;
-            slot.item = null;
+            InventorySlots[i].ItemImgContainer.Texture = null;
+            InventorySlots[i].ItemStackNumContainer.Text = string.Empty;
+            InventorySlots[i].TextureNormal = unselectedItemSlotTex;
+            InventorySlots[i].item = null;
+            InventorySlots[i].slotNum = i;
         }
 
         for (int i = 0; i < GameManager.IngredientInventory.Count; i++)
@@ -282,8 +369,12 @@ public partial class PlayerGUI : CanvasLayer
             InventorySlots[i].item = GameManager.IngredientInventory[i].Item;
         }
     }
+
     private void ShowKeyItemsTab()
     {
+        CurrentlySelectedInvSlot = 0;
+        CurrentTab = CurrentOpenTab.InventoryTab_KeyItem;
+
         TabLabel.Text = KEY_ITEMS_TAB_STRING;
 
         int requiredExtraInvSpace = InventorySlots.Count / ITEM_SLOT_ROW_NUM;
@@ -312,11 +403,13 @@ public partial class PlayerGUI : CanvasLayer
             }
         }
 
-        foreach (var slot in InventorySlots)
+        for (int i = 0; i < InventorySlots.Count; i++)
         {
-            slot.ItemImgContainer.Texture = null;
-            slot.ItemStackNumContainer.Text = string.Empty;
-            slot.item = null;
+            InventorySlots[i].ItemImgContainer.Texture = null;
+            InventorySlots[i].ItemStackNumContainer.Text = string.Empty;
+            InventorySlots[i].TextureNormal = unselectedItemSlotTex;
+            InventorySlots[i].item = null;
+            InventorySlots[i].slotNum = i;
         }
 
         for (int i = 0; i < GameManager.KeyItemInventory.Count; i++)
@@ -326,6 +419,7 @@ public partial class PlayerGUI : CanvasLayer
             InventorySlots[i].item = GameManager.KeyItemInventory[i].Item;
         }
     }
+
 
     private void HeartBeat()
     {
