@@ -13,6 +13,8 @@ public partial class PlayerScript : CharacterBody2D
     [Export] public float slamSpeedCoefficient = 5f;
     [Export] public float slamSpeed = 350.0f;
     [Export] public bool Jumping = false;
+
+    [Export] public Node2D Hand;
     
     private bool jumpBufferTicker = false;
 
