@@ -8,6 +8,6 @@ public partial class FriendlyProjectileHurtBox : Area2D
 
 	public override void _Ready()
 	{
-        parentProj = GetNode<FriendlyProjectile>("..");
+        parentProj = GetParent<FriendlyProjectile>();
     }
 }

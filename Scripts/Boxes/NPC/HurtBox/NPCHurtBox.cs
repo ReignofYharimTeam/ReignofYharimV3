@@ -8,7 +8,7 @@ public partial class NPCHurtBox : Area2D
 
     public override void _Ready()
     {
-        ParentNPC = GetNode<NPC>("..");
+        ParentNPC = GetParent<NPC>();
     }
 
     public override void _PhysicsProcess(double delta)

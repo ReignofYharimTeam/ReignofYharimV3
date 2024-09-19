@@ -8,7 +8,7 @@ public partial class EnemyProjectileHitBox : Area2D
 
     public override void _Ready()
     {
-        parentProj = GetNode<EnemyProjectile>("..");
+        parentProj = GetParent<EnemyProjectile>();
     }
 
     public override void _PhysicsProcess(double delta)

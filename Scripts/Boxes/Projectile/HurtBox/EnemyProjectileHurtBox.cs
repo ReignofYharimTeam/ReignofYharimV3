@@ -12,6 +12,6 @@ public partial class EnemyProjectileHurtBox : Area2D
 
 	public override void _Ready()
 	{
-        parentProj = GetNode<EnemyProjectile>("..");
+        parentProj = GetParent<EnemyProjectile>();
     }
 }

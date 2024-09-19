@@ -7,6 +7,6 @@ public partial class NPCHitBox : Area2D
 
 	public override void _Ready()
 	{
-		ParentNPC = GetNode<NPC>("..");
+		ParentNPC = GetParent<NPC>();
 	}
 }
