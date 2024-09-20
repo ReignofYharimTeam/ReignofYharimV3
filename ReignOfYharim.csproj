@@ -6,6 +6,7 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
   </PropertyGroup>
   <ItemGroup>
+    <Folder Include="Scripts\Boxes\MeleeItem\" />
     <Folder Include="Scripts\Boxes\NPC\" />
   </ItemGroup>
 </Project>

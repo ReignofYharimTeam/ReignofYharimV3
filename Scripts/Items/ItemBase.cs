@@ -15,6 +15,5 @@ public partial class ItemBase : Resource
     [Export(PropertyHint.MultilineText)] public string ItemDescription;
     [Export] public bool DespawnAtDistance;
     [Export] public bool AffectedByWorldGravity;
-    [Export] public bool SingleStack;
     [Export] public Texture2D ItemSlotTexture;
 }
