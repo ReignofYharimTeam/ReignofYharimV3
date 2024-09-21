@@ -13,7 +13,11 @@ public abstract partial class WeaponBase : EquipmentItem
     
     [Export] public Node2D Handle;
 
-    public virtual void onInteraction(bool Success) { /*...*/ }
-    public virtual void onAltInteraction(bool Success) { /*...*/ }
+    public virtual void onInteractionJustPressed() { /*...*/ }
+    public virtual void onAltInteractionJustPressed() { /*...*/ }
+    public virtual void onInteractionKeyDown() { /*...*/ }
+    public virtual void onAltInteractionKeyDown() { /*...*/ }
+    public virtual void onInteractionKeyRelease() { /*...*/ }
+    public virtual void onAltInteractionKeyRelease() { /*...*/ }
     public virtual void onEnemyHit(NPCHitBox hitBox) { /*...*/ }
 }
