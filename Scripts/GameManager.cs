@@ -33,6 +33,16 @@ public partial class GameManager : Node2D
     public static List<ItemStack<ItemBase>> IngredientInventory;
     public static List<ItemStack<ItemBase>> KeyItemInventory;
 
+    public static int MaximumAccessoriesAllowed = 2;
+
+    public static List<AccessoryItem> EquippedAccessories;
+    public static MeleeItemBase MeleeItemEquipped;
+    public static RangeItemBase RangeItemEquipped;
+
+
+    public static List<AccessoryItem> AvailableAccessories;
+
+
     public static HotbarValues CurrentlySelectedHotbar;
 
     public static Vector2 CalculateGravity(Vector2 currentVel, Vector2 GravityVector, float deltaTime, float? TerminalVel = null)
