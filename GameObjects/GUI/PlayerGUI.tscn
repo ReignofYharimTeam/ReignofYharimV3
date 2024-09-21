@@ -33,7 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://d2oc52i8fi7mx" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/MagicSlotSelected.png" id="29_jobl6"]
 [ext_resource type="Texture2D" uid="uid://dliepmgb06tdg" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlot.png" id="30_kcb1g"]
 [ext_resource type="Texture2D" uid="uid://cqke74lk7erby" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlotSelected.png" id="31_e4cxl"]
-[ext_resource type="Texture2D" uid="uid://bwtldv7yf3alv" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlotDisabled.png" id="32_maqha"]
+[ext_resource type="PackedScene" uid="uid://30nk043yhd44" path="res://GameObjects/GUI/AccessorySlot.tscn" id="32_ru82d"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4d6k"]
 shader = ExtResource("7_hx6yg")
@@ -163,12 +163,23 @@ _data = {
 "RESET": SubResource("Animation_f3dt4")
 }
 
-[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer")]
+[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer")]
 layer = 2
 script = ExtResource("1_6f0f7")
 ItemSlotBase = ExtResource("25_6ynui")
 selectedItemSlotTex = ExtResource("3_td4mq")
 unselectedItemSlotTex = ExtResource("4_yd4rg")
+AccessorySlotBase = ExtResource("32_ru82d")
+selectedAccessorySlot = ExtResource("31_e4cxl")
+unselectedAccesorySlot = ExtResource("30_kcb1g")
+selectedArmourSlot = ExtResource("16_4hbq3")
+unselectedArmourSlot = ExtResource("15_t7d3r")
+selectedMeleeSlot = ExtResource("14_e6u13")
+unselectedMeleeSlot = ExtResource("13_dbul4")
+selectedRangeSlot = ExtResource("27_ifpr3")
+unselectedRangeSlot = ExtResource("26_6xo2h")
+selectedMagicSlot = ExtResource("29_jobl6")
+unselectedMagicSlot = ExtResource("28_enh18")
 HealthBar = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthBar")
 ManaBar = NodePath("OverUI/MarginContainer/VBoxContainer/Mana/ManaBar")
 HeartOverlay = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HealthHeartCracks")
@@ -182,6 +193,7 @@ InventoryTab = NodePath("InventoryTab")
 SideTabLabel = NodePath("SideTabLabel")
 TabLabel = NodePath("TabLabel")
 InventoryTabGridContainer = NodePath("InventoryTab/ScrollContainer/InventoryTabGridContainer")
+AccessoryTabGridContainer = NodePath("MainTab/AccessoryGrid")
 
 [node name="OverUI" type="Control" parent="."]
 layout_mode = 3
@@ -645,6 +657,22 @@ scale = Vector2(2, 2)
 texture_normal = ExtResource("15_t7d3r")
 texture_hover = ExtResource("16_4hbq3")
 
+[node name="TextureRect" type="TextureRect" parent="MainTab/TextureButton3"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 4
+stretch_mode = 5
+
 [node name="HBoxContainer" type="HBoxContainer" parent="MainTab"]
 layout_mode = 1
 anchors_preset = 1
@@ -662,10 +690,42 @@ texture_normal = ExtResource("13_dbul4")
 texture_hover = ExtResource("14_e6u13")
 stretch_mode = 5
 
+[node name="TextureRect" type="TextureRect" parent="MainTab/HBoxContainer/TextureButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 4
+stretch_mode = 5
+
 [node name="TextureButton2" type="TextureButton" parent="MainTab/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("26_6xo2h")
 texture_hover = ExtResource("27_ifpr3")
+stretch_mode = 5
+
+[node name="TextureRect" type="TextureRect" parent="MainTab/HBoxContainer/TextureButton2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 4
 stretch_mode = 5
 
 [node name="TextureButton4" type="TextureButton" parent="MainTab/HBoxContainer"]
@@ -674,61 +734,38 @@ texture_normal = ExtResource("28_enh18")
 texture_hover = ExtResource("29_jobl6")
 stretch_mode = 5
 
-[node name="GridContainer" type="GridContainer" parent="MainTab"]
+[node name="TextureRect" type="TextureRect" parent="MainTab/HBoxContainer/TextureButton4"]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -70.0
-offset_top = -99.0
-offset_right = 70.0
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
+expand_mode = 4
+stretch_mode = 5
+
+[node name="AccessoryGrid" type="GridContainer" parent="MainTab"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -9.0
+offset_right = 120.0
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
-columns = 3
-
-[node name="TextureButton" type="TextureButton" parent="MainTab/GridContainer"]
-layout_mode = 2
-texture_normal = ExtResource("30_kcb1g")
-texture_hover = ExtResource("31_e4cxl")
-texture_disabled = ExtResource("32_maqha")
-
-[node name="TextureButton2" type="TextureButton" parent="MainTab/GridContainer"]
-layout_mode = 2
-texture_normal = ExtResource("30_kcb1g")
-texture_hover = ExtResource("31_e4cxl")
-texture_disabled = ExtResource("32_maqha")
-
-[node name="TextureButton3" type="TextureButton" parent="MainTab/GridContainer"]
-layout_mode = 2
-disabled = true
-texture_normal = ExtResource("30_kcb1g")
-texture_hover = ExtResource("31_e4cxl")
-texture_disabled = ExtResource("32_maqha")
-
-[node name="TextureButton4" type="TextureButton" parent="MainTab/GridContainer"]
-layout_mode = 2
-disabled = true
-texture_normal = ExtResource("30_kcb1g")
-texture_hover = ExtResource("31_e4cxl")
-texture_disabled = ExtResource("32_maqha")
-
-[node name="TextureButton5" type="TextureButton" parent="MainTab/GridContainer"]
-layout_mode = 2
-disabled = true
-texture_normal = ExtResource("30_kcb1g")
-texture_hover = ExtResource("31_e4cxl")
-texture_disabled = ExtResource("32_maqha")
-
-[node name="TextureButton6" type="TextureButton" parent="MainTab/GridContainer"]
-layout_mode = 2
-disabled = true
-texture_normal = ExtResource("30_kcb1g")
-texture_hover = ExtResource("31_e4cxl")
-texture_disabled = ExtResource("32_maqha")
+columns = 5
 
 [node name="SideTabLabel" type="RichTextLabel" parent="."]
 visible = false

@@ -58,48 +58,50 @@ public partial class PlayerScript : CharacterBody2D
         // Add the gravity
         if (!IsOnFloor())
         {
-            if (Input.IsActionPressed("Player_SlamDown"))
+            if (Input.IsActionPressed("Player_SlamDown") && !GameManager.playerGUI.inventoryOpened)
                 velocity = GameManager.CalculatePlayerSlamVelocity(velocity, GetGravity(), (float)delta, slamSpeed, slamSpeedCoefficient);
             else
                 velocity = GameManager.CalculateGravity(velocity, GetGravity(), (float)delta);
         }
 
+        if (!GameManager.playerGUI.inventoryOpened)
+        {
+            // Jump + jump bufferring
+            if (Input.IsActionJustReleased("Player_Jump"))
+            {
+                Jumping = false;
+            }
 
-        // Jump + jump bufferring
-        if (Input.IsActionJustReleased("Player_Jump"))
-        {
-            Jumping = false;
-        }
+            if (Input.IsActionJustPressed("Player_Jump") && !IsOnFloor())
+            {
+                jumpBufferTicker = true;
+                timer.Start();
+            }
+            if (IsOnFloor() && jumpBufferTicker)
+            {
+                jumpBufferTicker = false;
+                Jumping = true;
+                jumpTimeTimer.Start();
+            }
+            if (Input.IsActionJustPressed("Player_Jump") && IsOnFloor())
+            {
+                Jumping = true;
+                jumpTimeTimer.Start();
+            }
 
-        if (Input.IsActionJustPressed("Player_Jump") && !IsOnFloor())
-        {
-            jumpBufferTicker = true;
-            timer.Start();
-        }
-        if (IsOnFloor() && jumpBufferTicker)
-        {
-            jumpBufferTicker = false;
-            Jumping = true;
-            jumpTimeTimer.Start();
-        }
-        if (Input.IsActionJustPressed("Player_Jump") && IsOnFloor())
-        {
-            Jumping = true;
-            jumpTimeTimer.Start();
-        }
-
-        if (Jumping && Input.IsActionPressed("Player_Jump"))
-        {
-            velocity.Y = jumpVelocity;
+            if (Jumping && Input.IsActionPressed("Player_Jump"))
+            {
+                velocity.Y = jumpVelocity;
+            }
         }
 
 
         // Basic bitch movement lmao
         if (Input.IsActionPressed("Player_RightMovement") && Input.IsActionPressed("Player_LeftMovement")) 
             velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
-        else if (Input.IsActionPressed("Player_RightMovement"))
+        else if (Input.IsActionPressed("Player_RightMovement") && !GameManager.playerGUI.inventoryOpened)
             velocity.X = Mathf.MoveToward(velocity.X, maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
-        else if (Input.IsActionPressed("Player_LeftMovement"))
+        else if (Input.IsActionPressed("Player_LeftMovement") && !GameManager.playerGUI.inventoryOpened)
             velocity.X = Mathf.MoveToward(velocity.X, -maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
         else velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
 

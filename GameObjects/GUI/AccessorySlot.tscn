@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://30nk043yhd44"]
+
+[ext_resource type="Texture2D" uid="uid://dliepmgb06tdg" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlot.png" id="1_nasf5"]
+[ext_resource type="Texture2D" uid="uid://cqke74lk7erby" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlotSelected.png" id="2_r46w6"]
+[ext_resource type="Texture2D" uid="uid://bwtldv7yf3alv" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlotDisabled.png" id="3_dpcxb"]
+[ext_resource type="Script" path="res://Scripts/GUIs/AccessorySlot.cs" id="4_ehocy"]
+
+[node name="AccessorySlot" type="TextureButton" node_paths=PackedStringArray("ItemImgContainer")]
+texture_normal = ExtResource("1_nasf5")
+texture_hover = ExtResource("2_r46w6")
+texture_disabled = ExtResource("3_dpcxb")
+script = ExtResource("4_ehocy")
+ItemImgContainer = NodePath("TextureRect")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 5

@@ -24,6 +24,22 @@ public partial class PlayerGUI : CanvasLayer
     [Export] public Texture2D selectedItemSlotTex;
     [Export] public Texture2D unselectedItemSlotTex;
 
+    [Export] public PackedScene AccessorySlotBase;
+    [Export] public Texture2D selectedAccessorySlot;
+    [Export] public Texture2D unselectedAccesorySlot;
+
+    [Export] public Texture2D selectedArmourSlot;
+    [Export] public Texture2D unselectedArmourSlot;
+
+    [Export] public Texture2D selectedMeleeSlot;
+    [Export] public Texture2D unselectedMeleeSlot;
+
+    [Export] public Texture2D selectedRangeSlot;
+    [Export] public Texture2D unselectedRangeSlot;
+
+    [Export] public Texture2D selectedMagicSlot;
+    [Export] public Texture2D unselectedMagicSlot;
+
     [Export] public TextureProgressBar HealthBar;
     [Export] public TextureProgressBar ManaBar;
     [Export] public TextureRect HeartOverlay;
@@ -41,6 +57,8 @@ public partial class PlayerGUI : CanvasLayer
     [Export] public RichTextLabel TabLabel;
 
     [Export] public Control InventoryTabGridContainer;
+    [Export] public Control AccessoryTabGridContainer;
+
 
     public CurrentOpenTab CurrentTab = CurrentOpenTab.Closed;
     public int CurrentlySelectedInvSlot = 0;
@@ -53,6 +71,7 @@ public partial class PlayerGUI : CanvasLayer
     public bool inventoryOpened = false;
 
     public List<ItemSlot> InventorySlots;
+    public List<AccessorySlot> AccessorySlots;
 
     public override void _Ready()
     {
@@ -60,10 +79,19 @@ public partial class PlayerGUI : CanvasLayer
         ManaPlayer.Play("ManaMotion");
 
         InventorySlots = new List<ItemSlot>();
+        AccessorySlots = new List<AccessorySlot>();
 
         foreach (var slot in InventoryTabGridContainer.GetChildren())
         {
             InventorySlots.Add(slot.GetNode<ItemSlot>("."));
+        }
+
+        for (int i = 0; i < GameManager.MaximumAccessoriesAllowed; i++)
+        {
+            AccessorySlot slot = AccessorySlotBase.Instantiate<AccessorySlot>();
+            AccessoryTabGridContainer.AddChild(slot);
+
+            AccessorySlots.Add(slot);
         }
     }
 
@@ -240,7 +268,9 @@ public partial class PlayerGUI : CanvasLayer
         MainTab.Show();
         SideTabLabel.Show();
         TabLabel.Show();
+        MainTabButtonPressed();
     }
+
     private void CloseInventory()
     {
         CurrentTab = CurrentOpenTab.Closed;
@@ -258,6 +288,21 @@ public partial class PlayerGUI : CanvasLayer
 
         TabLabel.Text = EQUIPMENT_TAB_STRING;
         CurrentTab = CurrentOpenTab.MainTab;
+
+        foreach (var slot in AccessorySlots)
+        {
+            slot.QueueFree();
+        }
+
+        AccessorySlots.Clear();
+
+        for (int i = 0; i < GameManager.MaximumAccessoriesAllowed; i++)
+        {
+            AccessorySlot slot = AccessorySlotBase.Instantiate<AccessorySlot>();
+            AccessoryTabGridContainer.AddChild(slot);
+
+            AccessorySlots.Add(slot);
+        }
     }
 
     private void InventoryTabButtonPressed()
@@ -289,7 +334,7 @@ public partial class PlayerGUI : CanvasLayer
             for (int i = 0; i < requiredExtraInvSpace * ITEM_SLOT_ROW_NUM; i++)
             {
                 ItemSlot newSlot = ItemSlotBase.Instantiate<ItemSlot>();
-                newSlot.Reparent(InventoryTabGridContainer, false);
+                InventoryTabGridContainer.AddChild(newSlot);
 
                 InventorySlots.Add(newSlot);
             }
@@ -339,7 +384,7 @@ public partial class PlayerGUI : CanvasLayer
             for (int i = 0; i < requiredExtraInvSpace * ITEM_SLOT_ROW_NUM; i++)
             {
                 ItemSlot newSlot = ItemSlotBase.Instantiate<ItemSlot>();
-                newSlot.Reparent(InventoryTabGridContainer, false);
+                InventoryTabGridContainer.AddChild(newSlot);
 
                 InventorySlots.Add(newSlot);
             }
@@ -389,7 +434,7 @@ public partial class PlayerGUI : CanvasLayer
             for (int i = 0; i < requiredExtraInvSpace * ITEM_SLOT_ROW_NUM; i++)
             {
                 ItemSlot newSlot = ItemSlotBase.Instantiate<ItemSlot>();
-                newSlot.Reparent(InventoryTabGridContainer, false);
+                InventoryTabGridContainer.AddChild(newSlot);
 
                 InventorySlots.Add(newSlot);
             }

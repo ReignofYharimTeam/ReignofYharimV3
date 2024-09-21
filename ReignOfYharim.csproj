@@ -6,6 +6,10 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Scripts\Items\WeaponBases\**" />
+    <EmbeddedResource Remove="Scripts\Items\WeaponBases\**" />
+  </ItemGroup>
+  <ItemGroup>
     <Folder Include="Scripts\Boxes\MeleeItem\" />
     <Folder Include="Scripts\Boxes\NPC\" />
   </ItemGroup>
