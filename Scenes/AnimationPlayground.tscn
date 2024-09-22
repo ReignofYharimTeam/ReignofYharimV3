@@ -1,0 +1,159 @@
+[gd_scene load_steps=12 format=3 uid="uid://cxgmwcssmvyo0"]
+
+[ext_resource type="Texture2D" uid="uid://co7b0cplc78er" path="res://Textures/PlayerTextures/Player.png" id="1_t4dxb"]
+[ext_resource type="Texture2D" uid="uid://lj5u0ewtytri" path="res://Textures/ItemTextures/WeaponTextures/LongSwordTextures/Wulfrum_Saber_LongSword.png" id="2_ywn5u"]
+
+[sub_resource type="Animation" id="Animation_30qil"]
+resource_name = "Longsword_Idle"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.99, 0.99), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_kr4p7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_f1f3l"]
+resource_name = "Longsword_SwingStart"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(4, -8), Vector2(0, -15), Vector2(0.5, -15.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -1.74533, -1.8326]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xhfrw"]
+_data = {
+"Longsword_Idle": SubResource("Animation_30qil"),
+"Longsword_SwingStart": SubResource("Animation_f1f3l"),
+"RESET": SubResource("Animation_kr4p7")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_iivxl"]
+animation = &"Longsword_Idle"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t7wrn"]
+animation = &"Longsword_SwingStart"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jpnm2"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ong31"]
+advance_mode = 2
+advance_condition = &"Swinging"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ev0l8"]
+states/End/position = Vector2(1140, 100)
+states/Longsword_Idle/node = SubResource("AnimationNodeAnimation_iivxl")
+states/Longsword_Idle/position = Vector2(374, 100)
+states/Longsword_SwingStart/node = SubResource("AnimationNodeAnimation_t7wrn")
+states/Longsword_SwingStart/position = Vector2(601, 100)
+states/Start/position = Vector2(227, 100)
+transitions = ["Start", "Longsword_Idle", SubResource("AnimationNodeStateMachineTransition_jpnm2"), "Longsword_Idle", "Longsword_SwingStart", SubResource("AnimationNodeStateMachineTransition_ong31")]
+graph_offset = Vector2(19, 6)
+
+[node name="AnimatorPlayground" type="Node2D"]
+
+[node name="Player" type="Sprite2D" parent="."]
+position = Vector2(5, -9)
+texture = ExtResource("1_t4dxb")
+
+[node name="Handle" type="Node2D" parent="."]
+
+[node name="WulfrumSaberLongSword" type="Sprite2D" parent="Handle"]
+position = Vector2(15, 0)
+rotation = 0.785398
+texture = ExtResource("2_ywn5u")
+
+[node name="AnimationTree" type="AnimationTree" parent="Handle"]
+libraries = {
+"": SubResource("AnimationLibrary_xhfrw")
+}
+tree_root = SubResource("AnimationNodeStateMachine_ev0l8")
+parameters/conditions/Swinging = false
