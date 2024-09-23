@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://co7b0cplc78er" path="res://Textures/PlayerTextures/Player.png" id="1_t4dxb"]
 [ext_resource type="Texture2D" uid="uid://lj5u0ewtytri" path="res://Textures/ItemTextures/WeaponTextures/LongSwordTextures/Wulfrum_Saber_LongSword.png" id="2_ywn5u"]
+[ext_resource type="AnimationNodeStateMachine" uid="uid://c2ml13dse22mg" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Longsword/LongswordAnimationNodeStateMachine.tres" id="3_0kr23"]
 
 [sub_resource type="Animation" id="Animation_30qil"]
 resource_name = "Longsword_Idle"
@@ -9,10 +10,34 @@ length = 2.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:scale")
+tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0, 1, 2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
@@ -60,7 +85,8 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_f1f3l"]
 resource_name = "Longsword_SwingStart"
-length = 0.3
+length = 0.35
+step = 0.01
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -68,10 +94,10 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.025, 0.05, 0.15, 0.2, 0.25, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(4, -8), Vector2(0, -15), Vector2(0.5, -15.5)]
+"values": [Vector2(0, 0), Vector2(4, -8), Vector2(0, -15), Vector2(0.5, -16), Vector2(16, -13), Vector2(16.5, 1.5), Vector2(17, 2)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -80,10 +106,171 @@ tracks/1/path = NodePath(".:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.3),
+"times": PackedFloat32Array(0, 0.05, 0.15, 0.2, 0.25, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -1.74533, -1.8326, -0.610865, 0.523599, 0.610865]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_sghxq"]
+resource_name = "Longsword_SwingUp"
+length = 0.12
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.12),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.0, -1.74533, -1.8326]
+"values": [Vector2(17, 2), Vector2(15, -15.5), Vector2(14, -17)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.610865, -0.994838, -1.0472]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_v5oga"]
+resource_name = "Longsword_SwngDown"
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03, 0.1, 0.2, 0.24, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(14, -17), Vector2(10, -5), Vector2(0, -4.5), Vector2(-2, -4), Vector2(16, -4), Vector2(16.5, -4), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-1.0472, 0.174533, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.24, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1.5, 1.5), Vector2(1.5, 1.5), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_m561v"]
+resource_name = "Longsword_SwingOneEnd"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(17, 2), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.610865, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_gwmmb"]
+resource_name = "Longsword_SwingTwoEnd"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(14, -17), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-1.0472, 0.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -101,42 +288,13 @@ tracks/2/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xhfrw"]
 _data = {
 "Longsword_Idle": SubResource("Animation_30qil"),
-"Longsword_SwingStart": SubResource("Animation_f1f3l"),
+"Longsword_SwingOne": SubResource("Animation_f1f3l"),
+"Longsword_SwingOneEnd": SubResource("Animation_m561v"),
+"Longsword_SwingStab": SubResource("Animation_v5oga"),
+"Longsword_SwingTwo": SubResource("Animation_sghxq"),
+"Longsword_SwingTwoEnd": SubResource("Animation_gwmmb"),
 "RESET": SubResource("Animation_kr4p7")
 }
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_iivxl"]
-animation = &"Longsword_Idle"
-use_custom_timeline = true
-timeline_length = 1.0
-stretch_time_scale = true
-start_offset = 0.0
-loop_mode = 1
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t7wrn"]
-animation = &"Longsword_SwingStart"
-use_custom_timeline = true
-timeline_length = 1.0
-stretch_time_scale = true
-start_offset = 0.0
-loop_mode = 0
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jpnm2"]
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ong31"]
-advance_mode = 2
-advance_condition = &"Swinging"
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ev0l8"]
-states/End/position = Vector2(1140, 100)
-states/Longsword_Idle/node = SubResource("AnimationNodeAnimation_iivxl")
-states/Longsword_Idle/position = Vector2(374, 100)
-states/Longsword_SwingStart/node = SubResource("AnimationNodeAnimation_t7wrn")
-states/Longsword_SwingStart/position = Vector2(601, 100)
-states/Start/position = Vector2(227, 100)
-transitions = ["Start", "Longsword_Idle", SubResource("AnimationNodeStateMachineTransition_jpnm2"), "Longsword_Idle", "Longsword_SwingStart", SubResource("AnimationNodeStateMachineTransition_ong31")]
-graph_offset = Vector2(19, 6)
 
 [node name="AnimatorPlayground" type="Node2D"]
 
@@ -155,5 +313,5 @@ texture = ExtResource("2_ywn5u")
 libraries = {
 "": SubResource("AnimationLibrary_xhfrw")
 }
-tree_root = SubResource("AnimationNodeStateMachine_ev0l8")
+tree_root = ExtResource("3_0kr23")
 parameters/conditions/Swinging = false

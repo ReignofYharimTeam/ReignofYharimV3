@@ -1,0 +1,91 @@
+[gd_resource type="AnimationNodeStateMachine" load_steps=17 format=3 uid="uid://c2ml13dse22mg"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_iivxl"]
+animation = &"Longsword_Idle"
+use_custom_timeline = true
+timeline_length = 2.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t7wrn"]
+animation = &"Longsword_SwingOne"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jv646"]
+animation = &"Longsword_SwingOneEnd"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u4pxu"]
+animation = &"Longsword_SwingStab"
+use_custom_timeline = true
+timeline_length = 0.8
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dnj17"]
+animation = &"Longsword_SwingTwo"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dee4j"]
+animation = &"Longsword_SwingTwoEnd"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jpnm2"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ong31"]
+advance_mode = 2
+advance_condition = &"Swinging"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6pluy"]
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"Swinging"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2pqfq"]
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"Swinging"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p3rgg"]
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"Swinging"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ddb2n"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_30i14"]
+priority = 2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ptfjv"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bgy61"]
+priority = 2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gb1ko"]
+switch_mode = 2
+advance_mode = 2
+
+[resource]
+states/End/position = Vector2(1070, -47)
+states/Longsword_Idle/node = SubResource("AnimationNodeAnimation_iivxl")
+states/Longsword_Idle/position = Vector2(374, 100)
+states/Longsword_SwingOne/node = SubResource("AnimationNodeAnimation_t7wrn")
+states/Longsword_SwingOne/position = Vector2(617, 39)
+states/Longsword_SwingOneEnd/node = SubResource("AnimationNodeAnimation_jv646")
+states/Longsword_SwingOneEnd/position = Vector2(617, -63)
+states/Longsword_SwingStab/node = SubResource("AnimationNodeAnimation_u4pxu")
+states/Longsword_SwingStab/position = Vector2(617, 182)
+states/Longsword_SwingTwo/node = SubResource("AnimationNodeAnimation_dnj17")
+states/Longsword_SwingTwo/position = Vector2(882, 100)
+states/Longsword_SwingTwoEnd/node = SubResource("AnimationNodeAnimation_dee4j")
+states/Longsword_SwingTwoEnd/position = Vector2(617, 289)
+states/Start/position = Vector2(227, 100)
+transitions = ["Start", "Longsword_Idle", SubResource("AnimationNodeStateMachineTransition_jpnm2"), "Longsword_Idle", "Longsword_SwingOne", SubResource("AnimationNodeStateMachineTransition_ong31"), "Longsword_SwingOne", "Longsword_SwingTwo", SubResource("AnimationNodeStateMachineTransition_6pluy"), "Longsword_SwingTwo", "Longsword_SwingStab", SubResource("AnimationNodeStateMachineTransition_2pqfq"), "Longsword_SwingStab", "Longsword_SwingOne", SubResource("AnimationNodeStateMachineTransition_p3rgg"), "Longsword_SwingStab", "Longsword_Idle", SubResource("AnimationNodeStateMachineTransition_ddb2n"), "Longsword_SwingOne", "Longsword_SwingOneEnd", SubResource("AnimationNodeStateMachineTransition_30i14"), "Longsword_SwingOneEnd", "Longsword_Idle", SubResource("AnimationNodeStateMachineTransition_ptfjv"), "Longsword_SwingTwo", "Longsword_SwingTwoEnd", SubResource("AnimationNodeStateMachineTransition_bgy61"), "Longsword_SwingTwoEnd", "Longsword_Idle", SubResource("AnimationNodeStateMachineTransition_gb1ko")]
+graph_offset = Vector2(7, -136)
