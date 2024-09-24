@@ -14,7 +14,7 @@ public partial class StarterScene : Node2D
 		// this needs to go later.
 		Node2D platform = instantiationTest.Instantiate<Node2D>();
 		platform.Position = new Vector2(0, 4);
-        AddChild(platform);
+		AddChild(platform);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
