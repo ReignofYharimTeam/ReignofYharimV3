@@ -3,7 +3,7 @@ using System;
 
 public partial class PlayerScript : CharacterBody2D
 {
-	[Export] public float frictionCoefficient = 0.8f;
+	[Export] public float frictionCoefficient = 0.5f;
 	[Export] public float accelerationCoefficient = .3f;
 	[Export] public float baseAccelerationCoefficient = .3f;
 	[Export] public float maxSpeed = 170.0f;
