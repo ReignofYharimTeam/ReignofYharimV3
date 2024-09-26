@@ -1,3 +1,65 @@
-[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://dapqwo0du8po2"]
+[gd_resource type="AnimationNodeStateMachine" load_steps=13 format=3 uid="uid://dapqwo0du8po2"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_no8wa"]
+animation = &"GreatSword_SwingEnd"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lnvjx"]
+animation = &"GreatSword_SwingRegroup"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kw552"]
+animation = &"Greatsword_Idle"
+use_custom_timeline = true
+timeline_length = 2.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4ggjt"]
+animation = &"Greatsword_SwingOne"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_drwro"]
+animation = &"Greatsword_SwingStart"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_iudl2"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_k474q"]
+advance_mode = 2
+advance_condition = &"Swinging"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5s3jt"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_e3a18"]
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"Swinging"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_n2hok"]
+priority = 2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lr5xm"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_035ab"]
+switch_mode = 2
+advance_mode = 2
 
 [resource]
+states/End/position = Vector2(1088, 12)
+states/GreatSword_SwingEnd/node = SubResource("AnimationNodeAnimation_no8wa")
+states/GreatSword_SwingEnd/position = Vector2(661, 100)
+states/GreatSword_SwingRegroup/node = SubResource("AnimationNodeAnimation_lnvjx")
+states/GreatSword_SwingRegroup/position = Vector2(926, 0)
+states/Greatsword_Idle/node = SubResource("AnimationNodeAnimation_kw552")
+states/Greatsword_Idle/position = Vector2(406, 100)
+states/Greatsword_SwingOne/node = SubResource("AnimationNodeAnimation_4ggjt")
+states/Greatsword_SwingOne/position = Vector2(661, 0)
+states/Greatsword_SwingStart/node = SubResource("AnimationNodeAnimation_drwro")
+states/Greatsword_SwingStart/position = Vector2(406, 0)
+transitions = ["Start", "Greatsword_Idle", SubResource("AnimationNodeStateMachineTransition_iudl2"), "Greatsword_Idle", "Greatsword_SwingStart", SubResource("AnimationNodeStateMachineTransition_k474q"), "Greatsword_SwingStart", "Greatsword_SwingOne", SubResource("AnimationNodeStateMachineTransition_5s3jt"), "Greatsword_SwingOne", "GreatSword_SwingRegroup", SubResource("AnimationNodeStateMachineTransition_e3a18"), "Greatsword_SwingOne", "GreatSword_SwingEnd", SubResource("AnimationNodeStateMachineTransition_n2hok"), "GreatSword_SwingEnd", "Greatsword_Idle", SubResource("AnimationNodeStateMachineTransition_lr5xm"), "GreatSword_SwingRegroup", "Greatsword_SwingOne", SubResource("AnimationNodeStateMachineTransition_035ab")]
+graph_offset = Vector2(12, -80)
