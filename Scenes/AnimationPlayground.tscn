@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://cxgmwcssmvyo0"]
+[gd_scene load_steps=33 format=3 uid="uid://cxgmwcssmvyo0"]
 
 [ext_resource type="Texture2D" uid="uid://co7b0cplc78er" path="res://Textures/PlayerTextures/Player.png" id="1_t4dxb"]
 [ext_resource type="Texture2D" uid="uid://lj5u0ewtytri" path="res://Textures/ItemTextures/WeaponTextures/LongSwordTextures/Wulfrum_Saber_LongSword.png" id="2_ywn5u"]
@@ -24,6 +24,30 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(6.66666, -6.66667)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.995298, 0.995298)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_phaen"]
 _data = {
@@ -38,6 +62,12 @@ stretch_time_scale = true
 start_offset = 0.0
 loop_mode = 1
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lytql"]
+animation = &"SpearAnimations/Spear_Spin"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qablt"]
+animation = &"SpearAnimations/Spear_Spin"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1otp0"]
 animation = &"SpearAnimations/Spear_StabEnd"
 
@@ -49,6 +79,9 @@ animation = &"SpearAnimations/Spear_StabRepeat"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_biy3f"]
 animation = &"SpearAnimations/Spear_StartStab"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d2ok7"]
+animation = &"SpearAnimations/Spear_SuperStab"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_md0ur"]
 advance_mode = 2
@@ -79,10 +112,35 @@ advance_mode = 2
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1qycw"]
+advance_mode = 2
+advance_condition = &"Spinning"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_56qbr"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_eolgd"]
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"Spinning"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_teuyw"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fsdvk"]
+priority = 2
+advance_mode = 2
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_dmh2y"]
 states/End/position = Vector2(1123, 36)
 states/SpearAnimations_Spear_Idle/node = SubResource("AnimationNodeAnimation_gpgus")
 states/SpearAnimations_Spear_Idle/position = Vector2(429, 100)
+states/SpearAnimations_Spear_Spin/node = SubResource("AnimationNodeAnimation_qablt")
+states/SpearAnimations_Spear_Spin/position = Vector2(429, 251)
+"states/SpearAnimations_Spear_Spin 2/node" = SubResource("AnimationNodeAnimation_lytql")
+"states/SpearAnimations_Spear_Spin 2/position" = Vector2(429, 400)
 states/SpearAnimations_Spear_StabEnd/node = SubResource("AnimationNodeAnimation_1otp0")
 states/SpearAnimations_Spear_StabEnd/position = Vector2(429, 2)
 states/SpearAnimations_Spear_StabOne/node = SubResource("AnimationNodeAnimation_d6age")
@@ -91,8 +149,10 @@ states/SpearAnimations_Spear_StabRepeat/node = SubResource("AnimationNodeAnimati
 states/SpearAnimations_Spear_StabRepeat/position = Vector2(840, -99)
 states/SpearAnimations_Spear_StartStab/node = SubResource("AnimationNodeAnimation_biy3f")
 states/SpearAnimations_Spear_StartStab/position = Vector2(840, 100)
-transitions = ["Start", "SpearAnimations_Spear_Idle", SubResource("AnimationNodeStateMachineTransition_md0ur"), "SpearAnimations_Spear_Idle", "SpearAnimations_Spear_StartStab", SubResource("AnimationNodeStateMachineTransition_wg7c2"), "SpearAnimations_Spear_StartStab", "SpearAnimations_Spear_StabOne", SubResource("AnimationNodeStateMachineTransition_fpi0u"), "SpearAnimations_Spear_StabOne", "SpearAnimations_Spear_StabRepeat", SubResource("AnimationNodeStateMachineTransition_tfwlf"), "SpearAnimations_Spear_StabRepeat", "SpearAnimations_Spear_StabOne", SubResource("AnimationNodeStateMachineTransition_avjog"), "SpearAnimations_Spear_StabOne", "SpearAnimations_Spear_StabEnd", SubResource("AnimationNodeStateMachineTransition_7yprx"), "SpearAnimations_Spear_StabEnd", "SpearAnimations_Spear_Idle", SubResource("AnimationNodeStateMachineTransition_nyj0a")]
-graph_offset = Vector2(17, -150)
+states/SpearAnimations_Spear_SuperStab/node = SubResource("AnimationNodeAnimation_d2ok7")
+states/SpearAnimations_Spear_SuperStab/position = Vector2(840, 251)
+transitions = ["Start", "SpearAnimations_Spear_Idle", SubResource("AnimationNodeStateMachineTransition_md0ur"), "SpearAnimations_Spear_Idle", "SpearAnimations_Spear_StartStab", SubResource("AnimationNodeStateMachineTransition_wg7c2"), "SpearAnimations_Spear_StartStab", "SpearAnimations_Spear_StabOne", SubResource("AnimationNodeStateMachineTransition_fpi0u"), "SpearAnimations_Spear_StabOne", "SpearAnimations_Spear_StabRepeat", SubResource("AnimationNodeStateMachineTransition_tfwlf"), "SpearAnimations_Spear_StabRepeat", "SpearAnimations_Spear_StabOne", SubResource("AnimationNodeStateMachineTransition_avjog"), "SpearAnimations_Spear_StabOne", "SpearAnimations_Spear_StabEnd", SubResource("AnimationNodeStateMachineTransition_7yprx"), "SpearAnimations_Spear_StabEnd", "SpearAnimations_Spear_Idle", SubResource("AnimationNodeStateMachineTransition_nyj0a"), "SpearAnimations_Spear_Idle", "SpearAnimations_Spear_Spin", SubResource("AnimationNodeStateMachineTransition_1qycw"), "SpearAnimations_Spear_SuperStab", "SpearAnimations_Spear_Idle", SubResource("AnimationNodeStateMachineTransition_56qbr"), "SpearAnimations_Spear_Spin", "SpearAnimations_Spear_Spin 2", SubResource("AnimationNodeStateMachineTransition_eolgd"), "SpearAnimations_Spear_Spin 2", "SpearAnimations_Spear_Spin", SubResource("AnimationNodeStateMachineTransition_teuyw"), "SpearAnimations_Spear_Spin", "SpearAnimations_Spear_SuperStab", SubResource("AnimationNodeStateMachineTransition_fsdvk")]
+graph_offset = Vector2(-37, 81)
 
 [node name="AnimatorPlayground" type="Node2D"]
 
@@ -102,7 +162,7 @@ texture = ExtResource("1_t4dxb")
 
 [node name="LongSwordHandle" type="Node2D" parent="."]
 visible = false
-scale = Vector2(0.998146, 0.998146)
+scale = Vector2(0.994776, 0.994776)
 
 [node name="WulfrumSaberLongSword" type="Sprite2D" parent="LongSwordHandle"]
 position = Vector2(15, 0)
@@ -138,6 +198,7 @@ parameters/conditions/Swinging = false
 
 [node name="SpearSwordHandle" type="Node2D" parent="."]
 position = Vector2(6.66666, -6.66667)
+scale = Vector2(0.995298, 0.995298)
 
 [node name="Sprite2D" type="Sprite2D" parent="SpearSwordHandle"]
 position = Vector2(10, 0)
@@ -150,4 +211,5 @@ libraries = {
 "SpearAnimations": ExtResource("9_ni1df")
 }
 tree_root = SubResource("AnimationNodeStateMachine_dmh2y")
+parameters/conditions/Spinning = false
 parameters/conditions/Swinging = false
