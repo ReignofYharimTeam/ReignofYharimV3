@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjrlp1lpepdx2"]
+
+[ext_resource type="AnimationLibrary" uid="uid://dod8882allmws" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Longsword/LongswordAnimations.res" id="1_hk53w"]
+[ext_resource type="AnimationNodeStateMachine" uid="uid://c2ml13dse22mg" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Longsword/LongswordAnimationNodeStateMachine.tres" id="2_tuc27"]
+
+[node name="LongSwordBase" type="Node2D"]
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+libraries = {
+"LongswordAnimations": ExtResource("1_hk53w")
+}
+tree_root = ExtResource("2_tuc27")
+parameters/conditions/Parry = false
+parameters/conditions/ParrySuccess = false
+parameters/conditions/Swinging = false
