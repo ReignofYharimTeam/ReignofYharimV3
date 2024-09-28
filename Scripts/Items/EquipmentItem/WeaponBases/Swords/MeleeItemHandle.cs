@@ -8,6 +8,7 @@ public partial class MeleeItemHandle : Node2D
     
     [Signal] public delegate void HitboxesToggledEventHandler();
     [Signal] public delegate void EquipmentSwappingEnableToggleEventHandler();
+    [Signal] public delegate void StateSwitchableToggleEventHandler();
 
     public void toggleHitbox()
     {
@@ -17,5 +18,9 @@ public partial class MeleeItemHandle : Node2D
     public void toggleEquipmentSwapping()
     {
         EmitSignal("EquipmentSwappingEnableToggle");
+    }
+    public void StateSwitchToggle()
+    {
+        EmitSignal("StateSwitchableToggle");
     }
 }

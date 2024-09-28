@@ -9,8 +9,9 @@ public abstract partial class MeleeItemBase : WeaponBase
     public static readonly String SPEARSWORD_SPINNING = "parameters/conditions/Spinning";
 
     [Export] public PackedScene Handle;
-    [Export] public bool Swinginging;
+    public bool Swinginging = false;
     public MeleeItemHandle MeleeHandle;
+    public bool stateSwitchable = true;
 
     private void ToggleAttacking()
     {
@@ -20,6 +21,10 @@ public abstract partial class MeleeItemBase : WeaponBase
     {
         GameManager.CanSwapItem = !GameManager.CanSwapItem;
     }
+    private void ToggleStateSwitchable()
+    {
+        stateSwitchable = !stateSwitchable;
+    }
 
     public override void onEquip()
     {
@@ -27,6 +32,7 @@ public abstract partial class MeleeItemBase : WeaponBase
 
         MeleeHandle.HitboxesToggled += ToggleAttacking;
         MeleeHandle.EquipmentSwappingEnableToggle += ToggleItemSwapping;
+        MeleeHandle.StateSwitchableToggle += ToggleStateSwitchable;
 
         GameManager.playerScript.Hand.AddChild(MeleeHandle);
     }
@@ -35,6 +41,7 @@ public abstract partial class MeleeItemBase : WeaponBase
     {
         MeleeHandle.HitboxesToggled -= ToggleAttacking;
         MeleeHandle.EquipmentSwappingEnableToggle -= ToggleItemSwapping;
+        MeleeHandle.StateSwitchableToggle -= ToggleStateSwitchable;
 
         GameManager.playerScript.Hand.RemoveChild(MeleeHandle);
     }
