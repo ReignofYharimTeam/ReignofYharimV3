@@ -17,5 +17,4 @@ public abstract partial class WeaponBase : EquipmentItem
     public virtual void onAltInteractionKeyDown() { /*...*/ }
     public virtual void onInteractionKeyRelease() { /*...*/ }
     public virtual void onAltInteractionKeyRelease() { /*...*/ }
-    public virtual void onEnemyHit(NPCHitBox hitBox) { /*...*/ }
 }

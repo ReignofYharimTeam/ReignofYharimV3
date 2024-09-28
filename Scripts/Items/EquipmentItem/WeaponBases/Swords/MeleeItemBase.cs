@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 using System;
 
 public abstract partial class MeleeItemBase : WeaponBase
@@ -12,6 +13,22 @@ public abstract partial class MeleeItemBase : WeaponBase
     public bool Swinginging = false;
     public MeleeItemHandle MeleeHandle;
     public bool stateSwitchable = true;
+
+    public virtual void onHitboxHit(NPCHitBox hitBox) { /*...*/ }
+    
+    public virtual void InHandUpdate()
+    {
+        foreach (var box in MeleeHandle.hurtBox)
+        {
+            Array<Area2D> boxes = box.GetOverlappingAreas();
+
+            foreach (var hitbox in boxes)
+            {
+                NPCHitBox potentialBox = hitbox.GetNodeOrNull<NPCHitBox>(".");
+                if (potentialBox != null) onHitboxHit(potentialBox);
+            }
+        }
+    }
 
     private void ToggleAttacking()
     {
