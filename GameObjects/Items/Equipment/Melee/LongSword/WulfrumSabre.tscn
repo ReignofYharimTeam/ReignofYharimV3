@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://nmc8duailk2a"]
+
+[ext_resource type="PackedScene" uid="uid://bjrlp1lpepdx2" path="res://GameObjects/Items/Equipment/Melee/Bases/LongSwordBase.tscn" id="1_wbg8h"]
+[ext_resource type="Texture2D" uid="uid://lj5u0ewtytri" path="res://Textures/ItemTextures/WeaponTextures/LongSwordTextures/Wulfrum_Saber_LongSword.png" id="2_bujiw"]
+
+[node name="WulfrumSabre" type="Node2D"]
+
+[node name="LongSwordBase" parent="." instance=ExtResource("1_wbg8h")]
+scale = Vector2(0.994621, 0.994621)
+
+[node name="Sprite2D" type="Sprite2D" parent="LongSwordBase"]
+position = Vector2(16, 0)
+rotation = 0.785398
+texture = ExtResource("2_bujiw")
