@@ -8,11 +8,9 @@ public abstract partial class WeaponBase : EquipmentItem
     [Export] public float YKB;
     [Export] public float YKBUp;
     [Export] public bool HasAltInteraction;
-    [Export] public bool Attacking;
     [Export] public bool HoldToUse;
+    public bool Attacking = false;
     
-    [Export] public Node2D Handle;
-
     public virtual void onInteractionJustPressed() { /*...*/ }
     public virtual void onAltInteractionJustPressed() { /*...*/ }
     public virtual void onInteractionKeyDown() { /*...*/ }
