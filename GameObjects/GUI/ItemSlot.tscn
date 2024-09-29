@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://ck1qca8r8liaw"]
 
-[ext_resource type="Texture2D" uid="uid://baclnbxicuafw" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/ItemSlotUnselected.png" id="1_0shx6"]
+[ext_resource type="Texture2D" uid="uid://baclnbxicuafw" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/ItemSlotUnselected.png" id="1_0shx6"]
 [ext_resource type="Script" path="res://Scripts/GUIs/ItemSlot.cs" id="2_mao4o"]
 
 [node name="ItemSlot" type="TextureButton" node_paths=PackedStringArray("ItemImgContainer", "ItemStackNumContainer")]
