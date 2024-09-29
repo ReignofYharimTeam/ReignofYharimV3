@@ -104,7 +104,7 @@ public partial class PlayerGUI : CanvasLayer
             else CloseInventory();
         }
 
-        if (!inventoryOpened)
+        if (!inventoryOpened && GameManager.CanSwapItem)
         {
             if (Input.IsActionJustPressed("UI_HotbarSelectMelee"))
             {

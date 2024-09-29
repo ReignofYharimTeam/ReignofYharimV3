@@ -4,9 +4,8 @@ using System;
 public enum Interactions { Normal, Alternative }
 public enum EquipmentItemTypes { MeleeItem, RangeItem, MagicItem, AccessoryItem, ArmourItem }
 
-public abstract partial class EquipmentItem
+public abstract partial class EquipmentItem : Resource
 {
-    [Export] public Sprite2D weaponSpriteInHand;
     [Export] public EquipmentItemTypes equipmentType { get; private set; }
     [Export] public string ItemName;
     [Export(PropertyHint.MultilineText)] public string ItemDescription;
