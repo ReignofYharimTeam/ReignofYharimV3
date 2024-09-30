@@ -28,16 +28,22 @@ public partial class PlayerScript : CharacterBody2D
 
     public float damageMultiplier = 1f;
 
+    public bool invulnerable = false;
+    public bool meleeInvulnerablility = false;
+
     Sprite2D label;
     Timer timer;
     Timer jumpTimeTimer;
 
     public void Damage(int damage)
     {
-        health = Mathf.FloorToInt(health - (damage * (1/GameManager.buffSystem.GENERIC_damageReductionMultiplierPercentage)));
-        if (health <= 0)
+        if (!invulnerable && !meleeInvulnerablility)
         {
-            OnPlayerDeath();
+            health = Mathf.FloorToInt(health - (damage * (1 / GameManager.buffSystem.GENERIC_damageReductionMultiplierPercentage)));
+            if (health <= 0)
+            {
+                OnPlayerDeath();
+            }
         }
     }
 

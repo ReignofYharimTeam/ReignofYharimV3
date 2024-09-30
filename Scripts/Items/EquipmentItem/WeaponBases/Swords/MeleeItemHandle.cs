@@ -10,17 +10,27 @@ public partial class MeleeItemHandle : Node2D
     [Signal] public delegate void EquipmentSwappingEnableToggleEventHandler();
     [Signal] public delegate void StateSwitchableToggleEventHandler();
 
-    public void toggleHitbox()
+    public void ToggleHitbox()
     {
         EmitSignal("HitboxesToggled");
     }
 
-    public void toggleEquipmentSwapping()
+    public void ToggleEquipmentSwapping()
     {
         EmitSignal("EquipmentSwappingEnableToggle");
     }
+
     public void StateSwitchToggle()
     {
         EmitSignal("StateSwitchableToggle");
+    }
+
+    public void EnableMeleeRelatedPlayerInvulnerability()
+    {
+        GameManager.playerScript.meleeInvulnerablility = true;
+    }
+    public void DisableMeleeRelatedPlayerInvulnerability()
+    {
+        GameManager.playerScript.meleeInvulnerablility = false;
     }
 }
