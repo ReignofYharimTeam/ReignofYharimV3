@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://deedixakh7oux"]
+
+[ext_resource type="PackedScene" uid="uid://drlr5kyluqx8g" path="res://GameObjects/Items/Equipment/Melee/Bases/GreatSwordBase.tscn" id="1_wvluh"]
+[ext_resource type="Texture2D" uid="uid://b5vsx2vyqhkn3" path="res://Textures/ItemTextures/WeaponTextures/GreatSwordTextures/Rusty_Greatsword_GreatSword.png" id="2_54tvt"]
+[ext_resource type="PackedScene" uid="uid://cynahtgi4kkbu" path="res://GameObjects/Boxes/Hitboxes/HurtBoxes/MeleeItemHurtBox.tscn" id="3_30e2g"]
+
+[node name="RustedGreatsword" type="Node2D"]
+
+[node name="GreatSwordBase" parent="." instance=ExtResource("1_wvluh")]
+scale = Vector2(0.992728, 0.992728)
+
+[node name="Sprite2D" type="Sprite2D" parent="GreatSwordBase"]
+position = Vector2(20, 0)
+rotation = 0.785398
+texture = ExtResource("2_54tvt")
+
+[node name="MeleeItemHurtBox" parent="GreatSwordBase" instance=ExtResource("3_30e2g")]
+position = Vector2(20, 0)
+scale = Vector2(6, 2.5)
