@@ -17,4 +17,9 @@ public abstract partial class WeaponBase : EquipmentItem
     public virtual void onAltInteractionKeyDown() { /*...*/ }
     public virtual void onInteractionKeyRelease() { /*...*/ }
     public virtual void onAltInteractionKeyRelease() { /*...*/ }
+
+    public int ReturnDamageValue(float Multiplier)
+    {
+        return Mathf.FloorToInt(Mathf.FloorToInt(Damage * Multiplier * GameManager.playerScript.damageMultiplier));
+    }
 }
