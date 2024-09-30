@@ -5,8 +5,6 @@ using System;
 public abstract partial class MeleeItemBase : WeaponBase
 {
     public static readonly String SWINGING = "parameters/conditions/Swinging";
-    public static readonly String GREATSWORD_PARRY = "parameters/conditions/Parrying";
-    public static readonly String GREATSWORD_PARRYHOLD = "parameters/conditions/Parried";
     public static readonly String SPEARSWORD_SPINNING = "parameters/conditions/Spinning";
 
     [Export] public PackedScene Handle;
@@ -30,15 +28,15 @@ public abstract partial class MeleeItemBase : WeaponBase
         }
     }
 
-    private void ToggleAttacking()
+    public virtual void ToggleAttacking()
     {
         Attacking = !Attacking;
     }
-    private void ToggleItemSwapping()
+    public virtual void ToggleItemSwapping()
     {
         GameManager.CanSwapItem = !GameManager.CanSwapItem;
     }
-    private void ToggleStateSwitchable()
+    public virtual void ToggleStateSwitchable()
     {
         stateSwitchable = !stateSwitchable;
     }
