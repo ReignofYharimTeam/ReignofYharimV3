@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=3 format=3 uid="uid://bvl7b33o2efiw"]
 
-[ext_resource type="Texture2D" uid="uid://6bmu2h6i46m7" path="res://Textures/ItemTextures/MaterialTextures/WulfrumScrap.png" id="1_p8r17"]
+[ext_resource type="Texture2D" uid="uid://6bmu2h6i46m7" path="res://Assets/Textures/ItemTextures/MaterialTextures/WulfrumScrap.png" id="1_p8r17"]
 [ext_resource type="Script" path="res://Scripts/Items/ItemBase.cs" id="2_uixc0"]
 
 [resource]

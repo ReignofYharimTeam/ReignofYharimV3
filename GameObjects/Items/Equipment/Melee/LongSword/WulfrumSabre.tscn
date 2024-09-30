@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://nmc8duailk2a"]
 
 [ext_resource type="PackedScene" uid="uid://bjrlp1lpepdx2" path="res://GameObjects/Items/Equipment/Melee/Bases/LongSwordBase.tscn" id="1_wbg8h"]
-[ext_resource type="Texture2D" uid="uid://lj5u0ewtytri" path="res://Textures/ItemTextures/WeaponTextures/LongSwordTextures/Wulfrum_Saber_LongSword.png" id="2_bujiw"]
+[ext_resource type="Texture2D" uid="uid://lj5u0ewtytri" path="res://Assets/Textures/ItemTextures/WeaponTextures/LongSwordTextures/Wulfrum_Saber_LongSword.png" id="2_bujiw"]
 [ext_resource type="PackedScene" uid="uid://cynahtgi4kkbu" path="res://GameObjects/Boxes/Hitboxes/HurtBoxes/MeleeItemHurtBox.tscn" id="3_go3t8"]
 
 [node name="WulfrumSabre" type="Node2D"]
