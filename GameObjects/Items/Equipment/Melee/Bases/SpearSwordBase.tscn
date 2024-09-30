@@ -5,6 +5,7 @@
 [ext_resource type="AnimationNodeStateMachine" uid="uid://cvygrhu1rves3" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Spearsword/SpearswordAnimationNodeStateMachine.tres" id="2_6a52i"]
 
 [node name="SpearSwordBase" type="Node2D" node_paths=PackedStringArray("hurtBox", "Tree")]
+scale = Vector2(0.99501, 0.99501)
 script = ExtResource("1_3horm")
 hurtBox = []
 Tree = NodePath("AnimationTree")

@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://bprjogo1qyj8s"]
+
+[ext_resource type="PackedScene" uid="uid://dt65fkmsq4s6d" path="res://GameObjects/Items/Equipment/Melee/Bases/SpearSwordBase.tscn" id="1_wnmie"]
+[ext_resource type="Texture2D" uid="uid://cg66ixmopqt5d" path="res://Assets/Textures/ItemTextures/WeaponTextures/SpearTextures/Quartz_Spear_HeldSize.png" id="2_mwxat"]
+[ext_resource type="PackedScene" uid="uid://cynahtgi4kkbu" path="res://GameObjects/Boxes/Hitboxes/HurtBoxes/MeleeItemHurtBox.tscn" id="3_iha3w"]
+
+[node name="QuartzSpear" type="Node2D"]
+
+[node name="SpearSwordBase" parent="." node_paths=PackedStringArray("hurtBox") instance=ExtResource("1_wnmie")]
+scale = Vector2(0.990394, 0.990394)
+hurtBox = [NodePath("SpearHead"), NodePath("Handle")]
+
+[node name="Sprite2D" type="Sprite2D" parent="SpearSwordBase"]
+position = Vector2(15.0018, 0)
+rotation = 0.785398
+scale = Vector2(1.00012, 1.00012)
+texture = ExtResource("2_mwxat")
+
+[node name="Handle" parent="SpearSwordBase" instance=ExtResource("3_iha3w")]
+position = Vector2(8.00097, 0)
+scale = Vector2(6.00073, 1.50018)
+BoxDamageMultiplier = 0.1
+
+[node name="SpearHead" parent="SpearSwordBase" instance=ExtResource("3_iha3w")]
+position = Vector2(40.0049, 0)
+scale = Vector2(3.00037, 2.5003)
