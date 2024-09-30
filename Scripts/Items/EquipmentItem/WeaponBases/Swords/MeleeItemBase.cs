@@ -14,7 +14,7 @@ public abstract partial class MeleeItemBase : WeaponBase
     public MeleeItemHandle MeleeHandle;
     public bool stateSwitchable = true;
 
-    public virtual void onHitboxHit(NPCHitBox hitBox) { /*...*/ }
+    public virtual void onHitboxHit(NPCHitBox hitBox, MeleeItemHurtBox hurtBox) { /*...*/ }
     
     public virtual void InHandUpdate()
     {
@@ -25,7 +25,7 @@ public abstract partial class MeleeItemBase : WeaponBase
             foreach (var hitbox in boxes)
             {
                 NPCHitBox potentialBox = hitbox.GetNodeOrNull<NPCHitBox>(".");
-                if (potentialBox != null) onHitboxHit(potentialBox);
+                if (potentialBox != null) onHitboxHit(potentialBox, box);
             }
         }
     }

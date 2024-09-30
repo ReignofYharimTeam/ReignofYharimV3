@@ -31,4 +31,12 @@ public partial class LongswordBase : MeleeItemBase
             MeleeHandle.Tree.Set(LONGSWORD_PARRY, parrying);
         }
     }
+
+    public override void onHitboxHit(NPCHitBox hitBox, MeleeItemHurtBox hurtBox)
+    {
+        if (Attacking)
+        {
+            hitBox.ParentNPC.Damage(XKB, YKB, YKBUp, ReturnDamageValue(hurtBox.BoxDamageMultiplier), false);
+        }
+    }
 }
