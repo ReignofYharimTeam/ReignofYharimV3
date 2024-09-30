@@ -7,7 +7,7 @@
 [node name="WulfrumSabre" type="Node2D"]
 
 [node name="LongSwordBase" parent="." node_paths=PackedStringArray("hurtBox") instance=ExtResource("1_wbg8h")]
-scale = Vector2(0.996383, 0.996383)
+scale = Vector2(0.990869, 0.990869)
 hurtBox = [NodePath("MeleeItemHurtBox")]
 
 [node name="Sprite2D" type="Sprite2D" parent="LongSwordBase"]

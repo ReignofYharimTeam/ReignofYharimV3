@@ -6,8 +6,11 @@
 
 [resource]
 script = ExtResource("2_ppe0m")
+ParryDamageMultiplier = 2.0
+ParryXKBMultiplier = 1.5
+ParryYKBMultiplier = 1.5
+ParryYUpKBMultiplier = 1.5
 Handle = ExtResource("1_b11kp")
-Swinginging = false
 Damage = 5.0
 XKB = 5.0
 YKB = 5.0
