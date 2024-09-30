@@ -26,6 +26,8 @@ public partial class PlayerScript : CharacterBody2D
     public int baseMaxMana = 100;
     public int maxMana = 100;
 
+    public float damageMultiplier = 1f;
+
     Sprite2D label;
     Timer timer;
     Timer jumpTimeTimer;

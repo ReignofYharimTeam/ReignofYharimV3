@@ -43,6 +43,7 @@ public partial class BuffSystem : Node2D
             GENERIC_speedMultiplierPercentage += buff.GENERIC_speedMultiplierPercentage;
             GENERIC_maxHealthMultiplierPercentage += buff.GENERIC_maxHealthMultiplierPercentage;
             GENERIC_accelerationMultiplierPercentage += buff.GENERIC_accelerationMultiplierPercentage;
+            GENERIC_damageMultiplierPercentage += buff.GENERIC_damageMultiplierPercentage;
             GENERIC_jumpVelocityMultiplierPercentage += buff.GENERIC_jumpVelocityMultiplierPercentage;
             GENERIC_damageReductionMultiplierPercentage += buff.GENERIC_damageReductionMultiplierPercentage;
         }
@@ -50,7 +51,7 @@ public partial class BuffSystem : Node2D
         GameManager.playerScript.maxSpeed = GameManager.playerScript.baseMaxSpeed * GENERIC_speedMultiplierPercentage;
         GameManager.playerScript.maxHealth = (int) (GameManager.playerScript.baseMaxHealth * GENERIC_maxHealthMultiplierPercentage);
         GameManager.playerScript.accelerationCoefficient = GameManager.playerScript.baseAccelerationCoefficient * GENERIC_accelerationMultiplierPercentage;
-        // TODO: DAMAGE MULTIPLIER
+        GameManager.playerScript.damageMultiplier = GENERIC_damageMultiplierPercentage;
         GameManager.playerScript.jumpVelocity = GameManager.playerScript.baseJumpVelocity * GENERIC_jumpVelocityMultiplierPercentage;
         // TODO: DAMAGE REDUCTION
     }
