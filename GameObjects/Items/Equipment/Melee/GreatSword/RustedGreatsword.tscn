@@ -6,8 +6,9 @@
 
 [node name="RustedGreatsword" type="Node2D"]
 
-[node name="GreatSwordBase" parent="." instance=ExtResource("1_wvluh")]
-scale = Vector2(0.992728, 0.992728)
+[node name="GreatSwordBase" parent="." node_paths=PackedStringArray("hurtBox") instance=ExtResource("1_wvluh")]
+scale = Vector2(0.993751, 0.993751)
+hurtBox = [NodePath("MeleeItemHurtBox")]
 
 [node name="Sprite2D" type="Sprite2D" parent="GreatSwordBase"]
 position = Vector2(20, 0)
