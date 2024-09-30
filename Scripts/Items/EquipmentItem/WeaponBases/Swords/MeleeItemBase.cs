@@ -5,7 +5,6 @@ using System;
 public abstract partial class MeleeItemBase : WeaponBase
 {
     public static readonly String SWINGING = "parameters/conditions/Swinging";
-    public static readonly String SPEARSWORD_SPINNING = "parameters/conditions/Spinning";
 
     [Export] public PackedScene Handle;
     public bool Swinginging = false;
