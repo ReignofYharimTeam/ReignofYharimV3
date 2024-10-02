@@ -1,9 +1,5 @@
 ﻿using Godot;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 public partial class SpearswordBase : MeleeItemBase
 {
@@ -13,10 +9,15 @@ public partial class SpearswordBase : MeleeItemBase
     [Export(PropertyHint.Range, "1,1,0.01,or_greater")] public float SpinnerXKBMultiplier = 0.2f;
     [Export(PropertyHint.Range, "1,1,0.01,or_greater")] public float SpinnerYKBMultiplier = 0.2f;
     [Export(PropertyHint.Range, "1,1,0.01,or_greater")] public float SpinnerYUpKBMultiplier = 0.2f;
-    [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float SuperStabMultiplier = 5f;
+
+    [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float MaxSuperStabMultiplier = 5f;
+    [Export(PropertyHint.Range, "0.1,1,0.01,or_greater")] public float BaseSuperStabCharge = 0.2f;
+    [Export(PropertyHint.Range, "0.1,1,0.01,or_greater")] public float SpinChargeSpeed = 0.2f;
     [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float SuperXKBMultiplier = 5f;
     [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float SuperYKBMultiplier = 5f;
     [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float SuperYUpKBMultiplier = 5f;
+
+    public float currentCharge = 0.2f;
 
     public bool Spinner = false;
     public bool SuperStab = false;
@@ -41,6 +42,9 @@ public partial class SpearswordBase : MeleeItemBase
         if (stateSwitchable)
         {
             Spinner = true;
+            stateSwitchable = false;
+            GameManager.CanSwapItem = false;
+            currentCharge = BaseSuperStabCharge;
             MeleeHandle.Tree.Set(SPEARSWORD_SPINNING, Spinner);
         }
     }
@@ -55,6 +59,18 @@ public partial class SpearswordBase : MeleeItemBase
         }
     }
 
+    public override void ToggleAttacking()
+    {
+        base.ToggleAttacking();
+
+        if (Spinner)
+        {
+            Attacking = false;
+            if (currentCharge < MaxSuperStabMultiplier) currentCharge += SpinChargeSpeed;
+            else currentCharge = MaxSuperStabMultiplier;
+        }
+    }
+
     public override void onHitboxHit(NPCHitBox hitBox, MeleeItemHurtBox hurtBox)
     {
         if (Attacking && !Spinner && !SuperStab)
@@ -66,10 +82,10 @@ public partial class SpearswordBase : MeleeItemBase
             hitBox.ParentNPC.Damage(XKB * SpinnerXKBMultiplier, YKB * SpinnerYKBMultiplier, YKBUp * SpinnerYUpKBMultiplier,
                 Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * SpinnerAttackMultiplier), true);
         }
-        else if (SuperStab)
+        else if (SuperStab && Attacking)
         {
             hitBox.ParentNPC.Damage(XKB * SuperXKBMultiplier, YKB * SuperYKBMultiplier, YKBUp * SuperYUpKBMultiplier,
-                Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * SuperStabMultiplier), true);
+                Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * currentCharge), true);
         }
     }
 }
