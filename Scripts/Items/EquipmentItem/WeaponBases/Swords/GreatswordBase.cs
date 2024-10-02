@@ -53,6 +53,7 @@ public partial class GreatswordBase : MeleeItemBase
         {
             catchParryAttemptDisable = false;
             parrying = false;
+            MeleeHandle.Tree.Set(GREATSWORD_PARRYHOLD, parrying);
         }
     }
 
