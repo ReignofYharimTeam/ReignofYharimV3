@@ -11,7 +11,6 @@ public enum HotbarValues
 
 public partial class GameManager : Node2D
 {
-	[Export] public Texture2D UnselectedSlot;
 	[Export] public Texture2D MeleeSelectedSlot;
 	[Export] public Texture2D RangeSelectedSlot;
 	[Export] public Texture2D MagicSelectedSlot;
