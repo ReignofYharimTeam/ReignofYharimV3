@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://30nk043yhd44"]
 
-[ext_resource type="Texture2D" uid="uid://dliepmgb06tdg" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlot.png" id="1_nasf5"]
-[ext_resource type="Texture2D" uid="uid://cqke74lk7erby" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlotSelected.png" id="2_r46w6"]
-[ext_resource type="Texture2D" uid="uid://bwtldv7yf3alv" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlotDisabled.png" id="3_dpcxb"]
+[ext_resource type="Texture2D" uid="uid://dliepmgb06tdg" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlot.png" id="1_nasf5"]
+[ext_resource type="Texture2D" uid="uid://cqke74lk7erby" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlotSelected.png" id="2_r46w6"]
+[ext_resource type="Texture2D" uid="uid://bwtldv7yf3alv" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlotDisabled.png" id="3_dpcxb"]
 [ext_resource type="Script" path="res://Scripts/GUIs/AccessorySlot.cs" id="4_ehocy"]
 
 [node name="AccessorySlot" type="TextureButton" node_paths=PackedStringArray("ItemImgContainer")]
