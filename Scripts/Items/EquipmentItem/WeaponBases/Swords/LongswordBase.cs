@@ -37,15 +37,24 @@ public partial class LongswordBase : MeleeItemBase
         }
     }
 
-    public override void ToggleAttacking()
+    public override void ToggleItemSwapping()
     {
-        base.ToggleAttacking();
-        if (!Attacking)
+        base.ToggleItemSwapping();
+        if (parried)
         {
-            parryAttempt = false;
             parried = false;
-            MeleeHandle.Tree.Set(LONGSWORD_PARRY, parryAttempt);
             MeleeHandle.Tree.Set(LONGSWORD_PARRYSUCCESS, parried);
+        }
+    }
+
+    public override void ToggleStateSwitchable()
+    {
+        base.ToggleStateSwitchable();
+        if (stateSwitchable && parryAttempt)
+        {
+            stateSwitchable = false;
+            parryAttempt = false;
+            MeleeHandle.Tree.Set(LONGSWORD_PARRY, parryAttempt);
         }
     }
 
@@ -60,9 +69,10 @@ public partial class LongswordBase : MeleeItemBase
             parried = true;
             parryAttempt = false;
             MeleeHandle.Tree.Set(LONGSWORD_PARRYSUCCESS, parried);
+            MeleeHandle.Tree.Set(LONGSWORD_PARRY, parryAttempt);
         }
 
-        if (Attacking && parried)
+        if (parried)
         {
             hitBox.ParentNPC.Damage(XKB * ParryXKBMultiplier, YKB * ParryYKBMultiplier, YKBUp * ParryYUpKBMultiplier,
                 Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * ParryDamageMultiplier), true);

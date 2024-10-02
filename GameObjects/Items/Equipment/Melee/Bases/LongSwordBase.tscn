@@ -5,7 +5,6 @@
 [ext_resource type="AnimationNodeStateMachine" uid="uid://c2ml13dse22mg" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Longsword/LongswordAnimationNodeStateMachine.tres" id="2_tuc27"]
 
 [node name="LongSwordBase" type="Node2D" node_paths=PackedStringArray("hurtBox", "Tree")]
-scale = Vector2(0.998546, 0.998546)
 script = ExtResource("1_vbdh6")
 hurtBox = []
 Tree = NodePath("AnimationTree")
