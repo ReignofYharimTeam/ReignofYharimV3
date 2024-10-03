@@ -163,9 +163,12 @@ _data = {
 "RESET": SubResource("Animation_f3dt4")
 }
 
-[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer")]
+[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer")]
 layer = 2
 script = ExtResource("1_6f0f7")
+OverMelee = NodePath("OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect/OverMelee")
+OverRange = NodePath("OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect/OverRange")
+OverMagic = NodePath("OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect/OverMagic")
 ItemSlotBase = ExtResource("25_6ynui")
 selectedItemSlotTex = ExtResource("3_td4mq")
 unselectedItemSlotTex = ExtResource("4_yd4rg")
@@ -347,6 +350,33 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 texture = ExtResource("3_3syv8")
 stretch_mode = 4
+
+[node name="OverMelee" type="TextureRect" parent="OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 24.0
+offset_bottom = 23.0
+expand_mode = 2
+stretch_mode = 5
+
+[node name="OverRange" type="TextureRect" parent="OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 4.0
+offset_right = 49.0
+offset_bottom = 23.0
+expand_mode = 2
+stretch_mode = 5
+
+[node name="OverMagic" type="TextureRect" parent="OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 4.0
+offset_right = 74.0
+offset_bottom = 23.0
+expand_mode = 2
+stretch_mode = 5
 
 [node name="BuffSlotContainer" type="HBoxContainer" parent="OverUI/MarginContainer/VBoxContainer2"]
 layout_mode = 2

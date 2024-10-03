@@ -20,6 +20,10 @@ public partial class PlayerGUI : CanvasLayer
     private readonly int MINIMUM_ITEM_SLOT = 40;
     private readonly int ITEM_SLOT_ROW_NUM = 8;
 
+    [Export] public TextureRect OverMelee;
+    [Export] public TextureRect OverRange;
+    [Export] public TextureRect OverMagic;
+
     [Export] public PackedScene ItemSlotBase;
     [Export] public Texture2D selectedItemSlotTex;
     [Export] public Texture2D unselectedItemSlotTex;
