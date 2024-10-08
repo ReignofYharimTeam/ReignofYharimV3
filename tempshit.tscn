@@ -1,0 +1,183 @@
+[gd_scene load_steps=13 format=3 uid="uid://bsluwovu3u4ls"]
+
+[ext_resource type="Texture2D" uid="uid://d1agg71moptru" path="res://Textures/MiscTextures/TempShit/Tyrannys_Pinnacle.png" id="1_puoco"]
+[ext_resource type="Texture2D" uid="uid://c7ntwnaynmvga" path="res://Textures/MiscTextures/TempShit/NormalMap.png" id="2_c7ehn"]
+[ext_resource type="Texture2D" uid="uid://im1dghpl83tw" path="res://Textures/MiscTextures/TempShit/SpecularMap.png" id="3_1xi45"]
+[ext_resource type="Texture2D" uid="uid://bet60x4v30tw6" path="res://Textures/MiscTextures/NeutralLight.webp" id="4_x3cjw"]
+[ext_resource type="Script" path="res://animation_player.gd" id="5_o7f73"]
+
+[sub_resource type="Gradient" id="Gradient_mughl"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lnrrt"]
+gradient = SubResource("Gradient_mughl")
+
+[sub_resource type="Animation" id="Animation_o5ctt"]
+resource_name = "guh"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-232, -8), Vector2(-48, 392), Vector2(40, -224), Vector2(320, 144), Vector2(296, -384), Vector2(-232, -8)]
+}
+
+[sub_resource type="Animation" id="Animation_ryb6g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-16, -464)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rw8sw"]
+_data = {
+"RESET": SubResource("Animation_ryb6g"),
+"guh": SubResource("Animation_o5ctt")
+}
+
+[sub_resource type="Environment" id="Environment_3tkrw"]
+background_mode = 3
+ambient_light_source = 1
+reflected_light_source = 1
+tonemap_mode = 3
+tonemap_exposure = 1.47
+glow_enabled = true
+glow_intensity = 0.5
+glow_strength = 1.2
+glow_bloom = 0.1
+glow_blend_mode = 0
+glow_hdr_scale = 1.0
+glow_hdr_luminance_cap = 2.0
+glow_map_strength = 0.6
+adjustment_enabled = true
+adjustment_brightness = 0.85
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_8gfen"]
+diffuse_texture = ExtResource("1_puoco")
+normal_texture = ExtResource("2_c7ehn")
+specular_texture = ExtResource("3_1xi45")
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(52, -40)
+scale = Vector2(23.682, 5612.71)
+texture = SubResource("GradientTexture1D_lnrrt")
+
+[node name="PointLight2D33" type="PointLight2D" parent="."]
+position = Vector2(31, 82)
+scale = Vector2(0.2, 0.2)
+color = Color(1, 0, 0, 1)
+energy = 2.0
+texture = ExtResource("4_x3cjw")
+texture_scale = 2.0
+height = 30.0
+
+[node name="PointLight2D39" type="PointLight2D" parent="."]
+position = Vector2(-8, 128)
+scale = Vector2(0.2, 0.2)
+color = Color(1, 0.270588, 0.270588, 1)
+energy = 1.78
+texture = ExtResource("4_x3cjw")
+texture_scale = 3.5
+height = 35.0
+
+[node name="PointLight2D34" type="PointLight2D" parent="."]
+position = Vector2(80, 40)
+scale = Vector2(0.2, 0.2)
+color = Color(1, 0, 0, 1)
+energy = 2.0
+texture = ExtResource("4_x3cjw")
+texture_scale = 2.0
+height = 30.0
+
+[node name="PointLight2D35" type="PointLight2D" parent="."]
+position = Vector2(136, -16)
+scale = Vector2(0.2, 0.2)
+color = Color(1, 0, 0, 1)
+energy = 2.0
+texture = ExtResource("4_x3cjw")
+texture_scale = 2.0
+height = 30.0
+
+[node name="PointLight2D36" type="PointLight2D" parent="."]
+position = Vector2(184, -72)
+scale = Vector2(0.2, 0.2)
+color = Color(1, 0, 0, 1)
+energy = 2.0
+texture = ExtResource("4_x3cjw")
+texture_scale = 2.0
+height = 30.0
+
+[node name="PointLight2D37" type="PointLight2D" parent="."]
+position = Vector2(240, -128)
+scale = Vector2(0.2, 0.2)
+color = Color(1, 0, 0, 1)
+energy = 2.0
+texture = ExtResource("4_x3cjw")
+texture_scale = 2.0
+height = 30.0
+
+[node name="PointLight2D38" type="PointLight2D" parent="."]
+position = Vector2(304, -184)
+scale = Vector2(0.2, 0.2)
+color = Color(1, 0, 0, 1)
+energy = 2.0
+texture = ExtResource("4_x3cjw")
+texture_scale = 2.0
+height = 30.0
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
+color = Color(0, 0, 0, 1)
+blend_mode = 2
+shadow_enabled = true
+max_distance = 203645.0
+
+[node name="PointLight2D29" type="PointLight2D" parent="."]
+position = Vector2(-16, -464)
+energy = 1.5
+range_z_min = -4096
+range_z_max = 4096
+range_layer_min = -512
+range_layer_max = 512
+texture = ExtResource("4_x3cjw")
+texture_scale = 2.38
+height = 130.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PointLight2D29"]
+libraries = {
+"": SubResource("AnimationLibrary_rw8sw")
+}
+playback_auto_capture = false
+script = ExtResource("5_o7f73")
+
+[node name="Sprite2D" type="Sprite2D" parent="PointLight2D29"]
+scale = Vector2(-3.49311, 4.85253)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(56, -8)
+zoom = Vector2(1.1, 1.1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3tkrw")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(32, -8)
+scale = Vector2(3.92, 3.92)
+texture = SubResource("CanvasTexture_8gfen")
