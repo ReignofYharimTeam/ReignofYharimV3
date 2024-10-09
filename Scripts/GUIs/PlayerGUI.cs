@@ -73,6 +73,7 @@ public partial class PlayerGUI : CanvasLayer
     public int BeatCount = 0;
 
     public bool inventoryOpened = false;
+    public bool equipmentChestOpened = false;
 
     public List<ItemSlot> InventorySlots;
     public List<AccessorySlot> AccessorySlots;
@@ -103,9 +104,16 @@ public partial class PlayerGUI : CanvasLayer
     {
         if (Input.IsActionJustPressed("UI_Inventory_ToggleOpen"))
         {
-            inventoryOpened = !inventoryOpened;
-            if (inventoryOpened) OpenInventory();
-            else CloseInventory();
+            if (equipmentChestOpened)
+            {
+                equipmentChestOpened = false;
+            }
+            else
+            {
+                inventoryOpened = !inventoryOpened;
+                if (inventoryOpened) OpenInventory();
+                else CloseInventory();
+            }
         }
 
         if (!inventoryOpened && GameManager.CanSwapItem)

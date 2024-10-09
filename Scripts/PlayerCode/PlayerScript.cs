@@ -72,7 +72,7 @@ public partial class PlayerScript : CharacterBody2D
 				velocity = GameManager.CalculateGravity(velocity, GetGravity(), (float)delta);
 		}
 
-		if (!GameManager.playerGUI.inventoryOpened)
+		if (!GameManager.playerGUI.inventoryOpened && !GameManager.playerGUI.equipmentChestOpened)
 		{
 			// Jump + jump bufferring
 			if (Input.IsActionJustReleased("Player_Jump"))
