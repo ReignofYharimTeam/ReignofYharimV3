@@ -63,6 +63,19 @@ public partial class PlayerGUI : CanvasLayer
     [Export] public Control InventoryTabGridContainer;
     [Export] public Control AccessoryTabGridContainer;
 
+    [Export] public Control EquipmentChestUI;
+    [Export] public TextureButton EquipmentChestArmourSlot;
+    [Export] public TextureButton EquipmentChestMeleeSlot;
+    [Export] public TextureButton EquipmentChestRangeSlot;
+    [Export] public TextureButton EquipmentChestMagicSlot;
+    [Export] public GridContainer EquipmentChestAccessoryGrid;
+    [Export] public TextureButton EquipmentChestArmourButton;
+    [Export] public TextureButton EquipmentChestMeleeButton;
+    [Export] public TextureButton EquipmentChestRangeButton;
+    [Export] public TextureButton EquipmentChestMagicButton;
+    [Export] public TextureButton EquipmentChestAccessoryButton;
+    [Export] public GridContainer EquipmentChestEquipmentSlotGrid;
+    [Export] public RichTextLabel EquipmentChestDescriptionLabel;
 
     public CurrentOpenTab CurrentTab = CurrentOpenTab.Closed;
     public int CurrentlySelectedInvSlot = 0;

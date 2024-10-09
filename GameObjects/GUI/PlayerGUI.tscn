@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://tk53bql4t0yb"]
+[gd_scene load_steps=43 format=3 uid="uid://tk53bql4t0yb"]
 
 [ext_resource type="Script" path="res://Scripts/GUIs/PlayerGUI.cs" id="1_6f0f7"]
 [ext_resource type="Texture2D" uid="uid://dgy103hcwuf2x" path="res://Textures/PlayerTextures/PlayerUI/InventoryBottom.png" id="2_b7efn"]
@@ -31,6 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://tm1g0u4b4p8d" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/GunSlotSelected.png" id="27_ifpr3"]
 [ext_resource type="Texture2D" uid="uid://djw1yku36xbqt" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/MagicSlot.png" id="28_enh18"]
 [ext_resource type="Texture2D" uid="uid://d2oc52i8fi7mx" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/MagicSlotSelected.png" id="29_jobl6"]
+[ext_resource type="PackedScene" uid="uid://biusxb8x6brs5" path="res://GameObjects/GUI/EquipmentSlot.tscn" id="29_slecu"]
 [ext_resource type="Texture2D" uid="uid://dliepmgb06tdg" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlot.png" id="30_kcb1g"]
 [ext_resource type="Texture2D" uid="uid://cqke74lk7erby" path="res://Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlotSelected.png" id="31_e4cxl"]
 [ext_resource type="PackedScene" uid="uid://30nk043yhd44" path="res://GameObjects/GUI/AccessorySlot.tscn" id="32_ru82d"]
@@ -163,7 +164,7 @@ _data = {
 "RESET": SubResource("Animation_f3dt4")
 }
 
-[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer")]
+[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel")]
 layer = 2
 script = ExtResource("1_6f0f7")
 OverMelee = NodePath("OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect/OverMelee")
@@ -197,6 +198,19 @@ SideTabLabel = NodePath("SideTabLabel")
 TabLabel = NodePath("TabLabel")
 InventoryTabGridContainer = NodePath("InventoryTab/ScrollContainer/InventoryTabGridContainer")
 AccessoryTabGridContainer = NodePath("MainTab/AccessoryGrid")
+EquipmentChestUI = NodePath("EquipmentChestUI")
+EquipmentChestArmourSlot = NodePath("EquipmentChestUI/NinePatchRect/HBoxContainer/ArmourSlot")
+EquipmentChestMeleeSlot = NodePath("EquipmentChestUI/NinePatchRect/HBoxContainer/MeleeSlot")
+EquipmentChestRangeSlot = NodePath("EquipmentChestUI/NinePatchRect/HBoxContainer/RangeSlot")
+EquipmentChestMagicSlot = NodePath("EquipmentChestUI/NinePatchRect/HBoxContainer/MagicSlot")
+EquipmentChestAccessoryGrid = NodePath("EquipmentChestUI/NinePatchRect/AccessoryGrid")
+EquipmentChestArmourButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContainer/ArmourButton")
+EquipmentChestMeleeButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContainer/MeleeWeaponButton")
+EquipmentChestRangeButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContainer/RangeWeaponButton")
+EquipmentChestMagicButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContainer/MagicWeaponButton")
+EquipmentChestAccessoryButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContainer/AccessoryButton")
+EquipmentChestEquipmentSlotGrid = NodePath("EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer")
+EquipmentChestDescriptionLabel = NodePath("EquipmentChestDescriptionLabel")
 
 [node name="OverUI" type="Control" parent="."]
 layout_mode = 3
@@ -511,7 +525,7 @@ anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 95.0
-offset_top = 72.0
+offset_top = 21.0
 offset_right = -340.0
 offset_bottom = -130.0
 grow_horizontal = 2
@@ -531,12 +545,12 @@ offset_bottom = 50.0
 grow_horizontal = 2
 alignment = 1
 
-[node name="TextureButton3" type="TextureButton" parent="EquipmentChestUI/NinePatchRect/HBoxContainer"]
+[node name="ArmourSlot" type="TextureButton" parent="EquipmentChestUI/NinePatchRect/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("15_t7d3r")
 texture_hover = ExtResource("16_4hbq3")
 
-[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect/HBoxContainer/TextureButton3"]
+[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect/HBoxContainer/ArmourSlot"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -552,13 +566,13 @@ grow_vertical = 2
 expand_mode = 4
 stretch_mode = 5
 
-[node name="TextureButton" type="TextureButton" parent="EquipmentChestUI/NinePatchRect/HBoxContainer"]
+[node name="MeleeSlot" type="TextureButton" parent="EquipmentChestUI/NinePatchRect/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("13_dbul4")
 texture_hover = ExtResource("14_e6u13")
 stretch_mode = 5
 
-[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect/HBoxContainer/TextureButton"]
+[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect/HBoxContainer/MeleeSlot"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -574,13 +588,13 @@ grow_vertical = 2
 expand_mode = 4
 stretch_mode = 5
 
-[node name="TextureButton2" type="TextureButton" parent="EquipmentChestUI/NinePatchRect/HBoxContainer"]
+[node name="RangeSlot" type="TextureButton" parent="EquipmentChestUI/NinePatchRect/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("26_6xo2h")
 texture_hover = ExtResource("27_ifpr3")
 stretch_mode = 5
 
-[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect/HBoxContainer/TextureButton2"]
+[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect/HBoxContainer/RangeSlot"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -596,13 +610,13 @@ grow_vertical = 2
 expand_mode = 4
 stretch_mode = 5
 
-[node name="TextureButton4" type="TextureButton" parent="EquipmentChestUI/NinePatchRect/HBoxContainer"]
+[node name="MagicSlot" type="TextureButton" parent="EquipmentChestUI/NinePatchRect/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("28_enh18")
 texture_hover = ExtResource("29_jobl6")
 stretch_mode = 5
 
-[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect/HBoxContainer/TextureButton4"]
+[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect/HBoxContainer/MagicSlot"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -625,13 +639,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -95.0
-offset_top = -24.0
-offset_right = 95.0
-offset_bottom = 66.0
+offset_left = -96.1667
+offset_top = -50.8333
+offset_right = 95.8333
+offset_bottom = 95.1667
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/h_separation = 10
+theme_override_constants/h_separation = 11
 theme_override_constants/v_separation = 10
 columns = 4
 
@@ -641,7 +655,7 @@ anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 300.0
-offset_top = 72.0
+offset_top = 21.0
 offset_right = -95.0
 offset_bottom = -130.0
 grow_horizontal = 2
@@ -657,19 +671,20 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -86.0
+offset_left = -115.5
 offset_top = 10.0
-offset_right = 86.0
+offset_right = 141.5
 offset_bottom = 50.0
 grow_horizontal = 2
 scale = Vector2(0.9, 0.9)
+alignment = 1
 
-[node name="TextureButton3" type="TextureButton" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer"]
+[node name="ArmourButton" type="TextureButton" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("15_t7d3r")
 texture_hover = ExtResource("16_4hbq3")
 
-[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer/TextureButton3"]
+[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer/ArmourButton"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -685,13 +700,13 @@ grow_vertical = 2
 expand_mode = 4
 stretch_mode = 5
 
-[node name="TextureButton" type="TextureButton" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer"]
+[node name="MeleeWeaponButton" type="TextureButton" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("13_dbul4")
 texture_hover = ExtResource("14_e6u13")
 stretch_mode = 5
 
-[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer/TextureButton"]
+[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer/MeleeWeaponButton"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -707,13 +722,13 @@ grow_vertical = 2
 expand_mode = 4
 stretch_mode = 5
 
-[node name="TextureButton2" type="TextureButton" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer"]
+[node name="RangeWeaponButton" type="TextureButton" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("26_6xo2h")
 texture_hover = ExtResource("27_ifpr3")
 stretch_mode = 5
 
-[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer/TextureButton2"]
+[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer/RangeWeaponButton"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -729,13 +744,13 @@ grow_vertical = 2
 expand_mode = 4
 stretch_mode = 5
 
-[node name="TextureButton4" type="TextureButton" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer"]
+[node name="MagicWeaponButton" type="TextureButton" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("28_enh18")
 texture_hover = ExtResource("29_jobl6")
 stretch_mode = 5
 
-[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer/TextureButton4"]
+[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer/MagicWeaponButton"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -751,13 +766,13 @@ grow_vertical = 2
 expand_mode = 4
 stretch_mode = 5
 
-[node name="TextureButton5" type="TextureButton" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer"]
+[node name="AccessoryButton" type="TextureButton" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("30_kcb1g")
 texture_hover = ExtResource("31_e4cxl")
 stretch_mode = 5
 
-[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer/TextureButton5"]
+[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer/AccessoryButton"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -774,11 +789,146 @@ expand_mode = 4
 stretch_mode = 5
 
 [node name="ScrollContainer" type="ScrollContainer" parent="EquipmentChestUI/NinePatchRect2"]
-layout_mode = 0
-offset_left = 6.66667
-offset_top = 48.0
-offset_right = 238.667
-offset_bottom = 149.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -115.833
+offset_top = -53.5
+offset_right = 555.167
+offset_bottom = 381.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.35, 0.35)
+follow_focus = true
+
+[node name="GridContainer" type="GridContainer" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 3
+columns = 8
+
+[node name="EquipmentSlot" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot2" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot3" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot4" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot5" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot6" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot7" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot8" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot9" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot10" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot11" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot12" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot13" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot14" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot15" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot16" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot17" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot18" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot19" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot20" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot21" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot22" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot23" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot24" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot25" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot26" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot27" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot28" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot29" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot30" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot31" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot32" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot33" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot34" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot35" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot36" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot37" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot38" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot39" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
+
+[node name="EquipmentSlot40" parent="EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer" instance=ExtResource("29_slecu")]
+layout_mode = 2
 
 [node name="NinePatchRect3" type="NinePatchRect" parent="EquipmentChestUI"]
 layout_mode = 1
@@ -1164,6 +1314,38 @@ bbcode_enabled = true
 text = "[center][color=#999999]INVENTORY[/color]
 [color=#f7c316]MATERIALS[/color]"
 scroll_active = false
+tab_size = 24
+shortcut_keys_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+
+[node name="EquipmentChestDescriptionLabel" type="RichTextLabel" parent="."]
+anchors_preset = -1
+anchor_left = 0.167
+anchor_top = 0.644
+anchor_right = 0.833
+anchor_bottom = 0.933
+offset_left = 23.36
+offset_top = 24.4799
+offset_right = -23.3601
+offset_bottom = 0.359985
+grow_horizontal = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/bold_italics_font_size = 30
+theme_override_font_sizes/italics_font_size = 30
+theme_override_font_sizes/mono_font_size = 30
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+bbcode_enabled = true
+text = "[font_size=30][color=#f7c316]GREEN LANTERN OATH[/color]
+[font_size=25]
+IN [color=#00FF00]BRIGHTEST[/color] DAY,
+IN [color=#FFFF00]BLACKEST[/color] NIGHT,
+NO [color=#FFFF00]EVIL[/color] SHALL ESCAPE MY [color=#00FF00]SIGHT[/color].
+LET THOSE WHO WORSHIP [color=#FFFF00]EVIL'S[/color] MIGHT 
+BEWARE MY [color=#00FF00]POWER... [/color]
+
+[color=#00FF00]GREEN LANTERN'S LIGHT!"
 tab_size = 24
 shortcut_keys_enabled = false
 deselect_on_focus_loss_enabled = false
