@@ -11,8 +11,8 @@ public partial class ItemSlot : TextureButton
 
     private void OnMouseEntered()
     {
-        GameManager.playerGUI.InventorySlots[GameManager.playerGUI.CurrentlySelectedInvSlot].TextureNormal = GameManager.playerGUI.unselectedItemSlotTex;
-        GameManager.playerGUI.InventorySlots[slotNum].TextureNormal = GameManager.playerGUI.selectedItemSlotTex;
+        GameManager.playerGUI.InventorySlots[GameManager.playerGUI.CurrentlySelectedInvSlot].TextureNormal = GameManager.playerGUI.unselectedSlotTex;
+        GameManager.playerGUI.InventorySlots[slotNum].TextureNormal = GameManager.playerGUI.selectedSlotTex;
 
         GameManager.playerGUI.CurrentlySelectedInvSlot = slotNum;
     }

@@ -9,6 +9,12 @@ public enum CurrentOpenTab
     InventoryTab_Material,
     InventoryTab_Ingredient,
     InventoryTab_KeyItem,
+
+    EquipmentChestUI_Armour,
+    EquipmentChestUI_Melee,
+    EquipmentChestUI_Range,
+    EquipmentChestUI_Magic,
+    EquipmentChestUI_Accessory,
 }
 
 public partial class PlayerGUI : CanvasLayer
@@ -25,8 +31,9 @@ public partial class PlayerGUI : CanvasLayer
     [Export] public TextureRect OverMagic;
 
     [Export] public PackedScene ItemSlotBase;
-    [Export] public Texture2D selectedItemSlotTex;
-    [Export] public Texture2D unselectedItemSlotTex;
+    [Export] public PackedScene EquipmentSlotBase;
+    [Export] public Texture2D selectedSlotTex;
+    [Export] public Texture2D unselectedSlotTex;
 
     [Export] public PackedScene AccessorySlotBase;
     [Export] public Texture2D selectedAccessorySlot;
@@ -89,6 +96,7 @@ public partial class PlayerGUI : CanvasLayer
     public bool equipmentChestOpened = false;
 
     public List<ItemSlot> InventorySlots;
+    public List<EquipmentSlot> EquipmentSlots;
     public List<AccessorySlot> AccessorySlots;
 
     public override void _Ready()
@@ -97,6 +105,7 @@ public partial class PlayerGUI : CanvasLayer
         ManaPlayer.Play("ManaMotion");
 
         InventorySlots = new List<ItemSlot>();
+        EquipmentSlots = new List<EquipmentSlot>();
         AccessorySlots = new List<AccessorySlot>();
 
         foreach (var slot in InventoryTabGridContainer.GetChildren())
@@ -129,7 +138,7 @@ public partial class PlayerGUI : CanvasLayer
             }
         }
 
-        if (!inventoryOpened && GameManager.CanSwapItem)
+        if (!inventoryOpened && !equipmentChestOpened && GameManager.CanSwapItem)
         {
             if (Input.IsActionJustPressed("UI_HotbarSelectMelee"))
             {
@@ -184,7 +193,15 @@ public partial class PlayerGUI : CanvasLayer
             }
         }
 
-        if (inventoryOpened)
+        if (inventoryOpened && equipmentChestOpened) 
+        {
+            GD.PrintErr("Both Inventory and EquipmentChest opened is set to true!");
+        }
+        else if (equipmentChestOpened)
+        {
+
+        }
+        else if (inventoryOpened)
         {
             if (CurrentTab == CurrentOpenTab.InventoryTab_Material ||
                 CurrentTab == CurrentOpenTab.InventoryTab_Ingredient ||
@@ -220,8 +237,8 @@ public partial class PlayerGUI : CanvasLayer
                 if (CurrentlySelectedInvSlot < 0) CurrentlySelectedInvSlot = 0;
                 if (CurrentlySelectedInvSlot > InventorySlots.Count - 1) CurrentlySelectedInvSlot = InventorySlots.Count - 1;
 
-                InventorySlots[currentSlot].TextureNormal = unselectedItemSlotTex;
-                InventorySlots[CurrentlySelectedInvSlot].TextureNormal = selectedItemSlotTex;
+                InventorySlots[currentSlot].TextureNormal = unselectedSlotTex;
+                InventorySlots[CurrentlySelectedInvSlot].TextureNormal = selectedSlotTex;
 
                 if (InventorySlots[currentSlot].item != null) 
                     GameManager.playerGUI.SideTabLabel.Text =
@@ -282,6 +299,196 @@ public partial class PlayerGUI : CanvasLayer
         material.SetShaderParameter("AlphaChannelMultiplier", HeartCrackVisibility);
     }
 
+    public void OpenEquipmentChestUI()
+    {
+        equipmentChestOpened = true;
+        CurrentTab = CurrentOpenTab.EquipmentChestUI_Armour;
+
+        foreach (var slot in AccessorySlots)
+        {
+            slot.QueueFree();
+        }
+
+        AccessorySlots.Clear();
+
+        for (int i = 0; i < GameManager.MaximumAccessoriesAllowed; i++)
+        {
+            AccessorySlot slot = AccessorySlotBase.Instantiate<AccessorySlot>();
+            EquipmentChestAccessoryGrid.AddChild(slot);
+
+            AccessorySlots.Add(slot);
+        }
+
+        
+    }
+
+    private void EquipmentChestArmourButtonPressed()
+    {
+        int requiredExtraInvSpace = EquipmentSlots.Count / ITEM_SLOT_ROW_NUM;
+
+        if (GameManager.AvailableArmours.Count / ITEM_SLOT_ROW_NUM > MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM)
+        {
+            requiredExtraInvSpace = Mathf.CeilToInt(GameManager.AvailableArmours.Count / ITEM_SLOT_ROW_NUM) - (MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM);
+        }
+
+        if (requiredExtraInvSpace > EquipmentSlots.Count / ITEM_SLOT_ROW_NUM)
+        {
+            for (int i = 0; i < requiredExtraInvSpace * ITEM_SLOT_ROW_NUM; i++)
+            {
+                EquipmentSlot newSlot = EquipmentSlotBase.Instantiate<EquipmentSlot>();
+                EquipmentChestEquipmentSlotGrid.AddChild(newSlot);
+                EquipmentSlots.Add(newSlot);
+            }
+        }
+        else if (requiredExtraInvSpace < EquipmentSlots.Count / ITEM_SLOT_ROW_NUM)
+        {
+            for (int i = 0; i < ((requiredExtraInvSpace - (EquipmentSlots.Count / ITEM_SLOT_ROW_NUM)) * ITEM_SLOT_ROW_NUM); i++)
+            {
+                EquipmentSlots[EquipmentSlots.Count - 1].QueueFree();
+                EquipmentSlots.RemoveAt(EquipmentSlots.Count - 1);
+            }
+        }
+
+        for (int i = 0; i < EquipmentSlots.Count; i++)
+        {
+            EquipmentSlots[i].ItemImgContainer.Texture = null;
+            InventorySlots[i].item = null;
+            InventorySlots[i].slotNum = i;
+            InventorySlots[i].TextureNormal = unselectedSlotTex;
+        }
+
+        for (int i = 0; i < GameManager.AvailableArmours.Count; i++)
+        {
+            EquipmentSlots[i].ItemImgContainer.Texture = GameManager.AvailableArmours[i].ItemSlotTexture;
+            EquipmentSlots[i].item = GameManager.AvailableArmours[i];
+        }
+    }
+
+    private void EquipmentChestMeleeButtonPressed()
+    {
+        int requiredExtraInvSpace = EquipmentSlots.Count / ITEM_SLOT_ROW_NUM;
+
+        if (GameManager.AvailableSwords.Count / ITEM_SLOT_ROW_NUM > MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM)
+        {
+            requiredExtraInvSpace = Mathf.CeilToInt(GameManager.AvailableSwords.Count / ITEM_SLOT_ROW_NUM) - (MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM);
+        }
+
+        if (requiredExtraInvSpace > EquipmentSlots.Count / ITEM_SLOT_ROW_NUM)
+        {
+            for (int i = 0; i < requiredExtraInvSpace * ITEM_SLOT_ROW_NUM; i++)
+            {
+                EquipmentSlot newSlot = EquipmentSlotBase.Instantiate<EquipmentSlot>();
+                EquipmentChestEquipmentSlotGrid.AddChild(newSlot);
+                EquipmentSlots.Add(newSlot);
+            }
+        }
+        else if (requiredExtraInvSpace < EquipmentSlots.Count / ITEM_SLOT_ROW_NUM)
+        {
+            for (int i = 0; i < ((requiredExtraInvSpace - (EquipmentSlots.Count / ITEM_SLOT_ROW_NUM)) * ITEM_SLOT_ROW_NUM); i++)
+            {
+                EquipmentSlots[EquipmentSlots.Count - 1].QueueFree();
+                EquipmentSlots.RemoveAt(EquipmentSlots.Count - 1);
+            }
+        }
+
+        for (int i = 0; i < EquipmentSlots.Count; i++)
+        {
+            EquipmentSlots[i].ItemImgContainer.Texture = null;
+            InventorySlots[i].item = null;
+            InventorySlots[i].slotNum = i;
+            InventorySlots[i].TextureNormal = unselectedSlotTex;
+        }
+
+        for (int i = 0; i < GameManager.AvailableSwords.Count; i++)
+        {
+            EquipmentSlots[i].ItemImgContainer.Texture = GameManager.AvailableSwords[i].ItemSlotTexture;
+            EquipmentSlots[i].item = GameManager.AvailableSwords[i];
+        }
+    }
+
+    private void EquipmentChestRangeButtonPressed()
+    {
+        int requiredExtraInvSpace = EquipmentSlots.Count / ITEM_SLOT_ROW_NUM;
+
+        if (GameManager.AvailableRanges.Count / ITEM_SLOT_ROW_NUM > MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM)
+        {
+            requiredExtraInvSpace = Mathf.CeilToInt(GameManager.AvailableRanges.Count / ITEM_SLOT_ROW_NUM) - (MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM);
+        }
+
+        if (requiredExtraInvSpace > EquipmentSlots.Count / ITEM_SLOT_ROW_NUM)
+        {
+            for (int i = 0; i < requiredExtraInvSpace * ITEM_SLOT_ROW_NUM; i++)
+            {
+                EquipmentSlot newSlot = EquipmentSlotBase.Instantiate<EquipmentSlot>();
+                EquipmentChestEquipmentSlotGrid.AddChild(newSlot);
+                EquipmentSlots.Add(newSlot);
+            }
+        }
+        else if (requiredExtraInvSpace < EquipmentSlots.Count / ITEM_SLOT_ROW_NUM)
+        {
+            for (int i = 0; i < ((requiredExtraInvSpace - (EquipmentSlots.Count / ITEM_SLOT_ROW_NUM)) * ITEM_SLOT_ROW_NUM); i++)
+            {
+                EquipmentSlots[EquipmentSlots.Count - 1].QueueFree();
+                EquipmentSlots.RemoveAt(EquipmentSlots.Count - 1);
+            }
+        }
+
+        for (int i = 0; i < EquipmentSlots.Count; i++)
+        {
+            EquipmentSlots[i].ItemImgContainer.Texture = null;
+            InventorySlots[i].item = null;
+            InventorySlots[i].slotNum = i;
+            InventorySlots[i].TextureNormal = unselectedSlotTex;
+        }
+
+        for (int i = 0; i < GameManager.AvailableRanges.Count; i++)
+        {
+            EquipmentSlots[i].ItemImgContainer.Texture = GameManager.AvailableRanges[i].ItemSlotTexture;
+            EquipmentSlots[i].item = GameManager.AvailableRanges[i];
+        }
+    }
+
+    private void EquipmentChestAccessoryButtonPressed()
+    {
+        int requiredExtraInvSpace = EquipmentSlots.Count / ITEM_SLOT_ROW_NUM;
+
+        if (GameManager.AvailableAccessories.Count / ITEM_SLOT_ROW_NUM > MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM)
+        {
+            requiredExtraInvSpace = Mathf.CeilToInt(GameManager.AvailableAccessories.Count / ITEM_SLOT_ROW_NUM) - (MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM);
+        }
+
+        if (requiredExtraInvSpace > EquipmentSlots.Count / ITEM_SLOT_ROW_NUM)
+        {
+            for (int i = 0; i < requiredExtraInvSpace * ITEM_SLOT_ROW_NUM; i++)
+            {
+                EquipmentSlot newSlot = EquipmentSlotBase.Instantiate<EquipmentSlot>();
+                EquipmentChestEquipmentSlotGrid.AddChild(newSlot);
+                EquipmentSlots.Add(newSlot);
+            }
+        }
+        else if (requiredExtraInvSpace < EquipmentSlots.Count / ITEM_SLOT_ROW_NUM)
+        {
+            for (int i = 0; i < ((requiredExtraInvSpace - (EquipmentSlots.Count / ITEM_SLOT_ROW_NUM)) * ITEM_SLOT_ROW_NUM); i++)
+            {
+                EquipmentSlots[EquipmentSlots.Count - 1].QueueFree();
+                EquipmentSlots.RemoveAt(EquipmentSlots.Count - 1);
+            }
+        }
+
+        for (int i = 0; i < EquipmentSlots.Count; i++)
+        {
+            EquipmentSlots[i].ItemImgContainer.Texture = null;
+            InventorySlots[i].item = null;
+            InventorySlots[i].slotNum = i;
+            InventorySlots[i].TextureNormal = unselectedSlotTex;
+        }
+
+        for (int i = 0; i < GameManager.AvailableAccessories.Count; i++)
+        {
+            EquipmentSlots[i].ItemImgContainer.Texture = GameManager.AvailableAccessories[i].ItemSlotTexture;
+            EquipmentSlots[i].item = GameManager.AvailableAccessories[i];
+        }
+    }
 
     private void OpenInventory()
     {
@@ -377,7 +584,7 @@ public partial class PlayerGUI : CanvasLayer
         {
             InventorySlots[i].ItemImgContainer.Texture = null;
             InventorySlots[i].ItemStackNumContainer.Text = string.Empty;
-            InventorySlots[i].TextureNormal = unselectedItemSlotTex;
+            InventorySlots[i].TextureNormal = unselectedSlotTex;
             InventorySlots[i].item = null;
             InventorySlots[i].slotNum = i;
         }
@@ -427,7 +634,7 @@ public partial class PlayerGUI : CanvasLayer
         {
             InventorySlots[i].ItemImgContainer.Texture = null;
             InventorySlots[i].ItemStackNumContainer.Text = string.Empty;
-            InventorySlots[i].TextureNormal = unselectedItemSlotTex;
+            InventorySlots[i].TextureNormal = unselectedSlotTex;
             InventorySlots[i].item = null;
             InventorySlots[i].slotNum = i;
         }
@@ -477,7 +684,7 @@ public partial class PlayerGUI : CanvasLayer
         {
             InventorySlots[i].ItemImgContainer.Texture = null;
             InventorySlots[i].ItemStackNumContainer.Text = string.Empty;
-            InventorySlots[i].TextureNormal = unselectedItemSlotTex;
+            InventorySlots[i].TextureNormal = unselectedSlotTex;
             InventorySlots[i].item = null;
             InventorySlots[i].slotNum = i;
         }
