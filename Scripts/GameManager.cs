@@ -40,12 +40,14 @@ public partial class GameManager : Node2D
     public static bool CanSwapItem = true;
 	public static MeleeItemBase MeleeItemEquipped;
 	public static RangeItemBase RangeItemEquipped;
+	public static MagicItemBase MagicItemEquipped;
 
 
     public static List<ArmourBase> AvailableArmours;
     public static List<AccessoryItem> AvailableAccessories;
     public static List<MeleeItemBase> AvailableSwords;
     public static List<RangeItemBase> AvailableRanges;
+	public static List<MagicItemBase> AvailableMagics;
 
 
 	public static HotbarValues CurrentlySelectedHotbar;

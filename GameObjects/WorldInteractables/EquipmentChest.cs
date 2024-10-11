@@ -24,7 +24,7 @@ public partial class EquipmentChest : Node2D
 			}
         }
 
-		if (Input.IsActionJustPressed("WorldInteractable_Interact") && isCloseEnough)
+		if (Input.IsActionJustPressed("WorldInteractable_Interact") && isCloseEnough && !GameManager.playerGUI.equipmentChestOpened)
 		{
 			GameManager.playerGUI.OpenEquipmentChestUI();
 		}
