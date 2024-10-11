@@ -25,6 +25,7 @@ public partial class PlayerGUI : CanvasLayer
     private readonly String KEY_ITEMS_TAB_STRING = "[center][color=#999999]INVENTORY[/color]\r\n[color=#f7c316]KEY ITEMS[/color]";
     private readonly int MINIMUM_ITEM_SLOT = 40;
     private readonly int ITEM_SLOT_ROW_NUM = 8;
+    private readonly int ACCESSORYSLOT_ROW_NUM = 4;
 
     [Export] public TextureRect OverMelee;
     [Export] public TextureRect OverRange;
@@ -99,6 +100,8 @@ public partial class PlayerGUI : CanvasLayer
     public List<ItemSlot> InventorySlots;
     public List<EquipmentSlot> EquipmentSlots;
     public List<AccessorySlot> AccessorySlots;
+
+    private int AccessoryItemLocation;
 
     public override void _Ready()
     {
@@ -200,6 +203,45 @@ public partial class PlayerGUI : CanvasLayer
         {
             GD.PrintErr("Both Inventory and EquipmentChest opened is set to true!");
         }
+        else if (equipmentChestAccessoryEquipping)
+        {
+            if (Input.IsActionJustPressed("UI_SelectionMoveUp")) CurrentlySelectedInvSlot -= ACCESSORYSLOT_ROW_NUM;
+            else if (Input.IsActionJustPressed("UI_SelectionMoveDown")) CurrentlySelectedInvSlot += ACCESSORYSLOT_ROW_NUM;
+            else if (Input.IsActionJustPressed("UI_SelectionMoveLeft")) CurrentlySelectedInvSlot -= 1;
+            else if (Input.IsActionJustPressed("UI_SelectionMoveRight")) CurrentlySelectedInvSlot += 1;
+
+            int currentSlot = CurrentlySelectedInvSlot;
+
+            if (CurrentlySelectedInvSlot < 0) CurrentlySelectedInvSlot = 0;
+            if (CurrentlySelectedInvSlot > AccessorySlots.Count - 1) CurrentlySelectedInvSlot = AccessorySlots.Count - 1;
+
+            AccessorySlots[currentSlot].TextureNormal = unselectedAccessorySlot;
+            AccessorySlots[CurrentlySelectedInvSlot].TextureNormal = selectedAccessorySlot;
+
+            if (Input.IsActionJustPressed("UI_EquipmentChest_EquipCurrentlySelected"))
+            {
+                AccessorySlots[CurrentlySelectedInvSlot].ItemImgContainer.Texture = GameManager.AvailableAccessories[AccessoryItemLocation].ItemSlotTexture;
+                GameManager.EquippedAccessories[CurrentlySelectedInvSlot] = GameManager.AvailableAccessories[AccessoryItemLocation];
+                AccessorySlots[CurrentlySelectedInvSlot].item = GameManager.AvailableAccessories[AccessoryItemLocation];
+
+                AccessorySlots[CurrentlySelectedInvSlot].TextureNormal = unselectedAccessorySlot;
+                AccessoryItemLocation = 0;
+                equipmentChestAccessoryEquipping = false;
+
+                CurrentlySelectedInvSlot = 0;
+                EquipmentSlots[CurrentlySelectedInvSlot].TextureNormal = selectedSlotTex;
+
+            }
+            else if (Input.IsActionJustPressed("UI_EquipmentChest_DeselectCurrentlyEquiping"))
+            {
+                AccessorySlots[CurrentlySelectedInvSlot].TextureNormal = unselectedAccessorySlot;
+                AccessoryItemLocation = 0;
+                equipmentChestAccessoryEquipping = false;
+
+                CurrentlySelectedInvSlot = 0;
+                EquipmentSlots[CurrentlySelectedInvSlot].TextureNormal = selectedSlotTex;
+            }
+        }
         else if (equipmentChestOpened)
         {
             if (Input.IsActionJustPressed("UI_InventoryLeft"))
@@ -265,9 +307,12 @@ public partial class PlayerGUI : CanvasLayer
                                 break;
                         }
                     }
-                } else if (CurrentTab == CurrentOpenTab.EquipmentChestUI_Accessory)
+                } else if (CurrentTab == CurrentOpenTab.EquipmentChestUI_Accessory && EquipmentSlots[CurrentlySelectedInvSlot].item != null)
                 {
                     equipmentChestAccessoryEquipping = true;
+                    EquipmentSlots[CurrentlySelectedInvSlot].TextureNormal = unselectedSlotTex;
+                    AccessoryItemLocation = CurrentlySelectedInvSlot;
+                    CurrentlySelectedInvSlot = 0;
                 }
             }
 
