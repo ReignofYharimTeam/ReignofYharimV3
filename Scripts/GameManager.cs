@@ -34,14 +34,12 @@ public partial class GameManager : Node2D
 
 	public static int MaximumAccessoriesAllowed = 2;
 
-	public static List<AccessoryItem> EquippedAccessories;
-
     public static ArmourBase ArmourEquipped;
     public static bool CanSwapItem = true;
 	public static MeleeItemBase MeleeItemEquipped;
 	public static RangeItemBase RangeItemEquipped;
 	public static MagicItemBase MagicItemEquipped;
-
+    public static List<AccessoryItem> EquippedAccessories;
 
     public static List<ArmourBase> AvailableArmours;
     public static List<AccessoryItem> AvailableAccessories;
