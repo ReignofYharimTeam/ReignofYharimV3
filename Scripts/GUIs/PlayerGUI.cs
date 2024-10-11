@@ -399,6 +399,11 @@ public partial class PlayerGUI : CanvasLayer
         EquipmentChestUI.Show();
         EquipmentChestDescriptionLabel.Show();
 
+        EquipmentChestArmourSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.ArmourEquipped.ItemSlotTexture;
+        EquipmentChestMeleeSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.MeleeItemEquipped.ItemSlotTexture;
+        EquipmentChestRangeSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.RangeItemEquipped.ItemSlotTexture;
+        EquipmentChestMagicSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.MagicItemEquipped.ItemSlotTexture;
+
         foreach (var slot in AccessorySlots)
         {
             slot.QueueFree();
@@ -409,6 +414,8 @@ public partial class PlayerGUI : CanvasLayer
         for (int i = 0; i < GameManager.MaximumAccessoriesAllowed; i++)
         {
             AccessorySlot slot = AccessorySlotBase.Instantiate<AccessorySlot>();
+            slot.ItemImgContainer.Texture = GameManager.EquippedAccessories[i].ItemSlotTexture;
+            slot.item = GameManager.EquippedAccessories[i];
             EquipmentChestAccessoryGrid.AddChild(slot);
 
             AccessorySlots.Add(slot);
@@ -713,6 +720,8 @@ public partial class PlayerGUI : CanvasLayer
         for (int i = 0; i < GameManager.MaximumAccessoriesAllowed; i++)
         {
             AccessorySlot slot = AccessorySlotBase.Instantiate<AccessorySlot>();
+            slot.ItemImgContainer.Texture = GameManager.EquippedAccessories[i].ItemSlotTexture;
+            slot.item = GameManager.EquippedAccessories[i];
             AccessoryTabGridContainer.AddChild(slot);
 
             AccessorySlots.Add(slot);
