@@ -4,17 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://b5vsx2vyqhkn3" path="res://Textures/ItemTextures/WeaponTextures/GreatSwordTextures/Rusty_Greatsword_GreatSword.png" id="2_54tvt"]
 [ext_resource type="PackedScene" uid="uid://cynahtgi4kkbu" path="res://GameObjects/Boxes/Hitboxes/HurtBoxes/MeleeItemHurtBox.tscn" id="3_30e2g"]
 
-[node name="RustedGreatsword" type="Node2D"]
-
-[node name="GreatSwordBase" parent="." node_paths=PackedStringArray("hurtBox") instance=ExtResource("1_wvluh")]
-scale = Vector2(0.997425, 0.997425)
+[node name="RustedGreatsword" node_paths=PackedStringArray("hurtBox") instance=ExtResource("1_wvluh")]
 hurtBox = [NodePath("MeleeItemHurtBox")]
 
-[node name="Sprite2D" type="Sprite2D" parent="GreatSwordBase"]
+[node name="Sprite2D" type="Sprite2D" parent="." index="1"]
 position = Vector2(20, 0)
 rotation = 0.785398
 texture = ExtResource("2_54tvt")
 
-[node name="MeleeItemHurtBox" parent="GreatSwordBase" instance=ExtResource("3_30e2g")]
+[node name="MeleeItemHurtBox" parent="." index="2" instance=ExtResource("3_30e2g")]
 position = Vector2(20, 0)
 scale = Vector2(6, 2.5)

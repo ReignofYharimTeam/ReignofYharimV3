@@ -117,6 +117,11 @@ public partial class PlayerGUI : CanvasLayer
             InventorySlots.Add(slot.GetNode<ItemSlot>("."));
         }
 
+        foreach (var slot in EquipmentChestEquipmentSlotGrid.GetChildren())
+        {
+            EquipmentSlots.Add(slot.GetNode<EquipmentSlot>("."));
+        }
+
         for (int i = 0; i < GameManager.MaximumAccessoriesAllowed; i++)
         {
             AccessorySlot slot = AccessorySlotBase.Instantiate<AccessorySlot>();
@@ -146,20 +151,53 @@ public partial class PlayerGUI : CanvasLayer
 
         if (!inventoryOpened && !equipmentChestOpened && GameManager.CanSwapItem)
         {
-            if (Input.IsActionJustPressed("UI_HotbarSelectMelee"))
+            if (Input.IsActionJustPressed("UI_HotbarSelectMelee") && GameManager.CurrentlySelectedHotbar != HotbarValues.Melee)
             {
+                switch (GameManager.CurrentlySelectedHotbar)
+                {
+                    case HotbarValues.Range:
+                        if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onUnequip();
+                        break;
+                    case HotbarValues.Magic:
+                        if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onUnequip();
+                        break;
+                }
+
                 Hotbar.Texture = GameManager.manager.MeleeSelectedSlot;
                 GameManager.CurrentlySelectedHotbar = HotbarValues.Melee;
+                if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onEquip();
             }
-            if (Input.IsActionJustPressed("UI_HotbarSelectRange"))
+            if (Input.IsActionJustPressed("UI_HotbarSelectRange") && GameManager.CurrentlySelectedHotbar != HotbarValues.Range)
             {
+                switch (GameManager.CurrentlySelectedHotbar)
+                {
+                    case HotbarValues.Melee:
+                        if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onUnequip();
+                        break;
+                    case HotbarValues.Magic:
+                        if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onUnequip();
+                        break;
+                }
+
                 Hotbar.Texture = GameManager.manager.RangeSelectedSlot;
                 GameManager.CurrentlySelectedHotbar = HotbarValues.Range;
+                if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onEquip();
             }
-            if (Input.IsActionJustPressed("UI_HotbarSelectMagic"))
+            if (Input.IsActionJustPressed("UI_HotbarSelectMagic") && GameManager.CurrentlySelectedHotbar != HotbarValues.Magic)
             {
+                switch (GameManager.CurrentlySelectedHotbar)
+                {
+                    case HotbarValues.Melee:
+                        if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onUnequip();
+                        break;
+                    case HotbarValues.Range:
+                        if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onUnequip();
+                        break;
+                }
+
                 Hotbar.Texture = GameManager.manager.MagicSelectedSlot;
                 GameManager.CurrentlySelectedHotbar = HotbarValues.Magic;
+                if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onEquip();
             }
             if (Input.IsActionJustPressed("UI_HotbarSelectMoveRight"))
             {
@@ -167,15 +205,21 @@ public partial class PlayerGUI : CanvasLayer
                 {
                     case HotbarValues.Melee:
                         Hotbar.Texture = GameManager.manager.RangeSelectedSlot;
+                        if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onUnequip();
                         GameManager.CurrentlySelectedHotbar = HotbarValues.Range;
+                        if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onEquip();
                         break;
                     case HotbarValues.Range:
                         Hotbar.Texture = GameManager.manager.MagicSelectedSlot;
+                        if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onUnequip();
                         GameManager.CurrentlySelectedHotbar = HotbarValues.Magic;
+                        if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onEquip();
                         break;
                     case HotbarValues.Magic:
                         Hotbar.Texture = GameManager.manager.MeleeSelectedSlot;
+                        if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onUnequip();
                         GameManager.CurrentlySelectedHotbar = HotbarValues.Melee;
+                        if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onEquip();
                         break;
                 }
             }
@@ -185,15 +229,21 @@ public partial class PlayerGUI : CanvasLayer
                 {
                     case HotbarValues.Melee:
                         Hotbar.Texture = GameManager.manager.MagicSelectedSlot;
+                        if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onUnequip();
                         GameManager.CurrentlySelectedHotbar = HotbarValues.Magic;
+                        if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onEquip();
                         break;
                     case HotbarValues.Range:
                         Hotbar.Texture = GameManager.manager.MeleeSelectedSlot;
+                        if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onUnequip();
                         GameManager.CurrentlySelectedHotbar = HotbarValues.Melee;
+                        if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onEquip();
                         break;
                     case HotbarValues.Magic:
                         Hotbar.Texture = GameManager.manager.RangeSelectedSlot;
+                        if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onUnequip();
                         GameManager.CurrentlySelectedHotbar = HotbarValues.Range;
+                        if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onEquip();
                         break;
                 }
             }
@@ -295,15 +345,24 @@ public partial class PlayerGUI : CanvasLayer
                                 break;
                             case CurrentOpenTab.EquipmentChestUI_Melee:
                                 EquipmentChestMeleeSlot.GetNode<TextureRect>("TextureRect").Texture = EquipmentSlots[CurrentlySelectedInvSlot].item.ItemSlotTexture;
+                                if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onUnequip();
                                 GameManager.MeleeItemEquipped = GameManager.AvailableSwords[CurrentlySelectedInvSlot];
+                                GameManager.MeleeItemEquipped.onEquip();
+                                OverMelee.Texture = GameManager.MeleeItemEquipped.ItemSlotTexture;
                                 break;
                             case CurrentOpenTab.EquipmentChestUI_Range:
                                 EquipmentChestRangeSlot.GetNode<TextureRect>("TextureRect").Texture = EquipmentSlots[CurrentlySelectedInvSlot].item.ItemSlotTexture;
+                                if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onUnequip();
                                 GameManager.RangeItemEquipped = GameManager.AvailableRanges[CurrentlySelectedInvSlot];
+                                GameManager.RangeItemEquipped.onEquip();
+                                OverRange.Texture = GameManager.RangeItemEquipped.ItemSlotTexture;
                                 break;
                             case CurrentOpenTab.EquipmentChestUI_Magic:
                                 EquipmentChestMagicSlot.GetNode<TextureRect>("TextureRect").Texture = EquipmentSlots[CurrentlySelectedInvSlot].item.ItemSlotTexture;
+                                if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onUnequip();
                                 GameManager.MagicItemEquipped = GameManager.AvailableMagics[CurrentlySelectedInvSlot];
+                                GameManager.MagicItemEquipped.onEquip();
+                                OverMagic.Texture = GameManager.MagicItemEquipped.ItemSlotTexture;
                                 break;
                         }
                     }
@@ -325,7 +384,6 @@ public partial class PlayerGUI : CanvasLayer
 
             if (CurrentlySelectedInvSlot < 0) CurrentlySelectedInvSlot = 0;
             if (CurrentlySelectedInvSlot > EquipmentSlots.Count - 1) CurrentlySelectedInvSlot = EquipmentSlots.Count - 1;
-
             EquipmentSlots[currentSlot].TextureNormal = unselectedSlotTex;
             EquipmentSlots[CurrentlySelectedInvSlot].TextureNormal = selectedSlotTex;
 
@@ -444,10 +502,10 @@ public partial class PlayerGUI : CanvasLayer
         EquipmentChestUI.Show();
         EquipmentChestDescriptionLabel.Show();
 
-        EquipmentChestArmourSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.ArmourEquipped.ItemSlotTexture;
-        EquipmentChestMeleeSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.MeleeItemEquipped.ItemSlotTexture;
-        EquipmentChestRangeSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.RangeItemEquipped.ItemSlotTexture;
-        EquipmentChestMagicSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.MagicItemEquipped.ItemSlotTexture;
+        EquipmentChestArmourSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.ArmourEquipped != null ? GameManager.ArmourEquipped.ItemSlotTexture : null;
+        EquipmentChestMeleeSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.MeleeItemEquipped != null ? GameManager.MeleeItemEquipped.ItemSlotTexture : null;
+        EquipmentChestRangeSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.RangeItemEquipped != null ? GameManager.RangeItemEquipped.ItemSlotTexture : null;
+        EquipmentChestMagicSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.MagicItemEquipped != null ? GameManager.MagicItemEquipped.ItemSlotTexture : null;
 
         foreach (var slot in AccessorySlots)
         {
@@ -459,11 +517,15 @@ public partial class PlayerGUI : CanvasLayer
         for (int i = 0; i < GameManager.MaximumAccessoriesAllowed; i++)
         {
             AccessorySlot slot = AccessorySlotBase.Instantiate<AccessorySlot>();
-            slot.ItemImgContainer.Texture = GameManager.EquippedAccessories[i].ItemSlotTexture;
-            slot.item = GameManager.EquippedAccessories[i];
             EquipmentChestAccessoryGrid.AddChild(slot);
 
             AccessorySlots.Add(slot);
+        }
+
+        for (int i = 0; i < GameManager.EquippedAccessories.Count; i++)
+        {
+            AccessorySlots[i].ItemImgContainer.Texture = GameManager.EquippedAccessories[i].ItemSlotTexture;
+            AccessorySlots[i].item = GameManager.EquippedAccessories[i];
         }
     }
 
@@ -765,11 +827,18 @@ public partial class PlayerGUI : CanvasLayer
         for (int i = 0; i < GameManager.MaximumAccessoriesAllowed; i++)
         {
             AccessorySlot slot = AccessorySlotBase.Instantiate<AccessorySlot>();
-            slot.ItemImgContainer.Texture = GameManager.EquippedAccessories[i].ItemSlotTexture;
-            slot.item = GameManager.EquippedAccessories[i];
             AccessoryTabGridContainer.AddChild(slot);
 
             AccessorySlots.Add(slot);
+        }
+
+        for (int i = 0; i < GameManager.EquippedAccessories.Count; i++)
+        {
+            if (GameManager.EquippedAccessories[i] != null)
+            {
+                AccessorySlots[i].ItemImgContainer.Texture = GameManager.EquippedAccessories[i].ItemSlotTexture;
+                AccessorySlots[i].item = GameManager.EquippedAccessories[i];
+            }
         }
     }
 

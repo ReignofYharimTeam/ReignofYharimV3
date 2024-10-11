@@ -4,17 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://lj5u0ewtytri" path="res://Textures/ItemTextures/WeaponTextures/LongSwordTextures/Wulfrum_Saber_LongSword.png" id="2_bujiw"]
 [ext_resource type="PackedScene" uid="uid://cynahtgi4kkbu" path="res://GameObjects/Boxes/Hitboxes/HurtBoxes/MeleeItemHurtBox.tscn" id="3_go3t8"]
 
-[node name="WulfrumSabre" type="Node2D"]
-
-[node name="LongSwordBase" parent="." node_paths=PackedStringArray("hurtBox") instance=ExtResource("1_wbg8h")]
-scale = Vector2(0.997686, 0.997686)
+[node name="WulfrumSabre" node_paths=PackedStringArray("hurtBox") instance=ExtResource("1_wbg8h")]
 hurtBox = [NodePath("MeleeItemHurtBox")]
 
-[node name="Sprite2D" type="Sprite2D" parent="LongSwordBase"]
+[node name="Sprite2D" type="Sprite2D" parent="." index="1"]
 position = Vector2(16, 0)
 rotation = 0.785398
 texture = ExtResource("2_bujiw")
 
-[node name="MeleeItemHurtBox" parent="LongSwordBase" instance=ExtResource("3_go3t8")]
+[node name="MeleeItemHurtBox" parent="." index="2" instance=ExtResource("3_go3t8")]
 position = Vector2(16, 0)
 scale = Vector2(5, 2)

@@ -130,8 +130,15 @@ public partial class GameManager : Node2D
 		MaterialInventory = new List<ItemStack<ItemBase>>();
 		IngredientInventory = new List<ItemStack<ItemBase>>();
 		KeyItemInventory = new List<ItemStack<ItemBase>>();
-		CurrentlySelectedHotbar = HotbarValues.Melee;
+		EquippedAccessories = new List<AccessoryItem>();
+        CurrentlySelectedHotbar = HotbarValues.Melee;
 		playerGUI.Hotbar.Texture = MeleeSelectedSlot;
+
+		AvailableArmours = new List<ArmourBase>();
+		AvailableSwords = new List<MeleeItemBase>();
+		AvailableRanges = new List<RangeItemBase>();
+		AvailableMagics = new List<MagicItemBase>();
+		AvailableAccessories = new List<AccessoryItem>();
 
 		manager = this;
 	}

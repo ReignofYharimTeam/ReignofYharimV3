@@ -176,7 +176,7 @@ selectedSlotTex = ExtResource("3_td4mq")
 unselectedSlotTex = ExtResource("4_yd4rg")
 AccessorySlotBase = ExtResource("32_ru82d")
 selectedAccessorySlot = ExtResource("31_e4cxl")
-unselectedAccesorySlot = ExtResource("30_kcb1g")
+unselectedAccessorySlot = ExtResource("30_kcb1g")
 selectedArmourSlot = ExtResource("16_4hbq3")
 unselectedArmourSlot = ExtResource("15_t7d3r")
 selectedMeleeSlot = ExtResource("14_e6u13")
@@ -501,6 +501,7 @@ texture_normal = ExtResource("15_t7d3r")
 texture_pressed = ExtResource("16_4hbq3")
 
 [node name="EquipmentChestUI" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -1321,6 +1322,7 @@ deselect_on_focus_loss_enabled = false
 drag_and_drop_selection_enabled = false
 
 [node name="EquipmentChestDescriptionLabel" type="RichTextLabel" parent="."]
+visible = false
 anchors_preset = -1
 anchor_left = 0.167
 anchor_top = 0.644

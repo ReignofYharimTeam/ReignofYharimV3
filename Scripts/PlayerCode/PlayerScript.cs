@@ -74,8 +74,100 @@ public partial class PlayerScript : CharacterBody2D
 
 		if (!GameManager.playerGUI.inventoryOpened && !GameManager.playerGUI.equipmentChestOpened)
 		{
-			// Jump + jump bufferring
-			if (Input.IsActionJustReleased("Player_Jump"))
+			// Weapon interactions
+			if (Input.IsActionJustPressed("Weapon_InteractionOne"))
+			{
+				switch (GameManager.CurrentlySelectedHotbar)
+				{
+					case HotbarValues.Melee:
+						if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onInteractionJustPressed();
+						break;
+                    case HotbarValues.Range:
+                        if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onInteractionJustPressed();
+                        break;
+                    case HotbarValues.Magic:
+                        if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onInteractionJustPressed();
+                        break;
+                }
+            }
+			else if (Input.IsActionJustReleased("Weapon_InteractionOne"))
+			{
+                switch (GameManager.CurrentlySelectedHotbar)
+                {
+                    case HotbarValues.Melee:
+                        if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onInteractionKeyRelease();
+                        break;
+                    case HotbarValues.Range:
+                        if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onInteractionKeyRelease();
+                        break;
+                    case HotbarValues.Magic:
+                        if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onInteractionKeyRelease();
+                        break;
+                }
+            }
+			else if (Input.IsActionPressed("Weapon_InteractionOne"))
+			{
+                switch (GameManager.CurrentlySelectedHotbar)
+                {
+                    case HotbarValues.Melee:
+                        if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onInteractionKeyDown();
+                        break;
+                    case HotbarValues.Range:
+                        if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onInteractionKeyDown();
+                        break;
+                    case HotbarValues.Magic:
+                        if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onInteractionKeyDown();
+                        break;
+                }
+            }
+            else if (Input.IsActionJustPressed("Weapon_InteractionTwo"))
+            {
+                switch (GameManager.CurrentlySelectedHotbar)
+                {
+                    case HotbarValues.Melee:
+                        if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onAltInteractionJustPressed();
+                        break;
+                    case HotbarValues.Range:
+                        if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onAltInteractionJustPressed();
+                        break;
+                    case HotbarValues.Magic:
+                        if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onAltInteractionJustPressed();
+                        break;
+                }
+            }
+            else if (Input.IsActionJustReleased("Weapon_InteractionTwo"))
+            {
+                switch (GameManager.CurrentlySelectedHotbar)
+                {
+                    case HotbarValues.Melee:
+                        if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onAltInteractionKeyRelease();
+                        break;
+                    case HotbarValues.Range:
+                        if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onAltInteractionKeyRelease();
+                        break;
+                    case HotbarValues.Magic:
+                        if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onAltInteractionKeyRelease();
+                        break;
+                }
+            }
+            else if (Input.IsActionPressed("Weapon_InteractionTwo"))
+            {
+                switch (GameManager.CurrentlySelectedHotbar)
+                {
+                    case HotbarValues.Melee:
+                        if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onAltInteractionKeyDown();
+                        break;
+                    case HotbarValues.Range:
+                        if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onAltInteractionKeyDown();
+                        break;
+                    case HotbarValues.Magic:
+                        if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onAltInteractionKeyDown();
+                        break;
+                }
+            }
+
+            // Jump + jump bufferring
+            if (Input.IsActionJustReleased("Player_Jump"))
 			{
 				Jumping = false;
 			}
@@ -103,13 +195,12 @@ public partial class PlayerScript : CharacterBody2D
 			}
 		}
 
-
 		// Basic bitch movement lmao
 		if (Input.IsActionPressed("Player_RightMovement") && Input.IsActionPressed("Player_LeftMovement")) 
 			velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
-		else if (Input.IsActionPressed("Player_RightMovement") && !GameManager.playerGUI.inventoryOpened)
+		else if (Input.IsActionPressed("Player_RightMovement") && !GameManager.playerGUI.inventoryOpened && !GameManager.playerGUI.equipmentChestOpened)
 			velocity.X = Mathf.MoveToward(velocity.X, maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
-		else if (Input.IsActionPressed("Player_LeftMovement") && !GameManager.playerGUI.inventoryOpened)
+		else if (Input.IsActionPressed("Player_LeftMovement") && !GameManager.playerGUI.inventoryOpened && !GameManager.playerGUI.equipmentChestOpened)
 			velocity.X = Mathf.MoveToward(velocity.X, -maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
 		else velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
 
