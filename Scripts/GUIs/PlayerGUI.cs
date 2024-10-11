@@ -37,7 +37,7 @@ public partial class PlayerGUI : CanvasLayer
 
     [Export] public PackedScene AccessorySlotBase;
     [Export] public Texture2D selectedAccessorySlot;
-    [Export] public Texture2D unselectedAccesorySlot;
+    [Export] public Texture2D unselectedAccessorySlot;
 
     [Export] public Texture2D selectedArmourSlot;
     [Export] public Texture2D unselectedArmourSlot;
@@ -201,6 +201,48 @@ public partial class PlayerGUI : CanvasLayer
         }
         else if (equipmentChestOpened)
         {
+            if (Input.IsActionJustPressed("UI_InventoryLeft"))
+            {
+                switch (CurrentTab)
+                {
+                    case CurrentOpenTab.EquipmentChestUI_Melee:
+                        EquipmentChestArmourButtonPressed();
+                        break;
+                    case CurrentOpenTab.EquipmentChestUI_Range:
+                        EquipmentChestMeleeButtonPressed();
+                        break;
+                    case CurrentOpenTab.EquipmentChestUI_Magic:
+                        EquipmentChestRangeButtonPressed();
+                        break;
+                    case CurrentOpenTab.EquipmentChestUI_Accessory:
+                        EquipmentChestMagicButtonPressed();
+                        break;
+                }
+            } 
+            else if (Input.IsActionJustPressed("UI_InventoryRight"))
+            {
+                switch (CurrentTab)
+                {
+                    case CurrentOpenTab.EquipmentChestUI_Armour:
+                        EquipmentChestMeleeButtonPressed();
+                        break;
+                    case CurrentOpenTab.EquipmentChestUI_Melee:
+                        EquipmentChestRangeButtonPressed();
+                        break;
+                    case CurrentOpenTab.EquipmentChestUI_Range:
+                        EquipmentChestMagicButtonPressed();
+                        break;
+                    case CurrentOpenTab.EquipmentChestUI_Magic:
+                        EquipmentChestAccessoryButtonPressed();
+                        break;
+                }
+            }
+
+            if (Input.IsActionJustPressed("UI_SelectionMoveUp")) CurrentlySelectedInvSlot -= ITEM_SLOT_ROW_NUM;
+            else if (Input.IsActionJustPressed("UI_SelectionMoveDown")) CurrentlySelectedInvSlot += ITEM_SLOT_ROW_NUM;
+            else if (Input.IsActionJustPressed("UI_SelectionMoveLeft")) CurrentlySelectedInvSlot -= 1;
+            else if (Input.IsActionJustPressed("UI_SelectionMoveRight")) CurrentlySelectedInvSlot += 1;
+
             int currentSlot = CurrentlySelectedInvSlot;
 
             if (CurrentlySelectedInvSlot < 0) CurrentlySelectedInvSlot = 0;
@@ -262,18 +304,17 @@ public partial class PlayerGUI : CanvasLayer
                         "[font_size=30][center]" + InventorySlots[currentSlot].item.ItemName + "[color=#999999]("
                         + InventorySlots[currentSlot].ItemStackNumContainer.Text + ")[/color][/center][font_size=25]\n"
                         + InventorySlots[currentSlot].item.ItemDescription;
+            }
 
-
-                // TODO: when beastiary and the other thing is
-                // added, make sure to set this up correctly
-                if (Input.IsActionJustPressed("UI_TabMoveUp"))
-                {
-                    MainTabButtonPressed();
-                }
-                if (Input.IsActionJustPressed("UI_TabMoveDown"))
-                {
-                    InventoryTabButtonPressed();
-                }
+            // TODO: when beastiary and the other thing is
+            // added, make sure to set this up correctly
+            if (Input.IsActionJustPressed("UI_TabMoveUp"))
+            {
+                MainTabButtonPressed();
+            }
+            if (Input.IsActionJustPressed("UI_TabMoveDown"))
+            {
+                InventoryTabButtonPressed();
             }
         }
 
@@ -349,6 +390,12 @@ public partial class PlayerGUI : CanvasLayer
         CurrentlySelectedInvSlot = 0;
         CurrentTab = CurrentOpenTab.EquipmentChestUI_Armour;
 
+        EquipmentChestArmourButton.TextureNormal = selectedArmourSlot;
+        EquipmentChestMeleeButton.TextureNormal = unselectedMeleeSlot;
+        EquipmentChestRangeButton.TextureNormal = unselectedRangeSlot;
+        EquipmentChestMagicButton.TextureNormal = unselectedMagicSlot;
+        EquipmentChestAccessoryButton.TextureNormal = unselectedAccessorySlot;
+
         int requiredExtraInvSpace = EquipmentSlots.Count / ITEM_SLOT_ROW_NUM;
 
         if (GameManager.AvailableArmours.Count / ITEM_SLOT_ROW_NUM > MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM)
@@ -393,6 +440,12 @@ public partial class PlayerGUI : CanvasLayer
     {
         CurrentlySelectedInvSlot = 0;
         CurrentTab = CurrentOpenTab.EquipmentChestUI_Melee;
+
+        EquipmentChestArmourButton.TextureNormal = unselectedArmourSlot;
+        EquipmentChestMeleeButton.TextureNormal = selectedMeleeSlot;
+        EquipmentChestRangeButton.TextureNormal = unselectedRangeSlot;
+        EquipmentChestMagicButton.TextureNormal = unselectedMagicSlot;
+        EquipmentChestAccessoryButton.TextureNormal = unselectedAccessorySlot;
 
         int requiredExtraInvSpace = EquipmentSlots.Count / ITEM_SLOT_ROW_NUM;
 
@@ -439,6 +492,12 @@ public partial class PlayerGUI : CanvasLayer
         CurrentlySelectedInvSlot = 0;
         CurrentTab = CurrentOpenTab.EquipmentChestUI_Range;
 
+        EquipmentChestArmourButton.TextureNormal = unselectedArmourSlot;
+        EquipmentChestMeleeButton.TextureNormal = unselectedMeleeSlot;
+        EquipmentChestRangeButton.TextureNormal = selectedRangeSlot;
+        EquipmentChestMagicButton.TextureNormal = unselectedMagicSlot;
+        EquipmentChestAccessoryButton.TextureNormal = unselectedAccessorySlot;
+
         int requiredExtraInvSpace = EquipmentSlots.Count / ITEM_SLOT_ROW_NUM;
 
         if (GameManager.AvailableRanges.Count / ITEM_SLOT_ROW_NUM > MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM)
@@ -484,6 +543,12 @@ public partial class PlayerGUI : CanvasLayer
         CurrentlySelectedInvSlot = 0;
         CurrentTab = CurrentOpenTab.EquipmentChestUI_Magic;
 
+        EquipmentChestArmourButton.TextureNormal = unselectedArmourSlot;
+        EquipmentChestMeleeButton.TextureNormal = unselectedMeleeSlot;
+        EquipmentChestRangeButton.TextureNormal = unselectedRangeSlot;
+        EquipmentChestMagicButton.TextureNormal = selectedMagicSlot;
+        EquipmentChestAccessoryButton.TextureNormal = unselectedAccessorySlot;
+
         int requiredExtraInvSpace = EquipmentSlots.Count / ITEM_SLOT_ROW_NUM;
 
         if (GameManager.AvailableMagics.Count / ITEM_SLOT_ROW_NUM > MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM)
@@ -528,6 +593,12 @@ public partial class PlayerGUI : CanvasLayer
     {
         CurrentlySelectedInvSlot = 0;
         CurrentTab = CurrentOpenTab.EquipmentChestUI_Accessory;
+
+        EquipmentChestArmourButton.TextureNormal = unselectedArmourSlot;
+        EquipmentChestMeleeButton.TextureNormal = unselectedMeleeSlot;
+        EquipmentChestRangeButton.TextureNormal = unselectedRangeSlot;
+        EquipmentChestMagicButton.TextureNormal = unselectedMagicSlot;
+        EquipmentChestAccessoryButton.TextureNormal = selectedAccessorySlot;
 
         int requiredExtraInvSpace = EquipmentSlots.Count / ITEM_SLOT_ROW_NUM;
 
