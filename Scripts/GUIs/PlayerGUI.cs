@@ -94,6 +94,7 @@ public partial class PlayerGUI : CanvasLayer
 
     public bool inventoryOpened = false;
     public bool equipmentChestOpened = false;
+    public bool equipmentChestAccessoryEquipping = false;
 
     public List<ItemSlot> InventorySlots;
     public List<EquipmentSlot> EquipmentSlots;
@@ -238,6 +239,38 @@ public partial class PlayerGUI : CanvasLayer
                 }
             }
 
+            if (Input.IsActionJustPressed("UI_EquipmentChest_EquipCurrentlySelected"))
+            {
+                if (CurrentTab != CurrentOpenTab.EquipmentChestUI_Accessory)
+                {
+                    if (EquipmentSlots[CurrentlySelectedInvSlot].item != null)
+                    {
+                        switch (CurrentTab)
+                        {
+                            case CurrentOpenTab.EquipmentChestUI_Armour:
+                                EquipmentChestArmourSlot.GetNode<TextureRect>("TextureRect").Texture = EquipmentSlots[CurrentlySelectedInvSlot].item.ItemSlotTexture;
+                                GameManager.ArmourEquipped = GameManager.AvailableArmours[CurrentlySelectedInvSlot];
+                                break;
+                            case CurrentOpenTab.EquipmentChestUI_Melee:
+                                EquipmentChestMeleeSlot.GetNode<TextureRect>("TextureRect").Texture = EquipmentSlots[CurrentlySelectedInvSlot].item.ItemSlotTexture;
+                                GameManager.MeleeItemEquipped = GameManager.AvailableSwords[CurrentlySelectedInvSlot];
+                                break;
+                            case CurrentOpenTab.EquipmentChestUI_Range:
+                                EquipmentChestRangeSlot.GetNode<TextureRect>("TextureRect").Texture = EquipmentSlots[CurrentlySelectedInvSlot].item.ItemSlotTexture;
+                                GameManager.RangeItemEquipped = GameManager.AvailableRanges[CurrentlySelectedInvSlot];
+                                break;
+                            case CurrentOpenTab.EquipmentChestUI_Magic:
+                                EquipmentChestMagicSlot.GetNode<TextureRect>("TextureRect").Texture = EquipmentSlots[CurrentlySelectedInvSlot].item.ItemSlotTexture;
+                                GameManager.MagicItemEquipped = GameManager.AvailableMagics[CurrentlySelectedInvSlot];
+                                break;
+                        }
+                    }
+                } else if (CurrentTab == CurrentOpenTab.EquipmentChestUI_Accessory)
+                {
+                    equipmentChestAccessoryEquipping = true;
+                }
+            }
+
             if (Input.IsActionJustPressed("UI_SelectionMoveUp")) CurrentlySelectedInvSlot -= ITEM_SLOT_ROW_NUM;
             else if (Input.IsActionJustPressed("UI_SelectionMoveDown")) CurrentlySelectedInvSlot += ITEM_SLOT_ROW_NUM;
             else if (Input.IsActionJustPressed("UI_SelectionMoveLeft")) CurrentlySelectedInvSlot -= 1;
@@ -255,7 +288,6 @@ public partial class PlayerGUI : CanvasLayer
                 GameManager.playerGUI.EquipmentChestDescriptionLabel.Text =
                     "[font_size=30][center]" + EquipmentSlots[currentSlot].item.ItemName + "[/center][font_size=25]\n"
                     + EquipmentSlots[currentSlot].item.ItemDescription;
-
         }
         else if (inventoryOpened)
         {
@@ -381,8 +413,6 @@ public partial class PlayerGUI : CanvasLayer
 
             AccessorySlots.Add(slot);
         }
-
-
     }
 
     private void EquipmentChestArmourButtonPressed()
