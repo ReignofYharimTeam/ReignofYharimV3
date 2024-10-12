@@ -17,8 +17,29 @@ public partial class PlayerScript : CharacterBody2D
 	[Export] public Node2D Hand;
 	
 	private bool jumpBufferTicker = false;
+    
+    public bool flipped 
+    { 
+        get 
+        { 
+            return _flipped; 
+        } 
+        private set 
+        {
+            if (_flipped == value)
+            {
+                return;
+            }
+            else
+            {
+                Scale = new Vector2(Scale.X * -1, Scale.Y);
+                _flipped = value;
+            }
+        }
+    }
+    private bool _flipped = false;
 
-	public int health = 100;
+    public int health = 100;
 	public int baseMaxHealth = 100;
 	public int maxHealth = 100;
 
@@ -204,6 +225,14 @@ public partial class PlayerScript : CharacterBody2D
 			velocity.X = Mathf.MoveToward(velocity.X, -maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
 		else velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
 
+        if (velocity.X < 0)
+        {
+            flipped = true;
+        }
+        else if (velocity.X > 0)
+        {
+            flipped = false;
+        }
 
 		Velocity = velocity;
 		MoveAndSlide();
