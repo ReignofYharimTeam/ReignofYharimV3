@@ -392,6 +392,7 @@ public partial class PlayerGUI : CanvasLayer
                 GameManager.playerGUI.EquipmentChestDescriptionLabel.Text =
                     "[font_size=30][center]" + EquipmentSlots[currentSlot].item.ItemName + "[/center][font_size=25]\n"
                     + EquipmentSlots[currentSlot].item.ItemDescription;
+            else GameManager.playerGUI.EquipmentChestDescriptionLabel.Text = string.Empty;
         }
         else if (inventoryOpened)
         {
@@ -851,8 +852,6 @@ public partial class PlayerGUI : CanvasLayer
         ShowMaterialsTab();
     }
 
-    // For those reading the inventory slot recount logic,
-    // I'm sorry...
     private void ShowMaterialsTab()
     {
         CurrentlySelectedInvSlot = 0;
