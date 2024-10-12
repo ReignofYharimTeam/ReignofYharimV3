@@ -3,12 +3,44 @@
   "WorkspaceRootPath": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\guis\\playergui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\guis\\playergui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\guis\\accessoryslot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\guis\\accessoryslot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\boxes\\player\\playerhitbox.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\boxes\\player\\playerhitbox.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\playercode\\playerscript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\playercode\\playerscript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\items\\equipmentitem\\accessorybases\\accessoryitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\equipmentitem\\accessorybases\\accessoryitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\guis\\equipmentslot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\guis\\equipmentslot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\gameobjects\\worldinteractables\\equipmentchest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:gameobjects\\worldinteractables\\equipmentchest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\guis\\itemslot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\guis\\itemslot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\items\\equipmentitem\\weaponbases\\magic\\magicitembase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\equipmentitem\\weaponbases\\magic\\magicitembase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\items\\equipmentitem\\armourbases\\armourbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\equipmentitem\\armourbases\\armourbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,33 +50,128 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MagicItemBase.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Magic\\MagicItemBase.cs",
+              "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Magic\\MagicItemBase.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Magic\\MagicItemBase.cs",
+              "RelativeToolTip": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Magic\\MagicItemBase.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-10T23:12:00.055Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ArmourBase.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\ArmourBases\\ArmourBase.cs",
+              "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\ArmourBases\\ArmourBase.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\ArmourBases\\ArmourBase.cs",
+              "RelativeToolTip": "Scripts\\Items\\EquipmentItem\\ArmourBases\\ArmourBase.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-10T01:17:43.4Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AccessorySlot.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\AccessorySlot.cs",
+              "RelativeDocumentMoniker": "Scripts\\GUIs\\AccessorySlot.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\AccessorySlot.cs",
+              "RelativeToolTip": "Scripts\\GUIs\\AccessorySlot.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-09T21:56:49.937Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PlayerHitBox.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Boxes\\Player\\PlayerHitBox.cs",
+              "RelativeDocumentMoniker": "Scripts\\Boxes\\Player\\PlayerHitBox.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Boxes\\Player\\PlayerHitBox.cs",
+              "RelativeToolTip": "Scripts\\Boxes\\Player\\PlayerHitBox.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-08T23:52:34.171Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "PlayerGUI.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\PlayerGUI.cs",
+              "RelativeDocumentMoniker": "Scripts\\GUIs\\PlayerGUI.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\PlayerGUI.cs",
+              "RelativeToolTip": "Scripts\\GUIs\\PlayerGUI.cs",
+              "ViewState": "AgIAAKADAAAAAAAAAAAAAMMDAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-03T14:14:44.768Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "GameManager.cs",
               "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GameManager.cs",
               "RelativeDocumentMoniker": "Scripts\\GameManager.cs",
               "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GameManager.cs",
               "RelativeToolTip": "Scripts\\GameManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAA2AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-08-30T03:23:07.177Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-09-28T19:01:03.743Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "PlayerScript.cs",
-              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\PlayerCode\\PlayerScript.cs",
-              "RelativeDocumentMoniker": "Scripts\\PlayerCode\\PlayerScript.cs",
-              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\PlayerCode\\PlayerScript.cs",
-              "RelativeToolTip": "Scripts\\PlayerCode\\PlayerScript.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAABRwDAAAAAXAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "EquipmentChest.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\GameObjects\\WorldInteractables\\EquipmentChest.cs",
+              "RelativeDocumentMoniker": "GameObjects\\WorldInteractables\\EquipmentChest.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\GameObjects\\WorldInteractables\\EquipmentChest.cs",
+              "RelativeToolTip": "GameObjects\\WorldInteractables\\EquipmentChest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-08-30T02:40:56.816Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-10-08T23:44:06.293Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "EquipmentSlot.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\EquipmentSlot.cs",
+              "RelativeDocumentMoniker": "Scripts\\GUIs\\EquipmentSlot.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\EquipmentSlot.cs",
+              "RelativeToolTip": "Scripts\\GUIs\\EquipmentSlot.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-07T21:45:57.984Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ItemSlot.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\ItemSlot.cs",
+              "RelativeDocumentMoniker": "Scripts\\GUIs\\ItemSlot.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\ItemSlot.cs",
+              "RelativeToolTip": "Scripts\\GUIs\\ItemSlot.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAACUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-07T21:38:26.736Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AccessoryItem.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\AccessoryBases\\AccessoryItem.cs",
+              "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\AccessoryBases\\AccessoryItem.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\AccessoryBases\\AccessoryItem.cs",
+              "RelativeToolTip": "Scripts\\Items\\EquipmentItem\\AccessoryBases\\AccessoryItem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-10-03T14:17:00.968Z"
             }
           ]
         }
