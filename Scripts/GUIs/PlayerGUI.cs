@@ -255,12 +255,13 @@ public partial class PlayerGUI : CanvasLayer
         }
         else if (equipmentChestAccessoryEquipping)
         {
+            int currentSlot = CurrentlySelectedInvSlot;
+
             if (Input.IsActionJustPressed("UI_SelectionMoveUp")) CurrentlySelectedInvSlot -= ACCESSORYSLOT_ROW_NUM;
             else if (Input.IsActionJustPressed("UI_SelectionMoveDown")) CurrentlySelectedInvSlot += ACCESSORYSLOT_ROW_NUM;
             else if (Input.IsActionJustPressed("UI_SelectionMoveLeft")) CurrentlySelectedInvSlot -= 1;
             else if (Input.IsActionJustPressed("UI_SelectionMoveRight")) CurrentlySelectedInvSlot += 1;
 
-            int currentSlot = CurrentlySelectedInvSlot;
 
             if (CurrentlySelectedInvSlot < 0) CurrentlySelectedInvSlot = 0;
             if (CurrentlySelectedInvSlot > AccessorySlots.Count - 1) CurrentlySelectedInvSlot = AccessorySlots.Count - 1;
@@ -374,13 +375,13 @@ public partial class PlayerGUI : CanvasLayer
                     CurrentlySelectedInvSlot = 0;
                 }
             }
+            int currentSlot = CurrentlySelectedInvSlot;
 
             if (Input.IsActionJustPressed("UI_SelectionMoveUp")) CurrentlySelectedInvSlot -= ITEM_SLOT_ROW_NUM;
             else if (Input.IsActionJustPressed("UI_SelectionMoveDown")) CurrentlySelectedInvSlot += ITEM_SLOT_ROW_NUM;
             else if (Input.IsActionJustPressed("UI_SelectionMoveLeft")) CurrentlySelectedInvSlot -= 1;
             else if (Input.IsActionJustPressed("UI_SelectionMoveRight")) CurrentlySelectedInvSlot += 1;
 
-            int currentSlot = CurrentlySelectedInvSlot;
 
             if (CurrentlySelectedInvSlot < 0) CurrentlySelectedInvSlot = 0;
             if (CurrentlySelectedInvSlot > EquipmentSlots.Count - 1) CurrentlySelectedInvSlot = EquipmentSlots.Count - 1;
