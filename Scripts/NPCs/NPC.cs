@@ -8,7 +8,6 @@ public partial class NPC : CharacterBody2D
     [Export] public bool CanContactDamage = false;
     [Export] public bool DiesInWater = true; // TODO: ADD WATER
     [Export] public bool Invulnerable = true;
-    [Export] public bool CanDamage = true;
     [Export] public bool TakesKnockback = false;
 
     [Export] public bool GravityEnabled = true;
@@ -17,13 +16,13 @@ public partial class NPC : CharacterBody2D
 
     public int health;
     public bool parryable = false;
-
+    public bool CanDamage = true;
 
     public bool iFrameImmune { get; private set; } = false;
     public bool damageIFrame { get; private set; } = false;
 
     public virtual void AIStart() {/*...*/ }
-    public virtual void AI(float DeltaTime) { /*...*/ }
+    public virtual Vector2 AI(float DeltaTime, Vector2 velocity) { return velocity; }
     public virtual void Parried() {/*...*/ }
     public virtual void Damaged() {/*...*/ }
     public virtual void Killed() {/*...*/ }
@@ -46,9 +45,10 @@ public partial class NPC : CharacterBody2D
             velocity = GameManager.CalculateGravity(velocity, GetGravity() * GravityMultiplier, (float)delta, TerminalVelocity);
         }
 
-        AI((float)delta);
 
-        Velocity = velocity;
+        Velocity = AI((float)delta, velocity);
+
+        MoveAndSlide();
     }
 
     public async void DoAfterPhysicsTime(float time, Action FUNC)
