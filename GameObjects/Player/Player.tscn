@@ -1,8 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://tc0eouch7sy8"]
+[gd_scene load_steps=7 format=3 uid="uid://tc0eouch7sy8"]
 
 [ext_resource type="Script" path="res://Scripts/PlayerCode/PlayerScript.cs" id="1_7bor8"]
 [ext_resource type="Texture2D" uid="uid://co7b0cplc78er" path="res://Textures/PlayerTextures/Player.png" id="1_nvdgw"]
 [ext_resource type="PackedScene" uid="uid://dxspm5ao7d0n2" path="res://GameObjects/Boxes/Hitboxes/PlayerHitBox.tscn" id="3_mukj0"]
+[ext_resource type="Texture2D" uid="uid://bapqq7m5l4jgt" path="res://Textures/PlayerTextures/SpecularMap.png" id="4_3mto0"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_u517h"]
+diffuse_texture = ExtResource("1_nvdgw")
+specular_texture = ExtResource("4_3mto0")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enasi"]
 size = Vector2(13, 28)
@@ -16,7 +21,7 @@ script = ExtResource("1_7bor8")
 Hand = NodePath("Hand")
 
 [node name="CoolSprite" type="Sprite2D" parent="."]
-texture = ExtResource("1_nvdgw")
+texture = SubResource("CanvasTexture_u517h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-0.5, 4)

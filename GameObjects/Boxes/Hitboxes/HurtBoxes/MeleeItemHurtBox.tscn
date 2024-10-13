@@ -6,8 +6,8 @@
 radius = 5.0
 
 [node name="MeleeItemHurtBox" type="Area2D"]
-collision_layer = 0
-collision_mask = 0
+collision_layer = 512
+collision_mask = 512
 script = ExtResource("1_cmfyd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
