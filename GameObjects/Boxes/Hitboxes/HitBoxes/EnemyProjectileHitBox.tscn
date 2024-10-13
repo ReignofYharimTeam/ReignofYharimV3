@@ -6,6 +6,8 @@
 size = Vector2(10, 10)
 
 [node name="EnemyProjectileHitBox" type="Area2D"]
+collision_layer = 512
+collision_mask = 512
 script = ExtResource("1_xg0hx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

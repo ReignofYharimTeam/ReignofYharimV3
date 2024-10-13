@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://bj2rd1xi38h5m"]
+
+[ext_resource type="Texture2D" uid="uid://pvmtcmdeeukk" path="res://Textures/MiscTextures/HealthbarUnderlay.png" id="1_h8ius"]
+[ext_resource type="Texture2D" uid="uid://do68wqvv74l65" path="res://Textures/MiscTextures/HealthbarOverlay.png" id="2_pxy54"]
+[ext_resource type="Script" path="res://Scripts/NPCs/EnemyHealthbar.cs" id="3_gnocw"]
+
+[node name="TextureProgressBar" type="TextureProgressBar"]
+offset_right = 80.0
+offset_bottom = 40.0
+scale = Vector2(0.5, 0.25)
+value = 100.0
+texture_under = ExtResource("1_h8ius")
+texture_progress = ExtResource("2_pxy54")
+script = ExtResource("3_gnocw")
