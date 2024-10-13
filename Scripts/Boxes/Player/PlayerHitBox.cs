@@ -33,7 +33,7 @@ public partial class PlayerHitBox : Area2D
 
             if (NpcHurtBox != null)
             {
-                if (ProjHurtBox.parentProj.IsInsideTree())
+                if (NpcHurtBox.IsInsideTree())
                     NpcHurtBox.ParentNPC.DamagePlayer(knockBackX, knockBackY, knockBackYJump, NpcHurtBox.ParentNPC.ContactDamage, true);
             }
         }
