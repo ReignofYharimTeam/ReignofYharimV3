@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://duoqal8o2utob"]
+[gd_scene load_steps=16 format=4 uid="uid://duoqal8o2utob"]
 
 [ext_resource type="Script" path="res://Scenes/StarterScene.cs" id="1_tsvwr"]
 [ext_resource type="PackedScene" uid="uid://du7w2ysm6fpiy" path="res://GameObjects/Systems.tscn" id="1_xuo0y"]
@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://duhhuto3bdkkx" path="res://Textures/TileTextures/GrassSheet.png" id="3_3dayq"]
 [ext_resource type="Texture2D" uid="uid://f1yasrkfv51h" path="res://Textures/TileTextures/DirtSheet.png" id="4_j77xl"]
 [ext_resource type="PackedScene" uid="uid://dxog4w5wdn35v" path="res://GameObjects/WorldInteractables/EquipmentChest.tscn" id="8_hlwnf"]
+[ext_resource type="PackedScene" uid="uid://viuvwbama643" path="res://GameObjects/NPCs/GluttonBug.tscn" id="8_wvbow"]
+[ext_resource type="Texture2D" uid="uid://bt6jovtjhrcmt" path="res://Textures/WorldInteractables/EquipmentChest/TempChest.png" id="9_m3b2c"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pklw6"]
 texture = ExtResource("4_j77xl")
@@ -393,6 +395,8 @@ glow_intensity = 0.91
 glow_bloom = 0.3
 glow_blend_mode = 0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_w6532"]
+
 [node name="StarterScene" type="Node2D"]
 script = ExtResource("1_tsvwr")
 Sabre = ExtResource("2_f636d")
@@ -413,3 +417,15 @@ height = 1.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_o7uog")
+
+[node name="GluttonBug" parent="." instance=ExtResource("8_wvbow")]
+position = Vector2(-96, -16)
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+position = Vector2(-18.7108, -54.6083)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("CircleShape2D_w6532")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+texture = ExtResource("9_m3b2c")
