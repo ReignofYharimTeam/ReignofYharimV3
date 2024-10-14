@@ -46,8 +46,7 @@
               "RelativeToolTip": "Scripts\\GUIs\\ItemSlot.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-14T00:46:13.548Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-10-14T00:46:13.548Z"
             },
             {
               "$type": "Document",
@@ -91,9 +90,9 @@
               "Title": "PlayerScript.cs",
               "DocumentMoniker": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\PlayerCode\\PlayerScript.cs",
               "RelativeDocumentMoniker": "Scripts\\PlayerCode\\PlayerScript.cs",
-              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\PlayerCode\\PlayerScript.cs",
-              "RelativeToolTip": "Scripts\\PlayerCode\\PlayerScript.cs",
-              "ViewState": "AgIAAC4AAAAAAAAAAAAQwEAAAACEAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\PlayerCode\\PlayerScript.cs*",
+              "RelativeToolTip": "Scripts\\PlayerCode\\PlayerScript.cs*",
+              "ViewState": "AgIAANIAAAAAAAAAAAAowOkAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-08-30T04:56:05.844Z",
               "EditorCaption": ""

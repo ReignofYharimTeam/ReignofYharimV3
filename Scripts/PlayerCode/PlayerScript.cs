@@ -225,19 +225,16 @@ public partial class PlayerScript : CharacterBody2D
         if (Input.IsActionPressed("Player_RightMovement") && Input.IsActionPressed("Player_LeftMovement"))
             velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
         else if (Input.IsActionPressed("Player_RightMovement") && !GameManager.playerGUI.inventoryOpened && !GameManager.playerGUI.equipmentChestOpened)
-            velocity.X = Mathf.MoveToward(velocity.X, maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
-        else if (Input.IsActionPressed("Player_LeftMovement") && !GameManager.playerGUI.inventoryOpened && !GameManager.playerGUI.equipmentChestOpened)
-            velocity.X = Mathf.MoveToward(velocity.X, -maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
-        else velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
-
-        if (velocity.X < 0)
-        {
-            flipped = true;
-        }
-        else if (velocity.X > 0)
         {
             flipped = false;
+            velocity.X = Mathf.MoveToward(velocity.X, maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
         }
+        else if (Input.IsActionPressed("Player_LeftMovement") && !GameManager.playerGUI.inventoryOpened && !GameManager.playerGUI.equipmentChestOpened)
+        {
+            flipped = true;
+            velocity.X = Mathf.MoveToward(velocity.X, -maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
+        }
+        else velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
 
         Velocity = velocity;
         MoveAndSlide();
