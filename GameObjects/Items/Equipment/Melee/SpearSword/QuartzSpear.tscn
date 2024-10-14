@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://bprjogo1qyj8s"]
 
 [ext_resource type="PackedScene" uid="uid://dt65fkmsq4s6d" path="res://GameObjects/Items/Equipment/Melee/Bases/SpearSwordBase.tscn" id="1_wnmie"]
-[ext_resource type="Texture2D" uid="uid://cg66ixmopqt5d" path="res://Textures/ItemTextures/WeaponTextures/SpearTextures/Quartz_Spear_HeldSize.png" id="2_mwxat"]
+[ext_resource type="Texture2D" uid="uid://cg66ixmopqt5d" path="res://Assets/Textures/ItemTextures/WeaponTextures/SpearTextures/Quartz_Spear_HeldSize.png" id="2_mwxat"]
 [ext_resource type="PackedScene" uid="uid://cynahtgi4kkbu" path="res://GameObjects/Boxes/Hitboxes/HurtBoxes/MeleeItemHurtBox.tscn" id="3_iha3w"]
 
 [node name="SpearSwordBase" node_paths=PackedStringArray("hurtBox") instance=ExtResource("1_wnmie")]

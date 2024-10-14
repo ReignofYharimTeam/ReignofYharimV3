@@ -1,7 +1,7 @@
 [gd_scene load_steps=13 format=3 uid="uid://viuvwbama643"]
 
 [ext_resource type="Script" path="res://Scripts/NPCs/Enemies/GluttonBug.cs" id="1_3u2u7"]
-[ext_resource type="Texture2D" uid="uid://bymw7w10kef8f" path="res://Textures/EnemyTextures/GluttonBug/GluttonBugDiffuse.png" id="1_c1jfa"]
+[ext_resource type="Texture2D" uid="uid://bymw7w10kef8f" path="res://Assets/Textures/EnemyTextures/GluttonBug/GluttonBugDiffuse.png" id="1_c1jfa"]
 [ext_resource type="Shader" path="res://Shaders/Enemies/EnemyAttackIndicatorShader.gdshader" id="2_yfrrs"]
 [ext_resource type="PackedScene" uid="uid://cwfi2hrcyke2i" path="res://GameObjects/Boxes/Hitboxes/HitBoxes/NPCHitBox.tscn" id="5_txwpu"]
 [ext_resource type="PackedScene" uid="uid://bj2rd1xi38h5m" path="res://GameObjects/NPCs/Healthbar/Healthbar.tscn" id="6_4yd32"]

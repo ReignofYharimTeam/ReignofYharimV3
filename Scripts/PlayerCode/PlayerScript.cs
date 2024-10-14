@@ -15,6 +15,7 @@ public partial class PlayerScript : CharacterBody2D
     [Export] public bool Jumping = false;
 
     [Export] public Node2D Hand;
+    [Export] public AudioStreamPlayer playerAudio;
 
     private bool jumpBufferTicker = false;
 
@@ -60,6 +61,7 @@ public partial class PlayerScript : CharacterBody2D
     {
         if (!invulnerable && !meleeInvulnerablility)
         {
+            playerAudio.Play();
             health = Mathf.FloorToInt(health - (damage * (1 / GameManager.buffSystem.GENERIC_damageReductionMultiplierPercentage)));
             if (health <= 0)
             {

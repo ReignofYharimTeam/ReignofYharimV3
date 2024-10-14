@@ -42,7 +42,7 @@ enabled=PackedStringArray("res://addons/better-terrain/plugin.cfg")
 [gui]
 
 common/snap_controls_to_pixels=false
-theme/custom_font="res://Fonts/PixelFlexure.ttf"
+theme/custom_font="res://Assets/Fonts/PixelFlexure.ttf"
 theme/default_font_antialiasing=2
 theme/default_font_generate_mipmaps=true
 

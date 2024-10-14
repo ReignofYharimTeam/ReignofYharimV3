@@ -1,13 +1,13 @@
 [gd_scene load_steps=13 format=3 uid="uid://cxgmwcssmvyo0"]
 
-[ext_resource type="Texture2D" uid="uid://co7b0cplc78er" path="res://Textures/PlayerTextures/Player.png" id="1_t4dxb"]
-[ext_resource type="Texture2D" uid="uid://lj5u0ewtytri" path="res://Textures/ItemTextures/WeaponTextures/LongSwordTextures/Wulfrum_Saber_LongSword.png" id="2_ywn5u"]
+[ext_resource type="Texture2D" uid="uid://co7b0cplc78er" path="res://Assets/Textures/PlayerTextures/Player.png" id="1_t4dxb"]
+[ext_resource type="Texture2D" uid="uid://lj5u0ewtytri" path="res://Assets/Textures/ItemTextures/WeaponTextures/LongSwordTextures/Wulfrum_Saber_LongSword.png" id="2_ywn5u"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://c2ml13dse22mg" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Longsword/LongswordAnimationNodeStateMachine.tres" id="3_0kr23"]
 [ext_resource type="AnimationLibrary" uid="uid://dod8882allmws" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Longsword/LongswordAnimations.res" id="3_crcpu"]
-[ext_resource type="Texture2D" uid="uid://b5vsx2vyqhkn3" path="res://Textures/ItemTextures/WeaponTextures/GreatSwordTextures/Rusty_Greatsword_GreatSword.png" id="5_n4fkc"]
+[ext_resource type="Texture2D" uid="uid://b5vsx2vyqhkn3" path="res://Assets/Textures/ItemTextures/WeaponTextures/GreatSwordTextures/Rusty_Greatsword_GreatSword.png" id="5_n4fkc"]
 [ext_resource type="AnimationLibrary" uid="uid://dnld0o52mdp1b" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Greatsword/GreatswordAnimations.res" id="6_omd2a"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://dapqwo0du8po2" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Greatsword/GreatswordAnimationNodeStateMachine.tres" id="6_sg1rc"]
-[ext_resource type="Texture2D" uid="uid://cg66ixmopqt5d" path="res://Textures/ItemTextures/WeaponTextures/SpearTextures/Quartz_Spear_HeldSize.png" id="8_5iufr"]
+[ext_resource type="Texture2D" uid="uid://cg66ixmopqt5d" path="res://Assets/Textures/ItemTextures/WeaponTextures/SpearTextures/Quartz_Spear_HeldSize.png" id="8_5iufr"]
 [ext_resource type="AnimationLibrary" uid="uid://bem0j6lwhk77r" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Spearsword/SpearAnimations.res" id="9_ni1df"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://cvygrhu1rves3" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Spearsword/SpearswordAnimationNodeStateMachine.tres" id="10_n1xbe"]
 
