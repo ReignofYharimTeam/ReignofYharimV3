@@ -9,6 +9,8 @@ public partial class NPC : CharacterBody2D
     [Export] public bool DiesInWater = true; // TODO: ADD WATER
     [Export] public bool Invulnerable = true;
     [Export] public bool TakesKnockback = false;
+    [Export] public bool canBeStunned = false;
+    [Export] public float StunSeconds = 2;
 
     [Export] public bool GravityEnabled = true;
     [Export] public float GravityMultiplier = 1f;
@@ -17,12 +19,19 @@ public partial class NPC : CharacterBody2D
     public int health;
     public bool parryable = false;
     public bool CanDamage = true;
+    private bool isStunned = false;
 
     public bool iFrameImmune { get; private set; } = false;
     public bool damageIFrame { get; private set; } = false;
 
     public virtual void AIStart() {/*...*/ }
     public virtual Vector2 AI(float DeltaTime, Vector2 velocity) { return velocity; }
+    public virtual Vector2 StunnedAI(float DeltaTime, Vector2 velocity) 
+    {
+        velocity.X = Mathf.MoveToward(velocity.X, 0, velocity.X * DeltaTime * 0.5f);
+        velocity.Y = Mathf.MoveToward(velocity.Y, 0, velocity.Y * DeltaTime * 0.5f);
+        return velocity;
+    }
     public virtual void Parried() {/*...*/ }
     public virtual void Damaged() {/*...*/ }
     public virtual void Killed() {/*...*/ }
@@ -40,11 +49,14 @@ public partial class NPC : CharacterBody2D
     {
         Vector2 velocity = Velocity;
 
-        if (!IsOnFloor() && GravityEnabled)
+        if (isStunned && canBeStunned)
+        {
+            StunnedAI((float)delta, velocity);
+        }
+        else if (!IsOnFloor() && GravityEnabled)
         {
             velocity = GameManager.CalculateGravity(velocity, GetGravity() * GravityMultiplier, (float)delta, TerminalVelocity);
         }
-
 
         Velocity = AI((float)delta, velocity);
 
@@ -76,6 +88,22 @@ public partial class NPC : CharacterBody2D
                 DoAfterPhysicsTime(GameManager.PlayerIFrameTime, () =>
                 {
                     damageIFrame = false;
+                });
+            }
+        }
+    }
+
+    public void StunEnemy(Vector2 knockbackDir)
+    {
+        if (canBeStunned)
+        {
+            if (!isStunned)
+            {
+                Velocity = knockbackDir;
+                isStunned = true;
+                DoAfterPhysicsTime(StunSeconds, () =>
+                {
+                    isStunned = false;
                 });
             }
         }
