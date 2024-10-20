@@ -88,7 +88,7 @@ public partial class LongswordBase : MeleeItemBase
         if (Attacking && !parried)
         {
             if (!hitBox.ParentNPC.iFrameImmune)
-                GameManager.cameraController.Hitstop(0.1f, true, true, true);
+                GameManager.cameraController.Hitstop(0.1f, true, false, true);
 
             hitBox.ParentNPC.Damage(XKB, YKB, YKBUp, ReturnDamageValue(hurtBox.BoxDamageMultiplier), false);
         }
