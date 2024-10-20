@@ -31,17 +31,17 @@ public partial class CameraController : Camera2D
         }
     }
 
-    public void Hitstop(float secs, bool hitLag, bool screenShake)
+    public void Hitstop(float secs, bool hitLag, bool Flash, bool screenShake)
     {
-        startHitStop(secs, hitLag, screenShake);
+        startHitStop(secs, hitLag, Flash, screenShake);
     }
 
-    private async void startHitStop(float secs, bool hitLag, bool screenShake)
+    private async void startHitStop(float secs, bool hitLag, bool flash, bool screenShake)
     {
         if (screenShake)
-        {
             cameraType = CameraType.Jitter;
-        }
+        if (flash)
+            GameManager.playerGUI.Flash.Show();
 
         if (hitLag)
         {
@@ -62,6 +62,7 @@ public partial class CameraController : Camera2D
             Engine.TimeScale = 1;
         }
 
+        GameManager.playerGUI.Flash.Hide();
         cameraType = CameraType.FollowPlayer;
     }
 
