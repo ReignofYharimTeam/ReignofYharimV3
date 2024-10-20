@@ -87,6 +87,9 @@ public partial class LongswordBase : MeleeItemBase
     {
         if (Attacking && !parried)
         {
+            if (!hitBox.ParentNPC.iFrameImmune)
+                GameManager.cameraController.Hitstop(0.1f, true, true, true);
+
             hitBox.ParentNPC.Damage(XKB, YKB, YKBUp, ReturnDamageValue(hurtBox.BoxDamageMultiplier), false);
         }
         else if (parryAttempt)
@@ -100,6 +103,9 @@ public partial class LongswordBase : MeleeItemBase
 
         if (parried)
         {
+            if (!hitBox.ParentNPC.iFrameImmune)
+                GameManager.cameraController.Hitstop(0.3f, true, true, true);
+
             hitBox.ParentNPC.Damage(XKB * ParryXKBMultiplier, YKB * ParryYKBMultiplier, YKBUp * ParryYUpKBMultiplier,
                 Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * ParryDamageMultiplier), true);
         }
