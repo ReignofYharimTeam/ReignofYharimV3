@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://tsl5efoy48nf"]
+
+[ext_resource type="Script" path="res://Scripts/Particle/ParticleSys.cs" id="1_tc4fm"]
+
+[sub_resource type="Gradient" id="Gradient_62to6"]
+offsets = PackedFloat32Array(0, 0.753086, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_o2f5v"]
+gradient = SubResource("Gradient_62to6")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s72jf"]
+particle_flag_disable_z = true
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+gravity = Vector3(0, 0, 0)
+damping_min = 20.0
+damping_max = 60.0
+color_ramp = SubResource("GradientTexture1D_o2f5v")
+
+[node name="HitStunParticles" type="GPUParticles2D"]
+emitting = false
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_s72jf")
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 0
+draw_order = 0
+trail_enabled = true
+trail_lifetime = 0.2
+script = ExtResource("1_tc4fm")
+
+[connection signal="finished" from="." to="." method="onFinished"]

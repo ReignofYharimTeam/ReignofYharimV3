@@ -8,7 +8,7 @@ void vertex() {
 
 void fragment() {
 	vec4 input_color = texture(TEXTURE, UV);
-	COLOR = vec4(input_color.r + clamp(AlphaChannelMultiplier, 0, .3), input_color.g, input_color.b, input_color.a);
+	COLOR = vec4(input_color.r + clamp(AlphaChannelMultiplier, 0, 1), input_color.g, input_color.b, input_color.a);
 }
 
 //void light() {
