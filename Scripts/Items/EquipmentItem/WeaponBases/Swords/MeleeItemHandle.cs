@@ -4,6 +4,8 @@ using System;
 public partial class MeleeItemHandle : Node2D
 {
     [Export] public MeleeItemHurtBox[] hurtBox;
+    [Export] public Node2D ParticleEmitterLocationOne;
+    [Export] public Node2D ParticleEmitterLocationTwo;
     [Export] public AnimationTree Tree;
     
     [Signal] public delegate void HitboxesToggledEventHandler();

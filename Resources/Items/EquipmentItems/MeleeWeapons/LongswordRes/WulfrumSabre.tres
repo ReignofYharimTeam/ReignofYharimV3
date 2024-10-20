@@ -7,14 +7,14 @@
 [resource]
 script = ExtResource("2_ppe0m")
 ParryDamageMultiplier = 2.0
-ParryXKBMultiplier = 1.5
-ParryYKBMultiplier = 1.5
-ParryYUpKBMultiplier = 1.5
+ParryXKBMultiplier = 2.0
+ParryYKBMultiplier = 2.0
+ParryYUpKBMultiplier = 2.0
 Handle = ExtResource("1_b11kp")
 Damage = 5.0
-XKB = 5.0
-YKB = 5.0
-YKBUp = 5.0
+XKB = 20.0
+YKB = 20.0
+YKBUp = 40.0
 HasAltInteraction = true
 HoldToUse = true
 equipmentType = 0

@@ -88,11 +88,16 @@ public partial class LongswordBase : MeleeItemBase
         if (Attacking && !parried)
         {
             if (!hitBox.ParentNPC.iFrameImmune)
+            {
                 GameManager.cameraController.Hitstop(0.1f, true, false, true);
+                ParticleSys BloodParticles = hitBox.ParentNPC.BloodParticles.Instantiate<ParticleSys>();
+                MeleeHandle.ParticleEmitterLocationOne.AddChild(BloodParticles);
+                BloodParticles.Emitting = true;
+                hitBox.ParentNPC.Damage(XKB, YKB, YKBUp, ReturnDamageValue(hurtBox.BoxDamageMultiplier), false);
+            }
 
-            hitBox.ParentNPC.Damage(XKB, YKB, YKBUp, ReturnDamageValue(hurtBox.BoxDamageMultiplier), false);
         }
-        else if (parryAttempt)
+        else if (parryAttempt && hitBox.ParentNPC.canBeStunned && !hitBox.ParentNPC.isStunned)
         {
             parried = true;
             parryAttempt = false;
@@ -101,13 +106,15 @@ public partial class LongswordBase : MeleeItemBase
             MeleeHandle.Tree.Set(LONGSWORD_PARRYBUFFER, parryBuffer);
         }
 
-        if (parried)
+        if (parried && hitBox.ParentNPC.canBeStunned && !hitBox.ParentNPC.isStunned)
         {
             if (!hitBox.ParentNPC.iFrameImmune)
                 GameManager.cameraController.Hitstop(0.3f, true, true, true);
 
-            hitBox.ParentNPC.Damage(XKB * ParryXKBMultiplier, YKB * ParryYKBMultiplier, YKBUp * ParryYUpKBMultiplier,
-                Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * ParryDamageMultiplier), true);
+            hitBox.ParentNPC.StunEnemy(XKB * ParryXKBMultiplier, YKB * ParryYKBMultiplier, YKBUp * ParryYUpKBMultiplier);
+            ParticleSys stunParticles = hitBox.ParentNPC.StunParticles.Instantiate<ParticleSys>();
+            MeleeHandle.ParticleEmitterLocationTwo.AddChild(stunParticles);
+            stunParticles.Emitting = true;
         }
     }
 }

@@ -4,12 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://lj5u0ewtytri" path="res://Assets/Textures/ItemTextures/WeaponTextures/LongSwordTextures/Wulfrum_Saber_LongSword.png" id="2_bujiw"]
 [ext_resource type="PackedScene" uid="uid://cynahtgi4kkbu" path="res://GameObjects/Boxes/Hitboxes/HurtBoxes/MeleeItemHurtBox.tscn" id="3_go3t8"]
 
-[node name="WulfrumSabre" node_paths=PackedStringArray("hurtBox") instance=ExtResource("1_wbg8h")]
-scale = Vector2(0.990962, 0.990962)
+[node name="WulfrumSabre" node_paths=PackedStringArray("hurtBox", "ParticleEmitterLocationOne", "ParticleEmitterLocationTwo") instance=ExtResource("1_wbg8h")]
+scale = Vector2(0.994302, 0.994302)
 hurtBox = [NodePath("MeleeItemHurtBox")]
-
-[node name="AnimationTree" parent="." index="0"]
-parameters/conditions/ParryBuffer = false
+ParticleEmitterLocationOne = NodePath("EmitterLocationOne")
+ParticleEmitterLocationTwo = NodePath("EmitterLocationTwo")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." index="1"]
 position = Vector2(16, 0)
@@ -20,3 +19,9 @@ flip_h = true
 [node name="MeleeItemHurtBox" parent="." index="2" instance=ExtResource("3_go3t8")]
 position = Vector2(16, 0)
 scale = Vector2(5, 2)
+
+[node name="EmitterLocationOne" type="Node2D" parent="." index="3"]
+position = Vector2(24.1759, 0)
+
+[node name="EmitterLocationTwo" type="Node2D" parent="." index="4"]
+position = Vector2(-16.1261, 0)
