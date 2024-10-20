@@ -22,51 +22,70 @@ public partial class CameraController : Camera2D
         {
             case CameraType.FollowPlayer:
                 this.Position = GameManager.playerScript.Position;
+                this.Offset = Vector2.Zero;
                 break;
             case CameraType.Jitter:
-                this.Position = GameManager.playerScript.Position + JitterOffset;
+                this.Position = GameManager.playerScript.Position;
+                this.Offset = JitterOffset;
                 break;
             case CameraType.None:
                 break;
         }
     }
 
-    public void Hitstop(float secs, bool hitLag, bool screenShake)
+    public void Hitstop(float secs, bool hitLag, bool Flash, bool screenShake)
     {
-        startHitStop(secs, hitLag, screenShake);
+        if (!hitstopped)
+        {
+            hitstopped = true;
+            startHitStop(secs, hitLag, Flash, screenShake);
+        }
     }
 
-    private async void startHitStop(float secs, bool hitLag, bool screenShake)
+    private async void startHitStop(float secs, bool hitLag, bool flash, bool screenShake)
     {
         if (screenShake)
-        {
             cameraType = CameraType.Jitter;
-        }
+        if (flash)
+            GameManager.playerGUI.Flash.Show();
 
         if (hitLag)
         {
             float currentSecs = 0f;
+            bool toggleLag = false;
             while (secs > currentSecs)
             {
-                Engine.TimeScale = 0;
-                await ToSignal(GetTree().CreateTimer(0.02f, true, false, true), SceneTreeTimer.SignalName.Timeout);
-                Engine.TimeScale = 1;
-                currentSecs += 0.02f;
+                toggleLag = !toggleLag;
+                if (toggleLag)
+                {
+                    Engine.TimeScale = 0;
+                    await ToSignal(GetTree().CreateTimer(0.02f, true, false, true), SceneTreeTimer.SignalName.Timeout);
+                    currentSecs += 0.02f;
+                }
+                else
+                {
+                    Engine.TimeScale = 1;
+                    await ToSignal(GetTree().CreateTimer(0.02f, true, false, true), SceneTreeTimer.SignalName.Timeout);
+                    currentSecs += 0.02f;
+                }
             }
-            await ToSignal(GetTree().CreateTimer(0.02f, true, false, true), SceneTreeTimer.SignalName.Timeout);
+            Engine.TimeScale = 1;
         }
         else
         {
             Engine.TimeScale = 0;
-            await ToSignal(GetTree().CreateTimer(secs, true, false, true), SceneTreeTimer.SignalName.Timeout);
+            await ToSignal(GetTree().CreateTimer(secs, true, true, true), SceneTreeTimer.SignalName.Timeout);
             Engine.TimeScale = 1;
+
         }
 
+        GameManager.playerGUI.Flash.Hide();
         cameraType = CameraType.FollowPlayer;
+        hitstopped = false;
     }
 
     private void jitterTimerTimeOut()
     {
-        JitterOffset = new Vector2((GD.Randf() * 2) - 1, (GD.Randf() * 2) - 1);
+        JitterOffset = new Vector2(Helpers.GetRandomNumberBetween(-2, 2), Helpers.GetRandomNumberBetween(-2, 2));
     }
 }

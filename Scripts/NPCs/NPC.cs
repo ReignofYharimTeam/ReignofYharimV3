@@ -9,20 +9,31 @@ public partial class NPC : CharacterBody2D
     [Export] public bool DiesInWater = true; // TODO: ADD WATER
     [Export] public bool Invulnerable = true;
     [Export] public bool TakesKnockback = false;
+    [Export] public bool canBeStunned = false;
+    [Export] public float StunSeconds = 2;
 
     [Export] public bool GravityEnabled = true;
     [Export] public float GravityMultiplier = 1f;
     [Export] public float TerminalVelocity = GameManager.TerminalVelocity;
+    [Export] public PackedScene BloodParticles;
+    [Export] public PackedScene StunParticles;
+    [Export] public GpuParticles2D StunnedParticles;
 
     public int health;
     public bool parryable = false;
     public bool CanDamage = true;
+    public bool isStunned = false;
 
     public bool iFrameImmune { get; private set; } = false;
     public bool damageIFrame { get; private set; } = false;
 
     public virtual void AIStart() {/*...*/ }
     public virtual Vector2 AI(float DeltaTime, Vector2 velocity) { return velocity; }
+    public virtual Vector2 StunnedAI(float DeltaTime, Vector2 velocity)
+    {
+        velocity.X = Mathf.MoveToward(velocity.X, 0, 0.3f);
+        return velocity;
+    }
     public virtual void Parried() {/*...*/ }
     public virtual void Damaged() {/*...*/ }
     public virtual void Killed() {/*...*/ }
@@ -40,14 +51,18 @@ public partial class NPC : CharacterBody2D
     {
         Vector2 velocity = Velocity;
 
+
         if (!IsOnFloor() && GravityEnabled)
         {
             velocity = GameManager.CalculateGravity(velocity, GetGravity() * GravityMultiplier, (float)delta, TerminalVelocity);
         }
 
+        if (isStunned && canBeStunned)
+            velocity = StunnedAI((float)delta, velocity);
+        else
+            velocity = AI((float)delta, velocity);
 
-        Velocity = AI((float)delta, velocity);
-
+        Velocity = velocity;
         MoveAndSlide();
     }
 
@@ -59,7 +74,7 @@ public partial class NPC : CharacterBody2D
 
     public void DamagePlayer(float XKnockback, float YKnockback, float YKnockbackJumpUp, int damage, bool isContactDamage = true)
     {
-        if (CanDamage && !damageIFrame)
+        if (CanDamage && !damageIFrame && !isStunned)
         {
             if (isContactDamage == CanContactDamage)
             {
@@ -81,6 +96,31 @@ public partial class NPC : CharacterBody2D
         }
     }
 
+    public void StunEnemy(float XKnockback, float YKnockback, float YKnockbackJumpUp)
+    {
+        if (canBeStunned)
+        {
+            if (!isStunned)
+            {
+                if (GameManager.playerScript.Position.X > Position.X)
+                {
+                    Velocity = new Vector2(XKnockback * -1, YKnockback + YKnockbackJumpUp);
+                }
+                else
+                {
+                    Velocity = new Vector2(XKnockback, YKnockback + YKnockbackJumpUp);
+                }
+                isStunned = true;
+                StunnedParticles.Emitting = true;
+                DoAfterPhysicsTime(StunSeconds, () =>
+                {
+                    isStunned = false;
+                    StunnedParticles.Emitting = false;
+                });
+            }
+        }
+    }
+
     public void Damage(float XKnockback, float YKnockback, float YKnockbackJumpUp, int damage, bool crit)
     {
         if (!Invulnerable && !iFrameImmune)
@@ -91,8 +131,14 @@ public partial class NPC : CharacterBody2D
 
             if (TakesKnockback)
             {
-                Vector2 knockback = (Position - GameManager.playerScript.Position).Normalized();
-                Velocity = new Vector2(knockback.X * XKnockback, knockback.Y * YKnockback + YKnockbackJumpUp);
+                if (GameManager.playerScript.Position.X > Position.X)
+                {
+                    Velocity = new Vector2(XKnockback * -1, YKnockback + YKnockbackJumpUp);
+                }
+                else
+                {
+                    Velocity = new Vector2(XKnockback, YKnockback + YKnockbackJumpUp);
+                }
             }
 
             Damaged();

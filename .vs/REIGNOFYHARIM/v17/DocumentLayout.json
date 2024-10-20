@@ -1,62 +1,50 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\",
+  "WorkspaceRootPath": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\brimston premium\\desktop\\games\\godot\\reignofyharim\\scripts\\items\\equipmentitem\\weaponbases\\swords\\meleeitemhandle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\equipmentitem\\weaponbases\\swords\\meleeitemhandle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\brimston premium\\desktop\\games\\godot\\reignofyharim\\scripts\\items\\itemstacks\\itemstack.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\itemstacks\\itemstack.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\brimston premium\\desktop\\games\\godot\\reignofyharim\\scripts\\items\\equipmentitem\\weaponbases\\swords\\longswordbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\equipmentitem\\weaponbases\\swords\\longswordbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\brimston premium\\desktop\\games\\godot\\reignofyharim\\scripts\\items\\equipmentitem\\weaponbases\\swords\\greatswordbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\equipmentitem\\weaponbases\\swords\\greatswordbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\brimston premium\\desktop\\games\\godot\\reignofyharim\\scripts\\items\\equipmentitem\\weaponbases\\weaponbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\equipmentitem\\weaponbases\\weaponbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\brimston premium\\desktop\\games\\godot\\reignofyharim\\scripts\\boxes\\meleeitem\\meleeitemhurtbox.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\boxes\\meleeitem\\meleeitemhurtbox.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\brimston premium\\desktop\\games\\godot\\reignofyharim\\scripts\\playercode\\playerscript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\playercode\\playerscript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\playercode\\playerscript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\brimston premium\\desktop\\games\\godot\\reignofyharim\\scripts\\npcs\\enemies\\gluttonbug.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\npcs\\enemies\\gluttonbug.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\npcs\\npc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\npcs\\npc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\brimston premium\\desktop\\games\\godot\\reignofyharim\\scripts\\guis\\playergui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\guis\\playergui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\boxes\\player\\playerhitbox.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\boxes\\player\\playerhitbox.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\brimston premium\\desktop\\games\\godot\\reignofyharim\\gameobjects\\worldinteractables\\equipmentchest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:gameobjects\\worldinteractables\\equipmentchest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\items\\equipmentitem\\weaponbases\\swords\\longswordbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\equipmentitem\\weaponbases\\swords\\longswordbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\brimston premium\\desktop\\games\\godot\\reignofyharim\\scripts\\guis\\itemslot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\items\\equipmentitem\\weaponbases\\swords\\meleeitembase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\equipmentitem\\weaponbases\\swords\\meleeitembase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\items\\equipmentitem\\weaponbases\\swords\\meleeitemhandle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\equipmentitem\\weaponbases\\swords\\meleeitemhandle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\guis\\itemslot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\guis\\itemslot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\brimston premium\\desktop\\games\\godot\\reignofyharim\\scripts\\guis\\equipmentslot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\guis\\playergui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\guis\\playergui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\guis\\equipmentslot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\guis\\equipmentslot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\brimston premium\\desktop\\games\\godot\\reignofyharim\\scripts\\guis\\accessoryslot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\guis\\accessoryslot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\guis\\accessoryslot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\brimston premium\\desktop\\games\\godot\\reignofyharim\\scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -66,119 +54,93 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 10,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ItemStack.cs",
-              "DocumentMoniker": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\Items\\ItemStacks\\ItemStack.cs",
-              "RelativeDocumentMoniker": "Scripts\\Items\\ItemStacks\\ItemStack.cs",
-              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\Items\\ItemStacks\\ItemStack.cs",
-              "RelativeToolTip": "Scripts\\Items\\ItemStacks\\ItemStack.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "PlayerHitBox.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Boxes\\Player\\PlayerHitBox.cs",
+              "RelativeDocumentMoniker": "Scripts\\Boxes\\Player\\PlayerHitBox.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Boxes\\Player\\PlayerHitBox.cs",
+              "RelativeToolTip": "Scripts\\Boxes\\Player\\PlayerHitBox.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-14T15:20:19.013Z",
+              "WhenOpened": "2024-10-19T13:37:52.735Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "LongswordBase.cs",
-              "DocumentMoniker": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\LongswordBase.cs",
-              "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\LongswordBase.cs",
-              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\LongswordBase.cs",
-              "RelativeToolTip": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\LongswordBase.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAA8AAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "NPC.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\NPCs\\NPC.cs",
+              "RelativeDocumentMoniker": "Scripts\\NPCs\\NPC.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\NPCs\\NPC.cs",
+              "RelativeToolTip": "Scripts\\NPCs\\NPC.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAAwwEIAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-14T15:19:48.937Z",
+              "WhenOpened": "2024-10-19T13:37:10.746Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "GreatswordBase.cs",
-              "DocumentMoniker": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\GreatswordBase.cs",
-              "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\GreatswordBase.cs",
-              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\GreatswordBase.cs",
-              "RelativeToolTip": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\GreatswordBase.cs",
-              "ViewState": "AgIAABgAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Title": "LongswordBase.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\LongswordBase.cs",
+              "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\LongswordBase.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\LongswordBase.cs",
+              "RelativeToolTip": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\LongswordBase.cs",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAIwGEAAABFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-14T15:19:39.492Z",
+              "WhenOpened": "2024-10-19T11:38:48.83Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "WeaponBase.cs",
-              "DocumentMoniker": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\WeaponBase.cs",
-              "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\WeaponBases\\WeaponBase.cs",
-              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\WeaponBase.cs",
-              "RelativeToolTip": "Scripts\\Items\\EquipmentItem\\WeaponBases\\WeaponBase.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "MeleeItemBase.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\MeleeItemBase.cs",
+              "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\MeleeItemBase.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\MeleeItemBase.cs",
+              "RelativeToolTip": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\MeleeItemBase.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAACMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-14T15:19:26.718Z",
+              "WhenOpened": "2024-10-19T12:38:28.838Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "MeleeItemHurtBox.cs",
-              "DocumentMoniker": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\Boxes\\MeleeItem\\MeleeItemHurtBox.cs",
-              "RelativeDocumentMoniker": "Scripts\\Boxes\\MeleeItem\\MeleeItemHurtBox.cs",
-              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\Boxes\\MeleeItem\\MeleeItemHurtBox.cs",
-              "RelativeToolTip": "Scripts\\Boxes\\MeleeItem\\MeleeItemHurtBox.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "MeleeItemHandle.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\MeleeItemHandle.cs",
+              "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\MeleeItemHandle.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\MeleeItemHandle.cs",
+              "RelativeToolTip": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\MeleeItemHandle.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwBkAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-14T15:17:58.358Z",
+              "WhenOpened": "2024-10-19T11:35:46.731Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "MeleeItemHandle.cs",
-              "DocumentMoniker": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\MeleeItemHandle.cs",
-              "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\MeleeItemHandle.cs",
-              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\MeleeItemHandle.cs",
-              "RelativeToolTip": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\MeleeItemHandle.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "GameManager.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GameManager.cs",
+              "RelativeDocumentMoniker": "Scripts\\GameManager.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GameManager.cs",
+              "RelativeToolTip": "Scripts\\GameManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE4AAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-14T15:15:55.422Z",
+              "WhenOpened": "2024-08-30T03:23:07.177Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 7,
-              "Title": "GluttonBug.cs",
-              "DocumentMoniker": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\NPCs\\Enemies\\GluttonBug.cs",
-              "RelativeDocumentMoniker": "Scripts\\NPCs\\Enemies\\GluttonBug.cs",
-              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\NPCs\\Enemies\\GluttonBug.cs",
-              "RelativeToolTip": "Scripts\\NPCs\\Enemies\\GluttonBug.cs",
-              "ViewState": "AgIAAGAAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-14T15:03:41.486Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "EquipmentChest.cs",
-              "DocumentMoniker": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\GameObjects\\WorldInteractables\\EquipmentChest.cs",
-              "RelativeDocumentMoniker": "GameObjects\\WorldInteractables\\EquipmentChest.cs",
-              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\GameObjects\\WorldInteractables\\EquipmentChest.cs",
-              "RelativeToolTip": "GameObjects\\WorldInteractables\\EquipmentChest.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-14T15:00:20.833Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
               "Title": "ItemSlot.cs",
-              "DocumentMoniker": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\GUIs\\ItemSlot.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\ItemSlot.cs",
               "RelativeDocumentMoniker": "Scripts\\GUIs\\ItemSlot.cs",
-              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\GUIs\\ItemSlot.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\ItemSlot.cs",
               "RelativeToolTip": "Scripts\\GUIs\\ItemSlot.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -188,22 +150,21 @@
               "$type": "Document",
               "DocumentIndex": 8,
               "Title": "PlayerGUI.cs",
-              "DocumentMoniker": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\GUIs\\PlayerGUI.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\PlayerGUI.cs",
               "RelativeDocumentMoniker": "Scripts\\GUIs\\PlayerGUI.cs",
-              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\GUIs\\PlayerGUI.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\PlayerGUI.cs",
               "RelativeToolTip": "Scripts\\GUIs\\PlayerGUI.cs",
-              "ViewState": "AgIAAGoBAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAIkAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-14T00:44:25.581Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-10-14T00:44:25.581Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 9,
               "Title": "EquipmentSlot.cs",
-              "DocumentMoniker": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\GUIs\\EquipmentSlot.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\EquipmentSlot.cs",
               "RelativeDocumentMoniker": "Scripts\\GUIs\\EquipmentSlot.cs",
-              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\GUIs\\EquipmentSlot.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\EquipmentSlot.cs",
               "RelativeToolTip": "Scripts\\GUIs\\EquipmentSlot.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -211,11 +172,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 10,
               "Title": "AccessorySlot.cs",
-              "DocumentMoniker": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\GUIs\\AccessorySlot.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\AccessorySlot.cs",
               "RelativeDocumentMoniker": "Scripts\\GUIs\\AccessorySlot.cs",
-              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\GUIs\\AccessorySlot.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\AccessorySlot.cs",
               "RelativeToolTip": "Scripts\\GUIs\\AccessorySlot.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -223,28 +184,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 0,
               "Title": "PlayerScript.cs",
-              "DocumentMoniker": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\PlayerCode\\PlayerScript.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\PlayerCode\\PlayerScript.cs",
               "RelativeDocumentMoniker": "Scripts\\PlayerCode\\PlayerScript.cs",
-              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\PlayerCode\\PlayerScript.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\PlayerCode\\PlayerScript.cs",
               "RelativeToolTip": "Scripts\\PlayerCode\\PlayerScript.cs",
-              "ViewState": "AgIAAE0AAAAAAAAAAAAgwOkAAAAaAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-08-30T04:56:05.844Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "GameManager.cs",
-              "DocumentMoniker": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\GameManager.cs",
-              "RelativeDocumentMoniker": "Scripts\\GameManager.cs",
-              "ToolTip": "C:\\Users\\Brimston Premium\\Desktop\\Games\\Godot\\ReignOfYharim\\Scripts\\GameManager.cs",
-              "RelativeToolTip": "Scripts\\GameManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE4AAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-08-30T03:23:07.177Z"
             }
           ]
         }

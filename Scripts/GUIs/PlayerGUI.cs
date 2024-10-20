@@ -85,6 +85,9 @@ public partial class PlayerGUI : CanvasLayer
     [Export] public GridContainer EquipmentChestEquipmentSlotGrid;
     [Export] public RichTextLabel EquipmentChestDescriptionLabel;
 
+    [Export] public Control Flash;
+    [Export] public AnimationPlayer FlashAnimator;
+
     public CurrentOpenTab CurrentTab = CurrentOpenTab.Closed;
     public int CurrentlySelectedInvSlot = 0;
 
@@ -105,6 +108,7 @@ public partial class PlayerGUI : CanvasLayer
 
     public override void _Ready()
     {
+        FlashAnimator.Play("Flash");
         HeartPlayer.Play("HeartMotion");
         ManaPlayer.Play("ManaMotion");
 

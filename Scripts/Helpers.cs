@@ -11,4 +11,9 @@ public static class Helpers
     {
         return Mathf.Abs(Mathf.Sqrt(((p.X - q.X) * (p.X - q.X)) + ((p.Y - q.Y) * (p.Y - q.Y))));
     }
+
+    public static float GetRandomNumberBetween(float min, float max)
+    {
+        return GD.Randf() * (max - min + 1) + min;
+    }
 }

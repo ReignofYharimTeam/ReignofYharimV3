@@ -9,7 +9,9 @@ position_smoothing_speed = 30.0
 script = ExtResource("1_cjheh")
 
 [node name="JitterTimer" type="Timer" parent="."]
-wait_time = 0.05
+process_mode = 3
+physics_interpolation_mode = 1
+wait_time = 0.01
 autostart = true
 
 [connection signal="timeout" from="JitterTimer" to="." method="jitterTimerTimeOut"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3 uid="uid://tk53bql4t0yb"]
+[gd_scene load_steps=47 format=3 uid="uid://tk53bql4t0yb"]
 
 [ext_resource type="Script" path="res://Scripts/GUIs/PlayerGUI.cs" id="1_6f0f7"]
 [ext_resource type="Texture2D" uid="uid://dgy103hcwuf2x" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryBottom.png" id="2_b7efn"]
@@ -35,6 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://dliepmgb06tdg" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlot.png" id="30_kcb1g"]
 [ext_resource type="Texture2D" uid="uid://cqke74lk7erby" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlotSelected.png" id="31_e4cxl"]
 [ext_resource type="PackedScene" uid="uid://30nk043yhd44" path="res://GameObjects/GUI/AccessorySlot.tscn" id="32_ru82d"]
+[ext_resource type="Texture2D" uid="uid://c4w3pcnbq2o8" path="res://Assets/Textures/MiscTextures/Black.png" id="36_x18jd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4d6k"]
 shader = ExtResource("7_hx6yg")
@@ -164,7 +165,46 @@ _data = {
 "RESET": SubResource("Animation_f3dt4")
 }
 
-[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel")]
+[sub_resource type="Animation" id="Animation_dosm8"]
+resource_name = "Flash"
+length = 0.1
+loop_mode = 1
+step = 0.025
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.313726), Color(1, 1, 1, 0.27451), Color(1, 1, 1, 0.313726)]
+}
+
+[sub_resource type="Animation" id="Animation_8qv2y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h3pb8"]
+_data = {
+"Flash": SubResource("Animation_dosm8"),
+"RESET": SubResource("Animation_8qv2y")
+}
+
+[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel", "Flash", "FlashAnimator")]
 layer = 2
 script = ExtResource("1_6f0f7")
 OverMelee = NodePath("OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect/OverMelee")
@@ -212,6 +252,8 @@ EquipmentChestMagicButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContai
 EquipmentChestAccessoryButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContainer/AccessoryButton")
 EquipmentChestEquipmentSlotGrid = NodePath("EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer")
 EquipmentChestDescriptionLabel = NodePath("EquipmentChestDescriptionLabel")
+Flash = NodePath("Flash")
+FlashAnimator = NodePath("Flash/Epilepsy")
 
 [node name="OverUI" type="Control" parent="."]
 layout_mode = 3
@@ -1353,6 +1395,29 @@ tab_size = 24
 shortcut_keys_enabled = false
 deselect_on_focus_loss_enabled = false
 drag_and_drop_selection_enabled = false
+
+[node name="Flash" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Flash"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("36_x18jd")
+
+[node name="Epilepsy" type="AnimationPlayer" parent="Flash"]
+libraries = {
+"": SubResource("AnimationLibrary_h3pb8")
+}
 
 [connection signal="timeout" from="OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HeatBeat" to="." method="HeartBeat"]
 [connection signal="pressed" from="InventoryUI/VBoxContainer/MainTabButton" to="." method="MainTabButtonPressed"]

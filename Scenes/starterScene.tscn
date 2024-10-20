@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://piwl2k1dqam4" path="res://icon.svg" id="3_y3u86"]
 [ext_resource type="Texture2D" uid="uid://f1yasrkfv51h" path="res://Assets/Textures/TileTextures/DirtSheet.png" id="4_j77xl"]
 [ext_resource type="PackedScene" uid="uid://dxog4w5wdn35v" path="res://GameObjects/WorldInteractables/EquipmentChest.tscn" id="8_hlwnf"]
-[ext_resource type="PackedScene" uid="uid://viuvwbama643" path="res://GameObjects/NPCs/GluttonBug.tscn" id="9_vyj3o"]
+[ext_resource type="PackedScene" uid="uid://viuvwbama643" path="res://GameObjects/NPCs/GluttonBug.tscn" id="9_tx5gi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pklw6"]
 texture = ExtResource("4_j77xl")
@@ -413,5 +413,5 @@ texture = ExtResource("3_y3u86")
 [node name="EquipmentChest" parent="." instance=ExtResource("8_hlwnf")]
 position = Vector2(-176, 0)
 
-[node name="GluttonBug" parent="." instance=ExtResource("9_vyj3o")]
-position = Vector2(-111, 0)
+[node name="GluttonBug" parent="." instance=ExtResource("9_tx5gi")]
+position = Vector2(-64, -16)

@@ -10,10 +10,10 @@ public partial class GluttonBug : NPC
 
     private float redflash = 0;
     private int direction = -1;
-    private float speed = 800;
+    private float speed = 40;
     private bool spotted = false;
     private bool attacking = false;
-    private bool goddamnidk = false;
+    private bool JumpAttackDebounce = false;
 
     public override void AIStart()
     {
@@ -31,11 +31,11 @@ public partial class GluttonBug : NPC
     {
         if (CanDamage)
         {
-            redflash = Mathf.Clamp(redflash + 0.05f, 0, .3f);
+            redflash = Mathf.Clamp(redflash + 1f, 0, 1f);
         }
         else
         {
-            redflash = Mathf.Clamp(redflash - 0.05f, 0, .3f);
+            redflash = Mathf.Clamp(redflash - 1f, 0, 1f);
         }
 
         if (rightCast.IsColliding())
@@ -77,16 +77,16 @@ public partial class GluttonBug : NPC
             }
         }
 
-        if (!attacking && !goddamnidk)
-            velocity.X = direction * speed * DeltaTime;
+        if (!attacking && !JumpAttackDebounce)
+            velocity.X = Mathf.MoveToward(velocity.X, direction * speed, DeltaTime * speed);
 
         if (Helpers.DistanceBetweenTwoVectors(Position, GameManager.playerScript.Position) < 50)
         {
-            if (!attacking && !goddamnidk)
+            if (!attacking && !JumpAttackDebounce)
             {
                 attacking = true;
                 CanDamage = true;
-                goddamnidk = true;
+                JumpAttackDebounce = true;
                 Vector2 vel = (GameManager.playerScript.Position - Position).Normalized();
 
                 if (vel.Y < -0.8f)
@@ -94,12 +94,12 @@ public partial class GluttonBug : NPC
                     vel.Y = -80f;
                 }
 
-                velocity.X = vel.X * 50;
-                velocity.Y -= 100;
+                velocity.X = speed * 2 * direction;
+                velocity.Y -= 150;
 
                 DoAfterPhysicsTime(.25f, () =>
                 {
-                    goddamnidk = false;
+                    JumpAttackDebounce = false;
                 });
             }
         }
