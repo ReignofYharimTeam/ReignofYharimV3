@@ -4,11 +4,13 @@ using System;
 public partial class GreatswordBase : MeleeItemBase
 {
     public static readonly String GREATSWORD_PARRY = "parameters/conditions/Parrying";
-    public static readonly String GREATSWORD_PARRYHOLD = "parameters/conditions/Parried";
+    public static readonly String GREATSWORD_PARRYSUCCESS = "parameters/conditions/Parried";
 
     public bool parryAttempting = false;
     public bool parrying = false;
-    private bool catchParryAttemptDisable = true;
+    [Export] public float SuccessfulCounterMultiplier;
+    [Export] public float ParryXKB;
+    [Export] public float ParryYKB;
 
     public override void onInteractionJustPressed()
     {
@@ -38,22 +40,23 @@ public partial class GreatswordBase : MeleeItemBase
     {
         base.ToggleAttacking();
 
-        if (catchParryAttemptDisable)
+        if (parrying && !Attacking)
         {
-            Attacking = false;
-            MeleeHandle.Tree.Set(GREATSWORD_PARRYHOLD, false);
+            parrying = false;
+            MeleeHandle.Tree.Set(GREATSWORD_PARRYSUCCESS, parrying);
+            parryAttempting = false;
+            MeleeHandle.Tree.Set(GREATSWORD_PARRY, parryAttempting);
         }
     }
 
     public override void ToggleStateSwitchable()
     {
         base.ToggleStateSwitchable();
-
-        if (catchParryAttemptDisable)
+        
+        if (parryAttempting)
         {
-            catchParryAttemptDisable = false;
-            parrying = false;
-            MeleeHandle.Tree.Set(GREATSWORD_PARRYHOLD, parrying);
+            parryAttempting = false;
+            MeleeHandle.Tree.Set(GREATSWORD_PARRY, parryAttempting);
         }
     }
 
@@ -63,17 +66,17 @@ public partial class GreatswordBase : MeleeItemBase
         {
             hitBox.ParentNPC.Damage(ReturnDamageValue(hurtBox.BoxDamageMultiplier), false, Vector2.Zero);
         }
+        else if (Attacking && parrying)
+        {
+            hitBox.ParentNPC.Damage(Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * SuccessfulCounterMultiplier),
+                true, new Vector2(ParryXKB, ParryYKB));
+        }
         else if (parryAttempting)
         {
             parryAttempting = false;
             parrying = true;
-            catchParryAttemptDisable = true;
-            MeleeHandle.Tree.Set(GREATSWORD_PARRYHOLD, parrying);
-        }
-
-        if (catchParryAttemptDisable)
-        {
-            MeleeHandle.Tree.Set(GREATSWORD_PARRYHOLD, parrying);
+            MeleeHandle.Tree.Set(GREATSWORD_PARRYSUCCESS, parrying);
+            MeleeHandle.Tree.Set(GREATSWORD_PARRY, parryAttempting);
         }
     }
 }
