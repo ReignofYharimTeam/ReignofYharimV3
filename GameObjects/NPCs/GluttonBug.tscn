@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://viuvwbama643"]
+[gd_scene load_steps=17 format=3 uid="uid://viuvwbama643"]
 
 [ext_resource type="Script" path="res://Scripts/NPCs/Enemies/GluttonBug.cs" id="1_3u2u7"]
 [ext_resource type="Texture2D" uid="uid://bymw7w10kef8f" path="res://Assets/Textures/EnemyTextures/GluttonBug/GluttonBugDiffuse.png" id="1_c1jfa"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bj2rd1xi38h5m" path="res://GameObjects/NPCs/Healthbar/Healthbar.tscn" id="6_4yd32"]
 [ext_resource type="PackedScene" uid="uid://ctdmq8ehs8e2t" path="res://GameObjects/Boxes/Hitboxes/HurtBoxes/NPCHurtBox.tscn" id="6_7q5mu"]
 [ext_resource type="PackedScene" uid="uid://dr3x00cm5dcyl" path="res://GameObjects/NPCs/StunnedParticles.tscn" id="7_attrd"]
+[ext_resource type="Texture2D" uid="uid://bet60x4v30tw6" path="res://Assets/Textures/MiscTextures/NeutralLight.webp" id="10_i80s7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_x74g1"]
 shader = ExtResource("2_yfrrs")
@@ -109,3 +110,8 @@ offset_bottom = 22.2
 
 [node name="StunnedParticles" parent="." instance=ExtResource("7_attrd")]
 position = Vector2(-8, 0)
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+energy = 0.5
+texture = ExtResource("10_i80s7")
+texture_scale = 0.3

@@ -28,6 +28,7 @@ amount = 50
 process_material = SubResource("ParticleProcessMaterial_s72jf")
 lifetime = 2.0
 one_shot = true
+speed_scale = 4.0
 explosiveness = 1.0
 fixed_fps = 0
 draw_order = 0
