@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://du7w2ysm6fpiy"]
+[gd_scene load_steps=11 format=3 uid="uid://du7w2ysm6fpiy"]
 
 [ext_resource type="Script" path="res://Scripts/GameManager.cs" id="1_fcbhq"]
 [ext_resource type="PackedScene" uid="uid://tc0eouch7sy8" path="res://GameObjects/Player/Player.tscn" id="2_pdsoj"]
@@ -9,15 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bi7slo6t8gnue" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryTopMagicSelected.png" id="5_3mlv6"]
 [ext_resource type="PackedScene" uid="uid://tk53bql4t0yb" path="res://GameObjects/GUI/PlayerGUI.tscn" id="6_br7sj"]
 [ext_resource type="PackedScene" uid="uid://ck7ydtag2t3si" path="res://GameObjects/Items/EmptyWorldItemStack.tscn" id="6_om62j"]
-
-[sub_resource type="Gradient" id="Gradient_qm2xt"]
-offsets = PackedFloat32Array(0, 0.347561, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0.728659, 0.728659, 0.728659, 1, 0.691357, 0.691357, 0.691357, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_7usin"]
-gradient = SubResource("Gradient_qm2xt")
-fill_to = Vector2(0, 1)
-metadata/_snap_enabled = true
+[ext_resource type="Texture2D" uid="uid://bet60x4v30tw6" path="res://Assets/Textures/MiscTextures/NeutralLight.webp" id="8_m3lu0"]
 
 [node name="Systems" type="Node2D"]
 script = ExtResource("1_fcbhq")
@@ -34,9 +26,8 @@ position_smoothing_speed = 25.0
 
 [node name="PointLight2D" type="PointLight2D" parent="MainCamera"]
 scale = Vector2(1.6, 0.9)
-texture = SubResource("GradientTexture2D_7usin")
-offset = Vector2(0, -41.26)
-texture_scale = 6.0
+texture = ExtResource("8_m3lu0")
+texture_scale = 2.0
 
 [node name="BuffSystem" parent="." instance=ExtResource("4_icl10")]
 

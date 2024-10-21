@@ -415,3 +415,6 @@ position = Vector2(-176, 0)
 
 [node name="GluttonBug" parent="." instance=ExtResource("9_tx5gi")]
 position = Vector2(-64, -16)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.197937, 0.197937, 0.197937, 1)
