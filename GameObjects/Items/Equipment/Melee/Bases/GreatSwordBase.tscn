@@ -1,9 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://drlr5kyluqx8g"]
+[gd_scene load_steps=6 format=3 uid="uid://drlr5kyluqx8g"]
 
 [ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/MeleeItemHandle.cs" id="1_ijynx"]
 [ext_resource type="AnimationLibrary" uid="uid://dnld0o52mdp1b" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Greatsword/GreatswordAnimations.res" id="1_rk0sy"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://dapqwo0du8po2" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Greatsword/GreatswordAnimationNodeStateMachine.tres" id="2_o2j17"]
-[ext_resource type="Texture2D" uid="uid://b5vsx2vyqhkn3" path="res://Assets/Textures/ItemTextures/WeaponTextures/GreatSwordTextures/Rusty_Greatsword_GreatSword.png" id="4_6ogc6"]
 
 [sub_resource type="Animation" id="Animation_g7wlj"]
 length = 0.001
@@ -19,6 +18,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(0, 0)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.5708]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_x2sy3"]
 _data = {
@@ -26,7 +37,8 @@ _data = {
 }
 
 [node name="GreatSwordBase" type="Node2D" node_paths=PackedStringArray("hurtBox", "Tree")]
-scale = Vector2(0.996742, 0.996742)
+rotation = 1.5708
+scale = Vector2(0.999337, 0.999337)
 script = ExtResource("1_ijynx")
 hurtBox = []
 Tree = NodePath("AnimationTree")
@@ -40,8 +52,3 @@ tree_root = ExtResource("2_o2j17")
 parameters/conditions/Parried = false
 parameters/conditions/Parrying = false
 parameters/conditions/Swinging = false
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(20, 0)
-rotation = 0.785398
-texture = ExtResource("4_6ogc6")

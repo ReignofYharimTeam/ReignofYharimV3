@@ -1,4 +1,4 @@
-[gd_resource type="AnimationNodeStateMachine" load_steps=24 format=3 uid="uid://dapqwo0du8po2"]
+[gd_resource type="AnimationNodeStateMachine" load_steps=21 format=3 uid="uid://dapqwo0du8po2"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_no8wa"]
 animation = &"GreatswordAnimations/GreatSword_SwingEnd"
@@ -20,11 +20,8 @@ animation = &"GreatswordAnimations/Greatsword_Parry"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_a4apq"]
 animation = &"GreatswordAnimations/Greatsword_ParryEnd"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_avrgq"]
-animation = &"GreatswordAnimations/Greatsword_ParryHold"
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yggae"]
-animation = &"GreatswordAnimations/Greatsword_ParryHold"
+animation = &"GreatswordAnimations/Greatsword_ParrySuccess"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4ggjt"]
 animation = &"GreatswordAnimations/GreatswordSwing"
@@ -60,20 +57,6 @@ advance_mode = 2
 advance_mode = 2
 advance_condition = &"Parried"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ms6eu"]
-switch_mode = 2
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mxgig"]
-switch_mode = 2
-advance_mode = 2
-advance_condition = &"Parried"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_u1yfu"]
-priority = 2
-switch_mode = 2
-advance_mode = 2
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mwfjg"]
 advance_mode = 2
 advance_condition = &"Parrying"
@@ -91,6 +74,10 @@ advance_condition = &"Swinging"
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uuyur"]
+switch_mode = 2
+advance_mode = 2
+
 [resource]
 states/End/position = Vector2(926, 336)
 states/GreatSword_SwingEnd/node = SubResource("AnimationNodeAnimation_no8wa")
@@ -104,12 +91,10 @@ states/Greatsword_Parry/position = Vector2(406, 206)
 states/Greatsword_ParryEnd/node = SubResource("AnimationNodeAnimation_a4apq")
 states/Greatsword_ParryEnd/position = Vector2(661, 206)
 states/Greatsword_ParryHold/node = SubResource("AnimationNodeAnimation_yggae")
-states/Greatsword_ParryHold/position = Vector2(406, 336)
-"states/Greatsword_ParryHold 2/node" = SubResource("AnimationNodeAnimation_avrgq")
-"states/Greatsword_ParryHold 2/position" = Vector2(661, 336)
+states/Greatsword_ParryHold/position = Vector2(170, 206)
 states/Greatsword_SwingOne/node = SubResource("AnimationNodeAnimation_4ggjt")
 states/Greatsword_SwingOne/position = Vector2(661, 0)
 states/Greatsword_SwingStart/node = SubResource("AnimationNodeAnimation_drwro")
 states/Greatsword_SwingStart/position = Vector2(406, 0)
-transitions = ["Start", "Greatsword_Idle", SubResource("AnimationNodeStateMachineTransition_iudl2"), "Greatsword_Idle", "Greatsword_SwingStart", SubResource("AnimationNodeStateMachineTransition_k474q"), "Greatsword_SwingStart", "Greatsword_SwingOne", SubResource("AnimationNodeStateMachineTransition_5s3jt"), "Greatsword_SwingOne", "GreatSword_SwingEnd", SubResource("AnimationNodeStateMachineTransition_n2hok"), "GreatSword_SwingEnd", "Greatsword_Idle", SubResource("AnimationNodeStateMachineTransition_lr5xm"), "Greatsword_Parry", "Greatsword_ParryEnd", SubResource("AnimationNodeStateMachineTransition_aqykq"), "Greatsword_Parry", "Greatsword_ParryHold", SubResource("AnimationNodeStateMachineTransition_8tc36"), "Greatsword_ParryHold", "Greatsword_ParryHold 2", SubResource("AnimationNodeStateMachineTransition_ms6eu"), "Greatsword_ParryHold 2", "Greatsword_ParryHold", SubResource("AnimationNodeStateMachineTransition_mxgig"), "Greatsword_ParryHold 2", "Greatsword_ParryEnd", SubResource("AnimationNodeStateMachineTransition_u1yfu"), "Greatsword_Idle", "Greatsword_Parry", SubResource("AnimationNodeStateMachineTransition_mwfjg"), "Greatsword_ParryEnd", "Greatsword_Idle", SubResource("AnimationNodeStateMachineTransition_h670j"), "Greatsword_SwingOne", "GreatSword_SwingRegroup", SubResource("AnimationNodeStateMachineTransition_30ngj"), "GreatSword_SwingRegroup", "Greatsword_SwingOne", SubResource("AnimationNodeStateMachineTransition_ed0mi")]
-graph_offset = Vector2(-69, 20)
+transitions = ["Start", "Greatsword_Idle", SubResource("AnimationNodeStateMachineTransition_iudl2"), "Greatsword_Idle", "Greatsword_SwingStart", SubResource("AnimationNodeStateMachineTransition_k474q"), "Greatsword_SwingStart", "Greatsword_SwingOne", SubResource("AnimationNodeStateMachineTransition_5s3jt"), "Greatsword_SwingOne", "GreatSword_SwingEnd", SubResource("AnimationNodeStateMachineTransition_n2hok"), "GreatSword_SwingEnd", "Greatsword_Idle", SubResource("AnimationNodeStateMachineTransition_lr5xm"), "Greatsword_Parry", "Greatsword_ParryEnd", SubResource("AnimationNodeStateMachineTransition_aqykq"), "Greatsword_Parry", "Greatsword_ParryHold", SubResource("AnimationNodeStateMachineTransition_8tc36"), "Greatsword_Idle", "Greatsword_Parry", SubResource("AnimationNodeStateMachineTransition_mwfjg"), "Greatsword_ParryEnd", "Greatsword_Idle", SubResource("AnimationNodeStateMachineTransition_h670j"), "Greatsword_SwingOne", "GreatSword_SwingRegroup", SubResource("AnimationNodeStateMachineTransition_30ngj"), "GreatSword_SwingRegroup", "Greatsword_SwingOne", SubResource("AnimationNodeStateMachineTransition_ed0mi"), "Greatsword_ParryHold", "Greatsword_Idle", SubResource("AnimationNodeStateMachineTransition_uuyur")]
+graph_offset = Vector2(-140, 50)
