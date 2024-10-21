@@ -11,6 +11,7 @@ public partial class NPC : CharacterBody2D
     [Export] public bool TakesKnockback = false;
     [Export] public bool canBeStunned = false;
     [Export] public float StunSeconds = 2;
+    [Export] public float ShortStunSeconds = 0.5f;
 
     [Export] public bool GravityEnabled = true;
     [Export] public float GravityMultiplier = 1f;
@@ -96,7 +97,7 @@ public partial class NPC : CharacterBody2D
         }
     }
 
-    public void StunEnemy(float XKnockback, float YKnockback)
+    public void StunEnemy(float XKnockback, float YKnockback, bool shortStun = false)
     {
         if (canBeStunned)
         {
@@ -112,11 +113,18 @@ public partial class NPC : CharacterBody2D
                 }
                 isStunned = true;
                 StunnedParticles.Emitting = true;
-                DoAfterPhysicsTime(StunSeconds, () =>
-                {
-                    isStunned = false;
-                    StunnedParticles.Emitting = false;
-                });
+                if (shortStun)
+                    DoAfterPhysicsTime(ShortStunSeconds, () =>
+                    {
+                        isStunned = false;
+                        StunnedParticles.Emitting = false;
+                    });
+                else
+                    DoAfterPhysicsTime(StunSeconds, () =>
+                    {
+                        isStunned = false;
+                        StunnedParticles.Emitting = false;
+                    });
             }
         }
     }

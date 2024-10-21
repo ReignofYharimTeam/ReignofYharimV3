@@ -6,8 +6,8 @@
 
 [resource]
 script = ExtResource("2_ppe0m")
-XKB = 50.0
-YKB = 50.0
+StunXKB = 0.0
+StunYKB = 0.0
 Handle = ExtResource("1_b11kp")
 Damage = 5.0
 HasAltInteraction = true

@@ -65,11 +65,14 @@ public partial class GreatswordBase : MeleeItemBase
         if (Attacking && !parrying)
         {
             hitBox.ParentNPC.Damage(ReturnDamageValue(hurtBox.BoxDamageMultiplier), false, Vector2.Zero);
+            GD.Print("regular attack");
         }
         else if (Attacking && parrying)
         {
+            GD.Print("parry attack");
             hitBox.ParentNPC.Damage(Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * SuccessfulCounterMultiplier),
-                true, new Vector2(ParryXKB, ParryYKB));
+                true);
+            hitBox.ParentNPC.StunEnemy(ParryXKB, ParryYKB, true);
         }
         else if (parryAttempting)
         {

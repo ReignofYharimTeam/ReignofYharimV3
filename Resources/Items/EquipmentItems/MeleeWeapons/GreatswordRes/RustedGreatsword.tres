@@ -7,8 +7,8 @@
 [resource]
 script = ExtResource("3_u5rp4")
 SuccessfulCounterMultiplier = 1.5
-ParryXKB = 40.0
-ParryYKB = 40.0
+ParryXKB = 80.0
+ParryYKB = 80.0
 Handle = ExtResource("1_ni54f")
 Damage = 10.0
 HasAltInteraction = true
