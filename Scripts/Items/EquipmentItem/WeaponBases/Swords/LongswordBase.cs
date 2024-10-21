@@ -11,8 +11,8 @@ public partial class LongswordBase : MeleeItemBase
     public bool parried = false;
     private bool parryBuffer = false;
     private bool parryBufferTwo = false;
-    [Export] public float XKB;
-    [Export] public float YKB;
+    [Export] public float StunXKB;
+    [Export] public float StunYKB;
 
     public override void onInteractionJustPressed()
     {
@@ -112,7 +112,7 @@ public partial class LongswordBase : MeleeItemBase
             if (!hitBox.ParentNPC.iFrameImmune)
                 GameManager.cameraController.Hitstop(0.25f, true, true, true);
 
-            hitBox.ParentNPC.StunEnemy(XKB, YKB);
+            hitBox.ParentNPC.StunEnemy(StunXKB, StunYKB);
             ParticleSys stunParticles = hitBox.ParentNPC.StunParticles.Instantiate<ParticleSys>();
             Vector2 direction = (GameManager.playerScript.Position - hitBox.ParentNPC.Position).Normalized();
             stunParticles.Position = new Vector2(hitBox.Scale.X * direction.X, hitBox.Scale.Y * direction.Y);
