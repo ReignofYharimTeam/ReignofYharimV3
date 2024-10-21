@@ -96,7 +96,7 @@ public partial class NPC : CharacterBody2D
         }
     }
 
-    public void StunEnemy(float XKnockback, float YKnockback, float YKnockbackJumpUp)
+    public void StunEnemy(float XKnockback, float YKnockback)
     {
         if (canBeStunned)
         {
@@ -104,11 +104,11 @@ public partial class NPC : CharacterBody2D
             {
                 if (GameManager.playerScript.Position.X > Position.X)
                 {
-                    Velocity = new Vector2(XKnockback * -1, YKnockback + YKnockbackJumpUp);
+                    Velocity = new Vector2(XKnockback * -1, YKnockback);
                 }
                 else
                 {
-                    Velocity = new Vector2(XKnockback, YKnockback + YKnockbackJumpUp);
+                    Velocity = new Vector2(XKnockback, YKnockback);
                 }
                 isStunned = true;
                 StunnedParticles.Emitting = true;
@@ -121,7 +121,7 @@ public partial class NPC : CharacterBody2D
         }
     }
 
-    public void Damage(float XKnockback, float YKnockback, float YKnockbackJumpUp, int damage, bool crit)
+    public void Damage(int damage, bool crit, Vector2? KnockBack = null)
     {
         if (!Invulnerable && !iFrameImmune)
         {
@@ -129,15 +129,15 @@ public partial class NPC : CharacterBody2D
 
             health -= damage;
 
-            if (TakesKnockback)
+            if (TakesKnockback && KnockBack.HasValue)
             {
                 if (GameManager.playerScript.Position.X > Position.X)
                 {
-                    Velocity = new Vector2(XKnockback * -1, YKnockback + YKnockbackJumpUp);
+                    Velocity = new Vector2(KnockBack.Value.X * -1, KnockBack.Value.X);
                 }
                 else
                 {
-                    Velocity = new Vector2(XKnockback, YKnockback + YKnockbackJumpUp);
+                    Velocity = KnockBack.Value;
                 }
             }
 

@@ -75,17 +75,15 @@ public partial class SpearswordBase : MeleeItemBase
     {
         if (Attacking && !Spinner && !SuperStab)
         {
-            hitBox.ParentNPC.Damage(XKB, YKB, YKBUp, ReturnDamageValue(hurtBox.BoxDamageMultiplier), false);
+            hitBox.ParentNPC.Damage(ReturnDamageValue(hurtBox.BoxDamageMultiplier), false);
         }
         else if (Spinner)
         {
-            hitBox.ParentNPC.Damage(XKB * SpinnerXKBMultiplier, YKB * SpinnerYKBMultiplier, YKBUp * SpinnerYUpKBMultiplier,
-                Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * SpinnerAttackMultiplier), true);
+            hitBox.ParentNPC.Damage(Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * SpinnerAttackMultiplier), true);
         }
         else if (SuperStab && Attacking)
         {
-            hitBox.ParentNPC.Damage(XKB * SuperXKBMultiplier, YKB * SuperYKBMultiplier, YKBUp * SuperYUpKBMultiplier,
-                Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * currentCharge), true);
+            hitBox.ParentNPC.Damage(Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * currentCharge), true);
         }
     }
 }

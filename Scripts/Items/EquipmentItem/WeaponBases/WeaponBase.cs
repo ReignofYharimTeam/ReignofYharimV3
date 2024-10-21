@@ -4,9 +4,6 @@ using System;
 public abstract partial class WeaponBase : EquipmentItem
 {
     [Export] public float Damage;
-    [Export] public float XKB;
-    [Export] public float YKB;
-    [Export] public float YKBUp;
     [Export] public bool HasAltInteraction;
     [Export] public bool HoldToUse;
     public bool Attacking = false;

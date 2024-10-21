@@ -61,7 +61,7 @@ public partial class GreatswordBase : MeleeItemBase
     {
         if (Attacking && !parrying)
         {
-            hitBox.ParentNPC.Damage(XKB, YKB, YKBUp, ReturnDamageValue(hurtBox.BoxDamageMultiplier), false);
+            hitBox.ParentNPC.Damage(ReturnDamageValue(hurtBox.BoxDamageMultiplier), false, Vector2.Zero);
         }
         else if (parryAttempting)
         {

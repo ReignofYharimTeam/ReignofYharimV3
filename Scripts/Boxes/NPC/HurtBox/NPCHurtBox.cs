@@ -22,7 +22,7 @@ public partial class NPCHurtBox : Area2D
             if (ProjHurtBox != null)
             {
                 if (ProjHurtBox.parentProj.IsInsideTree()) {
-                    ParentNPC.Damage(ProjHurtBox.parentProj.KnockbackX, ProjHurtBox.parentProj.KnockbackY, ProjHurtBox.parentProj.KnockbackYJump, ProjHurtBox.parentProj.damage, false);
+                    ParentNPC.Damage(ProjHurtBox.parentProj.damage, false);
                     ProjHurtBox.parentProj.onNPCHit();
                     if (!ProjHurtBox.parentProj.pierces)
                     {
