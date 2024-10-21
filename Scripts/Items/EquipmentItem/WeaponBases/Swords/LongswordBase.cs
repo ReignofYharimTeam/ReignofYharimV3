@@ -11,10 +11,8 @@ public partial class LongswordBase : MeleeItemBase
     public bool parried = false;
     private bool parryBuffer = false;
     private bool parryBufferTwo = false;
-    [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float ParryDamageMultiplier = 5f;
-    [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float ParryXKBMultiplier = 5f;
-    [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float ParryYKBMultiplier = 5f;
-    [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float ParryYUpKBMultiplier = 5f;
+    [Export] public float XKB;
+    [Export] public float YKB;
 
     public override void onInteractionJustPressed()
     {
@@ -96,7 +94,7 @@ public partial class LongswordBase : MeleeItemBase
                 BloodParticles.Scale = new Vector2(1 / hitBox.Scale.X, 1 / hitBox.Scale.Y);
                 hitBox.AddChild(BloodParticles);
                 BloodParticles.Emitting = true;
-                hitBox.ParentNPC.Damage(XKB, YKB, YKBUp, ReturnDamageValue(hurtBox.BoxDamageMultiplier), false);
+                hitBox.ParentNPC.Damage(ReturnDamageValue(hurtBox.BoxDamageMultiplier), false, Vector2.Zero);
             }
 
         }
@@ -112,9 +110,9 @@ public partial class LongswordBase : MeleeItemBase
         if (parried && hitBox.ParentNPC.canBeStunned && !hitBox.ParentNPC.isStunned)
         {
             if (!hitBox.ParentNPC.iFrameImmune)
-                GameManager.cameraController.Hitstop(0.2f, true, true, true);
+                GameManager.cameraController.Hitstop(0.25f, true, true, true);
 
-            hitBox.ParentNPC.StunEnemy(XKB * ParryXKBMultiplier, YKB * ParryYKBMultiplier, YKBUp * ParryYUpKBMultiplier);
+            hitBox.ParentNPC.StunEnemy(XKB, YKB);
             ParticleSys stunParticles = hitBox.ParentNPC.StunParticles.Instantiate<ParticleSys>();
             Vector2 direction = (GameManager.playerScript.Position - hitBox.ParentNPC.Position).Normalized();
             stunParticles.Position = new Vector2(hitBox.Scale.X * direction.X, hitBox.Scale.Y * direction.Y);

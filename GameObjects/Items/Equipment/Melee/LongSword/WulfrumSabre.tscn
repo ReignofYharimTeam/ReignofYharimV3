@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cynahtgi4kkbu" path="res://GameObjects/Boxes/Hitboxes/HurtBoxes/MeleeItemHurtBox.tscn" id="3_go3t8"]
 
 [node name="WulfrumSabre" node_paths=PackedStringArray("hurtBox") instance=ExtResource("1_wbg8h")]
-scale = Vector2(0.999502, 0.999502)
+scale = Vector2(0.995795, 0.995795)
 hurtBox = [NodePath("MeleeItemHurtBox")]
 
 [node name="Sprite2D2" type="Sprite2D" parent="." index="1"]
