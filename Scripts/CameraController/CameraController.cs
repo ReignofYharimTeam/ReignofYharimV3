@@ -15,6 +15,7 @@ public partial class CameraController : Camera2D
     public bool hitstopped = false;
     public bool hitstopJit = false;
     public bool waitJitter = false;
+    public float JitterMultiplier = 1.0f;
 
     public override void _Process(double delta)
     {
@@ -33,17 +34,18 @@ public partial class CameraController : Camera2D
         }
     }
 
-    public void Hitstop(float secs, bool hitLag, bool Flash, bool screenShake)
+    public void Hitstop(float secs, bool hitLag, bool Flash, bool screenShake, float jitterMultiplier = 1.0f)
     {
         if (!hitstopped)
         {
             hitstopped = true;
-            startHitStop(secs, hitLag, Flash, screenShake);
+            startHitStop(secs, hitLag, Flash, screenShake, jitterMultiplier);
         }
     }
 
-    private async void startHitStop(float secs, bool hitLag, bool flash, bool screenShake)
+    private async void startHitStop(float secs, bool hitLag, bool flash, bool screenShake, float jitterMultiplier)
     {
+        JitterMultiplier = jitterMultiplier;
         if (screenShake)
             cameraType = CameraType.Jitter;
         if (flash)
@@ -81,11 +83,13 @@ public partial class CameraController : Camera2D
 
         GameManager.playerGUI.Flash.Hide();
         cameraType = CameraType.FollowPlayer;
+        JitterMultiplier = 1.0f;
         hitstopped = false;
     }
 
     private void jitterTimerTimeOut()
     {
-        JitterOffset = new Vector2(Helpers.GetRandomNumberBetween(-2, 2), Helpers.GetRandomNumberBetween(-2, 2));
+        JitterOffset = new Vector2(Helpers.GetRandomNumberBetween(-2 * JitterMultiplier, 2 * JitterMultiplier),
+            Helpers.GetRandomNumberBetween(-2 * JitterMultiplier, 2 * JitterMultiplier));
     }
 }
