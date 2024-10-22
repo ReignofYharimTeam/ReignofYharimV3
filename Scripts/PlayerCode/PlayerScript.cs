@@ -226,16 +226,14 @@ public partial class PlayerScript : CharacterBody2D
         if (Input.IsActionPressed("Player_RightMovement") && Input.IsActionPressed("Player_LeftMovement"))
             velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
         else if (Input.IsActionPressed("Player_RightMovement") && !GameManager.playerGUI.inventoryOpened && !GameManager.playerGUI.equipmentChestOpened)
-        {
-            flipped = false;
             velocity.X = Mathf.MoveToward(velocity.X, maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
-        }
         else if (Input.IsActionPressed("Player_LeftMovement") && !GameManager.playerGUI.inventoryOpened && !GameManager.playerGUI.equipmentChestOpened)
-        {
-            flipped = true;
             velocity.X = Mathf.MoveToward(velocity.X, -maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
-        }
         else velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
+
+        if (canFlip)
+            if (GetGlobalMousePosition().X > Position.X) flipped = false;
+            else flipped = true;
 
         Velocity = velocity;
         MoveAndSlide();
