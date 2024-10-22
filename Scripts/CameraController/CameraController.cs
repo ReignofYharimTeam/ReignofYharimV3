@@ -22,11 +22,11 @@ public partial class CameraController : Camera2D
         switch (cameraType)
         {
             case CameraType.FollowPlayer:
-                this.Position = GameManager.playerScript.Position;
+                this.Position = ((GameManager.playerScript.Position * 9) + GetGlobalMousePosition()) / 10;
                 this.Offset = Vector2.Zero;
                 break;
             case CameraType.Jitter:
-                this.Position = GameManager.playerScript.Position;
+                this.Position = ((GameManager.playerScript.Position * 9) + GetGlobalMousePosition()) / 10;
                 this.Offset = JitterOffset;
                 break;
             case CameraType.None:

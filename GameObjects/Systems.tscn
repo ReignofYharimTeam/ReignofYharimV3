@@ -20,14 +20,19 @@ EmptyWorldItemStack = ExtResource("6_om62j")
 
 [node name="Player" parent="." instance=ExtResource("2_pdsoj")]
 
-[node name="MainCamera" parent="." instance=ExtResource("3_wpdiu")]
-process_callback = 0
-position_smoothing_speed = 25.0
-
-[node name="PointLight2D" type="PointLight2D" parent="MainCamera"]
+[node name="PointLight2D" type="PointLight2D" parent="Player"]
 scale = Vector2(1.6, 0.9)
+enabled = false
 texture = ExtResource("8_m3lu0")
 texture_scale = 2.0
+
+[node name="PointLight2D2" type="PointLight2D" parent="Player"]
+texture = ExtResource("8_m3lu0")
+texture_scale = 0.5
+
+[node name="MainCamera" parent="." instance=ExtResource("3_wpdiu")]
+process_callback = 0
+position_smoothing_speed = 15.0
 
 [node name="BuffSystem" parent="." instance=ExtResource("4_icl10")]
 
