@@ -18,6 +18,7 @@ public partial class PlayerScript : CharacterBody2D
     [Export] public AudioStreamPlayer playerAudio;
 
     private bool jumpBufferTicker = false;
+    public bool canFlip = true;
 
     public bool flipped
     {
@@ -27,7 +28,7 @@ public partial class PlayerScript : CharacterBody2D
         }
         private set
         {
-            if (_flipped == value)
+            if (_flipped == value || !canFlip)
             {
                 return;
             }
