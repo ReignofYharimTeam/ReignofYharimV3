@@ -3,7 +3,8 @@ using System;
 
 public partial class SpearswordBase : MeleeItemBase
 {
-    public static readonly String SPEARSWORD_SPINNING = "parameters/conditions/Spinning";
+    public static readonly String SPEARSWORD_PARRY = "parameters/conditions/Parry";
+    public static readonly String SPEARSWORD_PARRIED = "parameters/conditions/Parried";
 
     [Export(PropertyHint.Range, "0.01,1,0.01,or_greater")] public float SpinnerAttackMultiplier = 0.2f;
     [Export(PropertyHint.Range, "1,1,0.01,or_greater")] public float SpinnerXKBMultiplier = 0.2f;
@@ -17,10 +18,8 @@ public partial class SpearswordBase : MeleeItemBase
     [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float SuperYKBMultiplier = 5f;
     [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float SuperYUpKBMultiplier = 5f;
 
-    public float currentCharge = 0.2f;
-
-    public bool Spinner = false;
-    public bool SuperStab = false;
+    public bool ParryAttempt = false;
+    public bool parried = false;
 
     public override void onInteractionJustPressed()
     {
@@ -41,49 +40,61 @@ public partial class SpearswordBase : MeleeItemBase
     {
         if (stateSwitchable)
         {
-            Spinner = true;
-            stateSwitchable = false;
-            GameManager.CanSwapItem = false;
-            currentCharge = BaseSuperStabCharge;
-            MeleeHandle.Tree.Set(SPEARSWORD_SPINNING, Spinner);
+            ParryAttempt = true;
+            MeleeHandle.Tree.Set(SPEARSWORD_PARRY, ParryAttempt);
         }
     }
 
-    public override void onAltInteractionKeyRelease()
+    public override void ToggleStateSwitchable()
     {
-        if (Spinner)
+        base.ToggleStateSwitchable();
+
+        if (parried && stateSwitchable)
         {
-            Spinner = false;
-            SuperStab = true;
-            MeleeHandle.Tree.Set(SPEARSWORD_SPINNING, false);
+            parried = false;
+            MeleeHandle.Tree.Set(SPEARSWORD_PARRIED, parried);
         }
     }
 
     public override void ToggleAttacking()
     {
-        base.ToggleAttacking();
-
-        if (Spinner)
+        if (ParryAttempt)
         {
             Attacking = false;
-            if (currentCharge < MaxSuperStabMultiplier) currentCharge += SpinChargeSpeed;
-            else currentCharge = MaxSuperStabMultiplier;
+            ParryAttempt = false;
+            MeleeHandle.Tree.Set(SPEARSWORD_PARRY, ParryAttempt);
         }
+        else base.ToggleAttacking();
     }
 
     public override void onHitboxHit(NPCHitBox hitBox, MeleeItemHurtBox hurtBox)
     {
-        if (Attacking && !Spinner && !SuperStab)
+        if (Attacking && !ParryAttempt && !hitBox.ParentNPC.iFrameImmune)
         {
-            hitBox.ParentNPC.Damage(ReturnDamageValue(hurtBox.BoxDamageMultiplier), false);
+            hitBox.ParentNPC.Damage(ReturnDamageValue(hurtBox.BoxDamageMultiplier), false, Vector2.Zero);
+            GameManager.cameraController.Hitstop(0.05f, true, false, true);
+            
+            ParticleSys BloodParticles = hitBox.ParentNPC.BloodParticles.Instantiate<ParticleSys>();
+            Vector2 direction = (GameManager.playerScript.Position - hitBox.ParentNPC.Position).Normalized();
+            BloodParticles.Position = new Vector2(hitBox.Scale.X * direction.X, hitBox.Scale.Y * direction.Y);
+            BloodParticles.Scale = new Vector2(1 / hitBox.Scale.X, 1 / hitBox.Scale.Y);
+            hitBox.AddChild(BloodParticles);
+            BloodParticles.Emitting = true;
         }
-        else if (Spinner)
+        else if (ParryAttempt)
         {
-            hitBox.ParentNPC.Damage(Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * SpinnerAttackMultiplier), true);
-        }
-        else if (SuperStab && Attacking)
-        {
-            hitBox.ParentNPC.Damage(Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * currentCharge), true);
+            parried = true;
+            ParryAttempt = false;
+            MeleeHandle.Tree.Set(SPEARSWORD_PARRIED, parried);
+            MeleeHandle.Tree.Set(SPEARSWORD_PARRY, ParryAttempt);
+            GameManager.cameraController.Hitstop(0.1f, true, true, true);
+
+            ParticleSys stunParticles = hitBox.ParentNPC.StunParticles.Instantiate<ParticleSys>();
+            Vector2 direction = (GameManager.playerScript.Position - hitBox.ParentNPC.Position).Normalized();
+            stunParticles.Position = new Vector2(hitBox.Scale.X * direction.X, hitBox.Scale.Y * direction.Y);
+            stunParticles.Scale = new Vector2(1 / hitBox.Scale.X, 1 / hitBox.Scale.Y);
+            hitBox.AddChild(stunParticles);
+            stunParticles.Emitting = true;
         }
     }
 }

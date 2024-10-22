@@ -39,12 +39,13 @@ _data = {
 [node name="LongSwordBase" type="Node2D" node_paths=PackedStringArray("hurtBox", "Tree")]
 position = Vector2(6, -6)
 rotation = 2.26893
-scale = Vector2(0.991365, 0.991365)
+scale = Vector2(0.991456, 0.991456)
 script = ExtResource("1_vbdh6")
 hurtBox = []
 Tree = NodePath("AnimationTree")
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
+callback_mode_method = 1
 libraries = {
 "": SubResource("AnimationLibrary_ve1sd"),
 "LongswordAnimations": ExtResource("1_hk53w")
