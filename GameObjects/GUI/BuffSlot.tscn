@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://cyrfwppgnebas"]
+
+[ext_resource type="Texture2D" uid="uid://dpujrabht4r2c" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/NineTileSideTabBackground.png" id="1_saifa"]
+
+[node name="BuffSlot" type="TextureRect"]
+offset_right = 24.0
+offset_bottom = 24.0
+texture = ExtResource("1_saifa")
+stretch_mode = 4
+
+[node name="BuffTex" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 35.0
+offset_bottom = 35.0
