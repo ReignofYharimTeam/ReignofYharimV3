@@ -114,5 +114,6 @@ libraries = {
 "SpearAnimations": ExtResource("9_ni1df")
 }
 tree_root = ExtResource("10_n1xbe")
-parameters/conditions/Spinning = false
+parameters/conditions/Parried = false
+parameters/conditions/Parry = false
 parameters/conditions/Swinging = false

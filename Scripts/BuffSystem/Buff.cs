@@ -20,4 +20,5 @@ public partial class Buff : Node2D
 
     public virtual void buffActionOnUpdate() { /*...*/ }
     public virtual void buffOnStart() { /*...*/ }
+    public virtual void buffOnEnd() { /*...*/ }
 }

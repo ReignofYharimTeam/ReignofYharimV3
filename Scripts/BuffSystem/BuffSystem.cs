@@ -66,6 +66,7 @@ public partial class BuffSystem : Node2D
             activeBuffs[i].durationInSeconds -= 1;
 
             if (activeBuffs[i].durationInSeconds < 0)
+                activeBuffs[i].buffOnEnd();
                 activeBuffs.RemoveAt(i);
         }
     }
