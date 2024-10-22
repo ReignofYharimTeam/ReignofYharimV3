@@ -64,22 +64,50 @@ public partial class GreatswordBase : MeleeItemBase
     {
         if (Attacking && !parrying)
         {
-            hitBox.ParentNPC.Damage(ReturnDamageValue(hurtBox.BoxDamageMultiplier), false, Vector2.Zero);
-            GD.Print("regular attack");
+            if (!hitBox.ParentNPC.iFrameImmune)
+            {
+                GameManager.cameraController.Hitstop(0.1f, true, false, true);
+                hitBox.ParentNPC.Damage(ReturnDamageValue(hurtBox.BoxDamageMultiplier), false, Vector2.Zero);
+                ParticleSys BloodParticles = hitBox.ParentNPC.BloodParticles.Instantiate<ParticleSys>();
+                Vector2 direction = (GameManager.playerScript.Position - hitBox.ParentNPC.Position).Normalized();
+                BloodParticles.Position = new Vector2(hitBox.Scale.X * direction.X, hitBox.Scale.Y * direction.Y);
+                BloodParticles.Scale = new Vector2(1 / hitBox.Scale.X, 1 / hitBox.Scale.Y);
+                hitBox.AddChild(BloodParticles);
+                BloodParticles.Amount = BloodParticles.Amount * 2;
+                BloodParticles.Emitting = true;
+            }
         }
         else if (Attacking && parrying)
         {
-            GD.Print("parry attack");
-            hitBox.ParentNPC.Damage(Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * SuccessfulCounterMultiplier),
-                true);
-            hitBox.ParentNPC.StunEnemy(ParryXKB, ParryYKB, true);
+            if (!hitBox.ParentNPC.iFrameImmune)
+            {
+                GameManager.cameraController.Hitstop(0.1f, true, false, true, 3f);
+                hitBox.ParentNPC.Damage(Mathf.FloorToInt(ReturnDamageValue(hurtBox.BoxDamageMultiplier) * SuccessfulCounterMultiplier), true);
+                hitBox.ParentNPC.StunEnemy(ParryXKB, ParryYKB, true);
+                ParticleSys BloodParticles = hitBox.ParentNPC.BloodParticles.Instantiate<ParticleSys>();
+                Vector2 direction = (GameManager.playerScript.Position - hitBox.ParentNPC.Position).Normalized();
+                BloodParticles.Position = new Vector2(hitBox.Scale.X * direction.X, hitBox.Scale.Y * direction.Y);
+                BloodParticles.Scale = new Vector2(1 / hitBox.Scale.X, 1 / hitBox.Scale.Y);
+                hitBox.AddChild(BloodParticles);
+                BloodParticles.Amount = BloodParticles.Amount * 4;
+                BloodParticles.Emitting = true;
+                ParticleSys stunParticles = hitBox.ParentNPC.StunParticles.Instantiate<ParticleSys>();
+                stunParticles.Position = new Vector2(hitBox.Scale.X * direction.X, hitBox.Scale.Y * direction.Y);
+                stunParticles.Scale = new Vector2(1 / hitBox.Scale.X, 1 / hitBox.Scale.Y);
+                hitBox.AddChild(stunParticles);
+                stunParticles.Emitting = true;
+            }
         }
         else if (parryAttempting)
         {
-            parryAttempting = false;
-            parrying = true;
-            MeleeHandle.Tree.Set(GREATSWORD_PARRYSUCCESS, parrying);
-            MeleeHandle.Tree.Set(GREATSWORD_PARRY, parryAttempting);
+            if (!hitBox.ParentNPC.iFrameImmune)
+            {
+                parryAttempting = false;
+                parrying = true;
+                MeleeHandle.Tree.Set(GREATSWORD_PARRYSUCCESS, parrying);
+                MeleeHandle.Tree.Set(GREATSWORD_PARRY, parryAttempting);
+                GameManager.cameraController.Hitstop(0.35f, true, true, true, 4f);
+            }
         }
     }
 }
