@@ -6,16 +6,7 @@
 
 [resource]
 script = ExtResource("3_j36df")
-SpinnerAttackMultiplier = 0.2
-SpinnerXKBMultiplier = 0.2
-SpinnerYKBMultiplier = 0.2
-SpinnerYUpKBMultiplier = 0.2
-MaxSuperStabMultiplier = 5.0
-BaseSuperStabCharge = 0.2
-SpinChargeSpeed = 0.2
-SuperXKBMultiplier = 5.0
-SuperYKBMultiplier = 5.0
-SuperYUpKBMultiplier = 5.0
+ParryMultiplier = 5.0
 Handle = ExtResource("1_fd80k")
 Damage = 10.0
 HasAltInteraction = true
