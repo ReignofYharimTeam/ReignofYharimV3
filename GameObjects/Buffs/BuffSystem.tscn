@@ -1,9 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://b6fyf5nnuvx5b"]
+[gd_scene load_steps=3 format=3 uid="uid://b6fyf5nnuvx5b"]
 
 [ext_resource type="Script" path="res://Scripts/Buffs/Systems/BuffSystem.cs" id="1_2f1aq"]
+[ext_resource type="PackedScene" uid="uid://cyrfwppgnebas" path="res://GameObjects/GUI/BuffSlot.tscn" id="2_twmnu"]
 
 [node name="BuffSystem" type="Node2D"]
 script = ExtResource("1_2f1aq")
+BuffSlot = ExtResource("2_twmnu")
 
 [node name="BuffTicker" type="Timer" parent="."]
 autostart = true

@@ -1,12 +1,16 @@
-[gd_scene load_steps=2 format=3 uid="uid://cyrfwppgnebas"]
+[gd_scene load_steps=3 format=3 uid="uid://cyrfwppgnebas"]
 
 [ext_resource type="Texture2D" uid="uid://dpujrabht4r2c" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/NineTileSideTabBackground.png" id="1_saifa"]
+[ext_resource type="Script" path="res://Scripts/GUIs/BuffSlot.cs" id="2_0vrfy"]
 
-[node name="BuffSlot" type="TextureRect"]
-offset_right = 24.0
-offset_bottom = 24.0
+[node name="BuffSlot" type="TextureRect" node_paths=PackedStringArray("buffTex", "buffLabel")]
+offset_right = 40.0
+offset_bottom = 40.0
 texture = ExtResource("1_saifa")
 stretch_mode = 4
+script = ExtResource("2_0vrfy")
+buffTex = NodePath("BuffTex")
+buffLabel = NodePath("Label")
 
 [node name="BuffTex" type="TextureRect" parent="."]
 layout_mode = 0
@@ -14,3 +18,15 @@ offset_left = 5.0
 offset_top = 5.0
 offset_right = 35.0
 offset_bottom = 35.0
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_top = 26.0
+offset_right = 80.0
+offset_bottom = 41.0
+scale = Vector2(0.5, 0.5)
+text = "
+"
+horizontal_alignment = 1
+vertical_alignment = 1

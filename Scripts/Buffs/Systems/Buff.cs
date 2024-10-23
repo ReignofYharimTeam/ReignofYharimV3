@@ -7,7 +7,7 @@ public partial class Buff : Resource
     [Export] public Texture2D BuffImg;
 
     [Export] public string BuffName;
-    [Export] public string BuffDescription;
+    [Export(PropertyHint.MultilineText)] public string BuffDescription;
     [Export] public int durationInSeconds = 30;
     [Export] public bool infiniteDuration = false;
 
