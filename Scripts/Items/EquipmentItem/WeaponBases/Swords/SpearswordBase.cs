@@ -20,6 +20,7 @@ public partial class SpearswordBase : MeleeItemBase
 
     public bool ParryAttempt = false;
     public bool parried = false;
+    public float TargetDegree = 0;
 
     public override void onInteractionJustPressed()
     {
@@ -54,6 +55,9 @@ public partial class SpearswordBase : MeleeItemBase
             parried = false;
             MeleeHandle.Tree.Set(SPEARSWORD_PARRIED, parried);
         }
+
+        TargetDegree = 0;
+        GD.Print(TargetDegree);
     }
 
     public override void ToggleAttacking()
@@ -65,6 +69,24 @@ public partial class SpearswordBase : MeleeItemBase
             MeleeHandle.Tree.Set(SPEARSWORD_PARRY, ParryAttempt);
         }
         else base.ToggleAttacking();
+
+        if (Attacking)
+        {
+            GameManager.playerScript.canFlip = false;
+
+            Vector2 Cpos = GameManager.manager.GetGlobalMousePosition();
+            if (Cpos.X > GameManager.playerScript.Position.X)
+                TargetDegree = Mathf.Atan((Cpos.Y - GameManager.playerScript.Position.Y) / (Cpos.X - GameManager.playerScript.Position.X));
+            else
+                TargetDegree = Mathf.Atan((Cpos.Y - GameManager.playerScript.Position.Y) / (Mathf.Abs(Cpos.X) - Mathf.Abs(GameManager.playerScript.Position.X)));
+            TargetDegree = Mathf.RadToDeg(TargetDegree);
+        } else GameManager.playerScript.canFlip = true;
+    }
+
+    public override void InHandUpdate()
+    {
+        base.InHandUpdate();
+        GameManager.playerScript.Hand.RotationDegrees = Mathf.MoveToward(GameManager.playerScript.Hand.RotationDegrees, TargetDegree, 5);
     }
 
     public override void onHitboxHit(NPCHitBox hitBox, MeleeItemHurtBox hurtBox)
@@ -73,7 +95,7 @@ public partial class SpearswordBase : MeleeItemBase
         {
             hitBox.ParentNPC.Damage(ReturnDamageValue(hurtBox.BoxDamageMultiplier), false, Vector2.Zero);
             GameManager.cameraController.Hitstop(0.05f, true, false, true);
-            
+
             ParticleSys BloodParticles = hitBox.ParentNPC.BloodParticles.Instantiate<ParticleSys>();
             Vector2 direction = (GameManager.playerScript.Position - hitBox.ParentNPC.Position).Normalized();
             BloodParticles.Position = new Vector2(hitBox.Scale.X * direction.X, hitBox.Scale.Y * direction.Y);
