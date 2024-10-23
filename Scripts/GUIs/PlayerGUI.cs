@@ -62,6 +62,8 @@ public partial class PlayerGUI : CanvasLayer
 
     [Export] public TextureRect Hotbar;
 
+    [Export] public GridContainer BuffSlots;
+
     [Export] public Control InventoryUI;
     [Export] public Control MainTab;
     [Export] public Control InventoryTab;

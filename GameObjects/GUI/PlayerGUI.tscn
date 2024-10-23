@@ -204,7 +204,7 @@ _data = {
 "RESET": SubResource("Animation_8qv2y")
 }
 
-[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel", "Flash", "FlashAnimator")]
+[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "BuffSlots", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel", "Flash", "FlashAnimator")]
 layer = 2
 script = ExtResource("1_6f0f7")
 OverMelee = NodePath("OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect/OverMelee")
@@ -232,6 +232,7 @@ Heart = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthHeart")
 HeartPlayer = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HeartMotion")
 ManaPlayer = NodePath("OverUI/MarginContainer/VBoxContainer/Mana/ManaStar/ManaMotion")
 Hotbar = NodePath("OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect")
+BuffSlots = NodePath("OverUI/BuffSlots")
 InventoryUI = NodePath("InventoryUI")
 MainTab = NodePath("MainTab")
 InventoryTab = NodePath("InventoryTab")
@@ -434,6 +435,16 @@ offset_right = 74.0
 offset_bottom = 23.0
 expand_mode = 2
 stretch_mode = 5
+
+[node name="BuffSlots" type="GridContainer" parent="OverUI"]
+layout_mode = 2
+offset_left = 130.0
+offset_top = 20.0
+offset_right = 700.0
+offset_bottom = 60.0
+grow_horizontal = 2
+scale = Vector2(0.667, 0.667)
+columns = 13
 
 [node name="InventoryUI" type="Control" parent="."]
 visible = false
