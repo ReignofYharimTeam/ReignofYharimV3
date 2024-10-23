@@ -169,6 +169,7 @@ public partial class PlayerGUI : CanvasLayer
 
                 Hotbar.Texture = GameManager.manager.MeleeSelectedSlot;
                 GameManager.CurrentlySelectedHotbar = HotbarValues.Melee;
+                GameManager.playerScript.Hand.RotationDegrees = 0;
                 if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onEquip();
             }
             if (Input.IsActionJustPressed("UI_HotbarSelectRange") && GameManager.CurrentlySelectedHotbar != HotbarValues.Range)
@@ -185,6 +186,7 @@ public partial class PlayerGUI : CanvasLayer
 
                 Hotbar.Texture = GameManager.manager.RangeSelectedSlot;
                 GameManager.CurrentlySelectedHotbar = HotbarValues.Range;
+                GameManager.playerScript.Hand.RotationDegrees = 0;
                 if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onEquip();
             }
             if (Input.IsActionJustPressed("UI_HotbarSelectMagic") && GameManager.CurrentlySelectedHotbar != HotbarValues.Magic)
@@ -201,6 +203,7 @@ public partial class PlayerGUI : CanvasLayer
 
                 Hotbar.Texture = GameManager.manager.MagicSelectedSlot;
                 GameManager.CurrentlySelectedHotbar = HotbarValues.Magic;
+                GameManager.playerScript.Hand.RotationDegrees = 0;
                 if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onEquip();
             }
             if (Input.IsActionJustPressed("UI_HotbarSelectMoveRight"))
@@ -211,18 +214,21 @@ public partial class PlayerGUI : CanvasLayer
                         Hotbar.Texture = GameManager.manager.RangeSelectedSlot;
                         if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onUnequip();
                         GameManager.CurrentlySelectedHotbar = HotbarValues.Range;
+                        GameManager.playerScript.Hand.RotationDegrees = 0;
                         if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onEquip();
                         break;
                     case HotbarValues.Range:
                         Hotbar.Texture = GameManager.manager.MagicSelectedSlot;
                         if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onUnequip();
                         GameManager.CurrentlySelectedHotbar = HotbarValues.Magic;
+                        GameManager.playerScript.Hand.RotationDegrees = 0;
                         if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onEquip();
                         break;
                     case HotbarValues.Magic:
                         Hotbar.Texture = GameManager.manager.MeleeSelectedSlot;
                         if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onUnequip();
                         GameManager.CurrentlySelectedHotbar = HotbarValues.Melee;
+                        GameManager.playerScript.Hand.RotationDegrees = 0;
                         if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onEquip();
                         break;
                 }
@@ -235,18 +241,21 @@ public partial class PlayerGUI : CanvasLayer
                         Hotbar.Texture = GameManager.manager.MagicSelectedSlot;
                         if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onUnequip();
                         GameManager.CurrentlySelectedHotbar = HotbarValues.Magic;
+                        GameManager.playerScript.Hand.RotationDegrees = 0;
                         if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onEquip();
                         break;
                     case HotbarValues.Range:
                         Hotbar.Texture = GameManager.manager.MeleeSelectedSlot;
                         if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onUnequip();
                         GameManager.CurrentlySelectedHotbar = HotbarValues.Melee;
+                        GameManager.playerScript.Hand.RotationDegrees = 0;
                         if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onEquip();
                         break;
                     case HotbarValues.Magic:
                         Hotbar.Texture = GameManager.manager.RangeSelectedSlot;
                         if (GameManager.MagicItemEquipped != null) GameManager.MagicItemEquipped.onUnequip();
                         GameManager.CurrentlySelectedHotbar = HotbarValues.Range;
+                        GameManager.playerScript.Hand.RotationDegrees = 0;
                         if (GameManager.RangeItemEquipped != null) GameManager.RangeItemEquipped.onEquip();
                         break;
                 }
