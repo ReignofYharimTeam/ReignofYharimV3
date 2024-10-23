@@ -6,17 +6,7 @@ public partial class SpearswordBase : MeleeItemBase
     public static readonly String SPEARSWORD_PARRY = "parameters/conditions/Parry";
     public static readonly String SPEARSWORD_PARRIED = "parameters/conditions/Parried";
 
-    [Export(PropertyHint.Range, "0.01,1,0.01,or_greater")] public float SpinnerAttackMultiplier = 0.2f;
-    [Export(PropertyHint.Range, "1,1,0.01,or_greater")] public float SpinnerXKBMultiplier = 0.2f;
-    [Export(PropertyHint.Range, "1,1,0.01,or_greater")] public float SpinnerYKBMultiplier = 0.2f;
-    [Export(PropertyHint.Range, "1,1,0.01,or_greater")] public float SpinnerYUpKBMultiplier = 0.2f;
-
-    [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float MaxSuperStabMultiplier = 5f;
-    [Export(PropertyHint.Range, "0.1,1,0.01,or_greater")] public float BaseSuperStabCharge = 0.2f;
-    [Export(PropertyHint.Range, "0.1,1,0.01,or_greater")] public float SpinChargeSpeed = 0.2f;
-    [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float SuperXKBMultiplier = 5f;
-    [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float SuperYKBMultiplier = 5f;
-    [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float SuperYUpKBMultiplier = 5f;
+    [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float ParryMultiplier = 5f;
 
     public bool ParryAttempt = false;
     public bool parried = false;
@@ -57,7 +47,6 @@ public partial class SpearswordBase : MeleeItemBase
         }
 
         TargetDegree = 0;
-        GD.Print(TargetDegree);
     }
 
     public override void ToggleAttacking()
@@ -78,9 +67,10 @@ public partial class SpearswordBase : MeleeItemBase
             if (Cpos.X > GameManager.playerScript.Position.X)
                 TargetDegree = Mathf.Atan((Cpos.Y - GameManager.playerScript.Position.Y) / (Cpos.X - GameManager.playerScript.Position.X));
             else
-                TargetDegree = Mathf.Atan((Cpos.Y - GameManager.playerScript.Position.Y) / (Mathf.Abs(Cpos.X) - Mathf.Abs(GameManager.playerScript.Position.X)));
+                TargetDegree = -Mathf.Atan((Cpos.Y - GameManager.playerScript.Position.Y) / (Cpos.X - GameManager.playerScript.Position.X));
             TargetDegree = Mathf.RadToDeg(TargetDegree);
-        } else GameManager.playerScript.canFlip = true;
+        }
+        else GameManager.playerScript.canFlip = true;
     }
 
     public override void InHandUpdate()
@@ -117,6 +107,8 @@ public partial class SpearswordBase : MeleeItemBase
             stunParticles.Scale = new Vector2(1 / hitBox.Scale.X, 1 / hitBox.Scale.Y);
             hitBox.AddChild(stunParticles);
             stunParticles.Emitting = true;
+
+            GameManager.buffSystem.addBuff<Buff>(GameManager.manager.SpearParryBuff);
         }
     }
 }

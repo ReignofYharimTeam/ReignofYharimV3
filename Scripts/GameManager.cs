@@ -15,6 +15,7 @@ public partial class GameManager : Node2D
 	[Export] public Texture2D RangeSelectedSlot;
 	[Export] public Texture2D MagicSelectedSlot;
 	[Export] public PackedScene EmptyWorldItemStack;
+	[Export] public Buff SpearParryBuff;
 
 	public static GameManager manager;
 

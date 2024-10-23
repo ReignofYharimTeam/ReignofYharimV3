@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://ds0s3cs4g531u"]
+
+[ext_resource type="Script" path="res://Scripts/Buffs/Systems/Buff.cs" id="1_od7vm"]
+[ext_resource type="Texture2D" uid="uid://d6aagemeg57c" path="res://Assets/Textures/ItemTextures/WeaponTextures/SpearTextures/Quartz_Spear.png" id="1_rlvcj"]
+
+[resource]
+script = ExtResource("1_od7vm")
+BuffID = "SpearParry"
+BuffImg = ExtResource("1_rlvcj")
+BuffName = "Spear Parry"
+BuffDescription = "guh lmao"
+durationInSeconds = 1
+infiniteDuration = false
+GENERIC_speedMultiplierPercentage = 0.0
+GENERIC_maxHealthMultiplierPercentage = 0.0
+GENERIC_accelerationMultiplierPercentage = 0.0
+GENERIC_damageMultiplierPercentage = 1.0
+GENERIC_jumpVelocityMultiplierPercentage = 0.0
+GENERIC_damageReductionMultiplierPercentage = 0.0
