@@ -1,6 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://bcvsujsyusshp"]
+[gd_scene load_steps=15 format=3 uid="uid://bcvsujsyusshp"]
 
+[ext_resource type="Script" path="res://Scripts/GUIs/MainMenu.cs" id="1_xgqpk"]
 [ext_resource type="Texture2D" uid="uid://cwgvtqeeyp1k5" path="res://Assets/Textures/UITextures/MainMenu/MenuBackground.png" id="1_xufgk"]
+[ext_resource type="PackedScene" uid="uid://duoqal8o2utob" path="res://Scenes/starterScene.tscn" id="2_h284y"]
 
 [sub_resource type="Gradient" id="Gradient_smc04"]
 offsets = PackedFloat32Array(0, 0.05, 0.1, 0.9, 0.95, 1)
@@ -41,13 +43,60 @@ scale_curve = SubResource("CurveTexture_xw622")
 color_ramp = SubResource("GradientTexture1D_fn3ls")
 color_initial_ramp = SubResource("GradientTexture1D_f0vll")
 
-[node name="MainMenu" type="Control"]
+[sub_resource type="LabelSettings" id="LabelSettings_780ks"]
+font_size = 120
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_2dr6t"]
+resource_name = "LabelAnim"
+length = 6.0
+loop_mode = 1
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0174533, -0.0174533, 0.0174533]
+}
+
+[sub_resource type="Animation" id="Animation_3fm4q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8ygbb"]
+_data = {
+"LabelAnim": SubResource("Animation_2dr6t"),
+"RESET": SubResource("Animation_3fm4q")
+}
+
+[node name="MainMenu" type="Control" node_paths=PackedStringArray("LabelAnimation")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_xgqpk")
+LabelAnimation = NodePath("Label/AnimationPlayer")
+starterScene = ExtResource("2_h284y")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
@@ -66,3 +115,53 @@ position = Vector2(480, 1092.36)
 amount = 600
 process_material = SubResource("ParticleProcessMaterial_k5ltk")
 lifetime = 14.0
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 500.0
+offset_top = 500.0
+offset_right = -500.0
+offset_bottom = -400.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "PLAY"
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 500.0
+offset_top = 700.0
+offset_right = -500.0
+offset_bottom = -200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "QUIT"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -649.0
+offset_top = 127.3
+offset_right = 649.0
+offset_bottom = 240.3
+grow_horizontal = 2
+pivot_offset = Vector2(649, 56)
+text = "REIGN OF YHARIM"
+label_settings = SubResource("LabelSettings_780ks")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Label"]
+libraries = {
+"": SubResource("AnimationLibrary_8ygbb")
+}
+
+[connection signal="pressed" from="Button" to="." method="OnPlayButtonClick"]
+[connection signal="pressed" from="Button2" to="." method="OnQuitButtonClick"]
