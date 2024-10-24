@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c31f83ubq4cv0"
-path="res://.godot/imported/KeyItemSelected.png-8fdbed9f2ee24a527c45fbcb486806ab.ctex"
+uid="uid://bgrutycgls8i3"
+path="res://.godot/imported/InventoryTabSelected.png-58e5e42768dafaac1598067e859b48bb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/KeyItemSelected.png"
-dest_files=["res://.godot/imported/KeyItemSelected.png-8fdbed9f2ee24a527c45fbcb486806ab.ctex"]
+source_file="res://Assets/Textures/UITextures/InventoryUI/InventoryTabSelected.png"
+dest_files=["res://.godot/imported/InventoryTabSelected.png-58e5e42768dafaac1598067e859b48bb.ctex"]
 
 [params]
 

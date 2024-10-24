@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bi0cdhi4e3wdg"
-path="res://.godot/imported/KeyItemUnselected.png-04fc640afd578c6c48827f34a3e6a564.ctex"
+uid="uid://d2oc52i8fi7mx"
+path="res://.godot/imported/MagicSlotSelected.png-14c3d26fa9a7d138ab89b188a0fec876.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/KeyItemUnselected.png"
-dest_files=["res://.godot/imported/KeyItemUnselected.png-04fc640afd578c6c48827f34a3e6a564.ctex"]
+source_file="res://Assets/Textures/UITextures/InventoryUI/MagicSlotSelected.png"
+dest_files=["res://.godot/imported/MagicSlotSelected.png-14c3d26fa9a7d138ab89b188a0fec876.ctex"]
 
 [params]
 

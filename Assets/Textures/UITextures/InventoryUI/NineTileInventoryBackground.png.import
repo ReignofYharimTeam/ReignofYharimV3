@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqke74lk7erby"
-path="res://.godot/imported/AccessorySlotSelected.png-9336c28949830f4377ab4120ec60df57.ctex"
+uid="uid://da17uk8h32em5"
+path="res://.godot/imported/NineTileInventoryBackground.png-e3ccbcbd7d2aebf27f7e6b6657ab590d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/AccessorySlotSelected.png"
-dest_files=["res://.godot/imported/AccessorySlotSelected.png-9336c28949830f4377ab4120ec60df57.ctex"]
+source_file="res://Assets/Textures/UITextures/InventoryUI/NineTileInventoryBackground.png"
+dest_files=["res://.godot/imported/NineTileInventoryBackground.png-e3ccbcbd7d2aebf27f7e6b6657ab590d.ctex"]
 
 [params]
 

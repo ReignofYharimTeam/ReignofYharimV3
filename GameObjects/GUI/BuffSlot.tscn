@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://cyrfwppgnebas"]
 
-[ext_resource type="Texture2D" uid="uid://dpujrabht4r2c" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/NineTileSideTabBackground.png" id="1_saifa"]
+[ext_resource type="Texture2D" uid="uid://dpujrabht4r2c" path="res://Assets/Textures/UITextures/InventoryUI/NineTileSideTabBackground.png" id="1_saifa"]
 [ext_resource type="Script" path="res://Scripts/GUIs/BuffSlot.cs" id="2_0vrfy"]
 
 [node name="BuffSlot" type="TextureRect" node_paths=PackedStringArray("buffTex", "buffLabel")]

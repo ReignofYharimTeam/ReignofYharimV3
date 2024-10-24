@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3o56on22f217"
-path="res://.godot/imported/ItemSlotSelected.png-8a68af971d03648114ea3a5086cfafe2.ctex"
+uid="uid://c31f83ubq4cv0"
+path="res://.godot/imported/KeyItemSelected.png-ec03659234c97e50847a27721290fd3f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/ItemSlotSelected.png"
-dest_files=["res://.godot/imported/ItemSlotSelected.png-8a68af971d03648114ea3a5086cfafe2.ctex"]
+source_file="res://Assets/Textures/UITextures/InventoryUI/KeyItemSelected.png"
+dest_files=["res://.godot/imported/KeyItemSelected.png-ec03659234c97e50847a27721290fd3f.ctex"]
 
 [params]
 

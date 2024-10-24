@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3iawd2rql6e7"
-path="res://.godot/imported/IngredientSelected.png-6b4ead12154f4dd5f5485c7378ee6a09.ctex"
+uid="uid://bwtldv7yf3alv"
+path="res://.godot/imported/AccessorySlotDisabled.png-3ce234acacb38f7512ffc24220a6ec60.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/IngredientSelected.png"
-dest_files=["res://.godot/imported/IngredientSelected.png-6b4ead12154f4dd5f5485c7378ee6a09.ctex"]
+source_file="res://Assets/Textures/UITextures/InventoryUI/AccessorySlotDisabled.png"
+dest_files=["res://.godot/imported/AccessorySlotDisabled.png-3ce234acacb38f7512ffc24220a6ec60.ctex"]
 
 [params]
 

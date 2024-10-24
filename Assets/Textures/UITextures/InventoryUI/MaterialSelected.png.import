@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpujrabht4r2c"
-path="res://.godot/imported/NineTileSideTabBackground.png-91ba94a100fda7cb27a536d80d2177a1.ctex"
+uid="uid://8onyyikacaow"
+path="res://.godot/imported/MaterialSelected.png-193a15bb9fb4799a67f9b52af7e2330a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/NineTileSideTabBackground.png"
-dest_files=["res://.godot/imported/NineTileSideTabBackground.png-91ba94a100fda7cb27a536d80d2177a1.ctex"]
+source_file="res://Assets/Textures/UITextures/InventoryUI/MaterialSelected.png"
+dest_files=["res://.godot/imported/MaterialSelected.png-193a15bb9fb4799a67f9b52af7e2330a.ctex"]
 
 [params]
 

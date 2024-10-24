@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dc4wp36y2y8qr"
-path="res://.godot/imported/EquipmentTabSelected.png-77caea2e70bd739a0f2367e15d4e8489.ctex"
+uid="uid://dliepmgb06tdg"
+path="res://.godot/imported/AccessorySlot.png-b4434e76959aade541a9f70f67fd4433.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/EquipmentTabSelected.png"
-dest_files=["res://.godot/imported/EquipmentTabSelected.png-77caea2e70bd739a0f2367e15d4e8489.ctex"]
+source_file="res://Assets/Textures/UITextures/InventoryUI/AccessorySlot.png"
+dest_files=["res://.godot/imported/AccessorySlot.png-b4434e76959aade541a9f70f67fd4433.ctex"]
 
 [params]
 

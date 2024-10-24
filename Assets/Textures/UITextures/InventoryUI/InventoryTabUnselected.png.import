@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b54dvvk33j640"
-path="res://.godot/imported/GunSlot.png-c1d4fea43b696de2397cf8c36c6c147a.ctex"
+uid="uid://bb5bqx4wbu0ux"
+path="res://.godot/imported/InventoryTabUnselected.png-97ff0380c754dbaca4f25fb97b336587.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryUI/GunSlot.png"
-dest_files=["res://.godot/imported/GunSlot.png-c1d4fea43b696de2397cf8c36c6c147a.ctex"]
+source_file="res://Assets/Textures/UITextures/InventoryUI/InventoryTabUnselected.png"
+dest_files=["res://.godot/imported/InventoryTabUnselected.png-97ff0380c754dbaca4f25fb97b336587.ctex"]
 
 [params]
 
