@@ -25,8 +25,6 @@ public partial class CameraController : Camera2D
             case CameraType.FollowPlayer:
                 if (GameManager.lastInput.Equals(LastInput.KBM)) this.Position = ((GameManager.playerScript.Position * 9) + GetGlobalMousePosition()) / 10;
                 else this.Position = (GameManager.playerScript.Position) + new Vector2(1920 / 90 * controllerCameraDirection.X, 1080 / 90 * controllerCameraDirection.Y);
-                GD.Print();
-                GD.Print();
                 this.Offset = Vector2.Zero;
                 break;
             case CameraType.Jitter:
