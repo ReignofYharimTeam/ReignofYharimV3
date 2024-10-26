@@ -12,6 +12,7 @@ public partial class CameraController : Camera2D
 {
     [Export] public CameraType cameraType = CameraType.FollowPlayer;
     public Vector2 JitterOffset = Vector2.Zero;
+    public Vector2 controllerCameraDirection = Vector2.Zero;
     public bool hitstopped = false;
     public bool hitstopJit = false;
     public bool waitJitter = false;
@@ -22,7 +23,10 @@ public partial class CameraController : Camera2D
         switch (cameraType)
         {
             case CameraType.FollowPlayer:
-                this.Position = ((GameManager.playerScript.Position * 9) + GetGlobalMousePosition()) / 10;
+                if (GameManager.lastInput.Equals(LastInput.KBM)) this.Position = ((GameManager.playerScript.Position * 9) + GetGlobalMousePosition()) / 10;
+                else this.Position = (GameManager.playerScript.Position) + new Vector2(1920 / 90 * controllerCameraDirection.X, 1080 / 90 * controllerCameraDirection.Y);
+                GD.Print();
+                GD.Print();
                 this.Offset = Vector2.Zero;
                 break;
             case CameraType.Jitter:

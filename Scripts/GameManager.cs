@@ -8,6 +8,11 @@ public enum HotbarValues
 	Range,
 	Magic
 }
+public enum LastInput
+{
+	KBM,
+	controller
+}
 
 public partial class GameManager : Node2D
 {
@@ -17,6 +22,8 @@ public partial class GameManager : Node2D
 	[Export] public PackedScene EmptyWorldItemStack;
 	[Export] public Buff SpearParryBuff;
 
+	public static LastInput lastInput = LastInput.KBM;
+	
 	public static GameManager manager;
 
 	public static PlayerScript playerScript;

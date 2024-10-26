@@ -85,6 +85,21 @@ public partial class PlayerScript : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
+        GameManager.cameraController.controllerCameraDirection = Vector2.Zero;
+
+        if (Input.IsActionPressed("Player_CamUp") || Input.IsActionPressed("Player_CamDown") ||
+            Input.IsActionPressed("Player_CamLeft") || Input.IsActionPressed("Player_CamRight"))
+        {
+            GameManager.lastInput = LastInput.controller;
+
+            Input.MouseMode = Input.MouseModeEnum.Hidden;
+
+            if (Input.IsActionPressed("Player_CamUp")) GameManager.cameraController.controllerCameraDirection.Y -= 1;
+            if (Input.IsActionPressed("Player_CamDown")) GameManager.cameraController.controllerCameraDirection.Y += 1;
+            if (Input.IsActionPressed("Player_CamLeft")) GameManager.cameraController.controllerCameraDirection.X -= 1;
+            if (Input.IsActionPressed("Player_CamRight")) GameManager.cameraController.controllerCameraDirection.X += 1;
+        }
+
         Vector2 velocity = Velocity;
 
         // Add the gravity
@@ -232,13 +247,29 @@ public partial class PlayerScript : CharacterBody2D
         else velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
 
         if (canFlip)
-            if (GetGlobalMousePosition().X > Position.X) flipped = false;
-            else flipped = true;
+            if (GameManager.lastInput.Equals(LastInput.KBM))
+            {
+                if (GetGlobalMousePosition().X > Position.X) flipped = false;
+                else flipped = true;
+            }
+            else
+            {
+                if (GameManager.cameraController.controllerCameraDirection.X > 0) flipped = false;
+                else if (GameManager.cameraController.controllerCameraDirection.X < 0) flipped = true;
+            }
 
         Velocity = velocity;
         MoveAndSlide();
     }
 
+    public override void _Input(InputEvent @event)
+    {
+        if (@event is InputEventMouseMotion)
+        {
+            Input.MouseMode = Input.MouseModeEnum.Visible;
+            GameManager.lastInput = LastInput.KBM;
+        }
+    }
 
     private void onCoyoteTimerTimeOut()
     {
