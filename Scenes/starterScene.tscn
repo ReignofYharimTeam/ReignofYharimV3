@@ -1,11 +1,10 @@
-[gd_scene load_steps=15 format=4 uid="uid://duoqal8o2utob"]
+[gd_scene load_steps=13 format=4 uid="uid://duoqal8o2utob"]
 
 [ext_resource type="Script" path="res://Scenes/StarterScene.cs" id="1_tsvwr"]
 [ext_resource type="PackedScene" uid="uid://du7w2ysm6fpiy" path="res://GameObjects/Systems.tscn" id="1_xuo0y"]
 [ext_resource type="Texture2D" uid="uid://m25kikwdf53q" path="res://Assets/Textures/TileTextures/ExampleSheet.png" id="2_b0hgj"]
 [ext_resource type="Resource" uid="uid://bhhrmy72w6ade" path="res://Resources/Items/EquipmentItems/MeleeWeapons/LongswordRes/WulfrumSabre.tres" id="2_f636d"]
 [ext_resource type="Texture2D" uid="uid://duhhuto3bdkkx" path="res://Assets/Textures/TileTextures/GrassSheet.png" id="3_3dayq"]
-[ext_resource type="Texture2D" uid="uid://piwl2k1dqam4" path="res://icon.svg" id="3_y3u86"]
 [ext_resource type="Texture2D" uid="uid://f1yasrkfv51h" path="res://Assets/Textures/TileTextures/DirtSheet.png" id="4_j77xl"]
 [ext_resource type="PackedScene" uid="uid://dxog4w5wdn35v" path="res://GameObjects/WorldInteractables/EquipmentChest.tscn" id="8_hlwnf"]
 [ext_resource type="PackedScene" uid="uid://viuvwbama643" path="res://GameObjects/NPCs/GluttonBug.tscn" id="9_tx5gi"]
@@ -383,9 +382,6 @@ metadata/_better_terrain = {
 "version": "0.2"
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqwdq"]
-size = Vector2(10, 10)
-
 [node name="StarterScene" type="Node2D"]
 script = ExtResource("1_tsvwr")
 Sabre = ExtResource("2_f636d")
@@ -398,20 +394,6 @@ metadata/_edit_group_ = true
 
 [node name="Systems" parent="." instance=ExtResource("1_xuo0y")]
 position = Vector2(-150, -96)
-
-[node name="RigidBody2D" type="RigidBody2D" parent="."]
-position = Vector2(-31, -41)
-collision_layer = 2
-collision_mask = 2
-gravity_scale = 0.1
-lock_rotation = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
-shape = SubResource("RectangleShape2D_aqwdq")
-
-[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D"]
-scale = Vector2(0.08, 0.08)
-texture = ExtResource("3_y3u86")
 
 [node name="EquipmentChest" parent="." instance=ExtResource("8_hlwnf")]
 position = Vector2(-176, 0)
