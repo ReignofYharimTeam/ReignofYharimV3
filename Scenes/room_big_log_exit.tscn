@@ -1,0 +1,390 @@
+[gd_scene load_steps=9 format=4 uid="uid://dpdj7s26y41nq"]
+
+[ext_resource type="Texture2D" uid="uid://f1yasrkfv51h" path="res://Assets/Textures/TileTextures/DirtSheet.png" id="1_e56mm"]
+[ext_resource type="Texture2D" uid="uid://m25kikwdf53q" path="res://Assets/Textures/TileTextures/ExampleSheet.png" id="2_s78dw"]
+[ext_resource type="Texture2D" uid="uid://duhhuto3bdkkx" path="res://Assets/Textures/TileTextures/GrassSheet.png" id="3_1cu5d"]
+[ext_resource type="PackedScene" uid="uid://viuvwbama643" path="res://GameObjects/NPCs/GluttonBug.tscn" id="4_p4fdg"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2s07a"]
+texture = ExtResource("1_e56mm")
+margins = Vector2i(1, 1)
+separation = Vector2i(1, 1)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 8, -5, 8, 8, -8, 8)
+0:0/0/metadata/_better_terrain = {
+3: [1, 0],
+"type": 1
+}
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 8, -5, 8, 8, -8, 8)
+1:0/0/metadata/_better_terrain = {
+3: [1, 0],
+7: [1, 0],
+"type": 1
+}
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 8, -5, 8, 8, -8, 8)
+2:0/0/metadata/_better_terrain = {
+7: [1, 0],
+"type": 1
+}
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0/metadata/_better_terrain = {
+3: [1, 0],
+15: [1, 0],
+"type": 1
+}
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0/metadata/_better_terrain = {
+3: [1, 0],
+7: [1, 0],
+11: [1, 0],
+15: [1, 0],
+"type": 1
+}
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0/metadata/_better_terrain = {
+7: [1, 0],
+11: [0],
+"type": 1
+}
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0/metadata/_better_terrain = {
+15: [1, 0],
+"type": 1
+}
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0/metadata/_better_terrain = {
+11: [1, 0],
+15: [1, 0],
+"type": 1
+}
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0/metadata/_better_terrain = {
+11: [1, 0],
+"type": 1
+}
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:3/0/metadata/_better_terrain = {
+3: [1, 0],
+11: [1, 0],
+"type": 1
+}
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:3/0/metadata/_better_terrain = {
+3: [1, 0],
+7: [1, 0],
+15: [1, 0],
+"type": 1
+}
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:3/0/metadata/_better_terrain = {
+3: [1, 0],
+7: [1, 0],
+11: [1, 0],
+"type": 1
+}
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:4/0/metadata/_better_terrain = {
+7: [1, 0],
+15: [1, 0],
+"type": 1
+}
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:4/0/metadata/_better_terrain = {
+3: [1, 0],
+11: [1, 0],
+15: [1, 0],
+"type": 1
+}
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:4/0/metadata/_better_terrain = {
+7: [1, 0],
+11: [1, 0],
+15: [1, 0],
+"type": 1
+}
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 8, -5, 8, 8, -8, 8)
+1:5/0/metadata/_better_terrain = {
+"type": 1
+}
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lfnwf"]
+texture = ExtResource("2_s78dw")
+margins = Vector2i(1, 1)
+separation = Vector2i(1, 1)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 8, -5, 8, 8, -8, 8)
+0:0/0/metadata/_better_terrain = {
+3: [2],
+"type": 2
+}
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 8, -5, 8, 8, -8, 8)
+1:0/0/metadata/_better_terrain = {
+3: [2],
+7: [2],
+"type": 2
+}
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 8, -5, 8, 8, -8, 8)
+2:0/0/metadata/_better_terrain = {
+7: [2],
+"type": 2
+}
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0/metadata/_better_terrain = {
+3: [2],
+15: [2],
+"type": 2
+}
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0/metadata/_better_terrain = {
+3: [2],
+7: [2],
+11: [2],
+15: [2],
+"type": 2
+}
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0/metadata/_better_terrain = {
+7: [2],
+11: [2],
+"type": 2
+}
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0/metadata/_better_terrain = {
+15: [2],
+"type": 2
+}
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0/metadata/_better_terrain = {
+11: [2],
+15: [2],
+"type": 2
+}
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0/metadata/_better_terrain = {
+11: [2],
+"type": 2
+}
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:3/0/metadata/_better_terrain = {
+3: [2],
+11: [2],
+"type": 2
+}
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:3/0/metadata/_better_terrain = {
+3: [2],
+7: [2],
+15: [2],
+"type": 2
+}
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:3/0/metadata/_better_terrain = {
+3: [2],
+7: [2],
+11: [2],
+"type": 2
+}
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:4/0/metadata/_better_terrain = {
+7: [2],
+15: [2],
+"type": 2
+}
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:4/0/metadata/_better_terrain = {
+3: [2],
+11: [2],
+15: [2],
+"type": 2
+}
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:4/0/metadata/_better_terrain = {
+7: [2],
+11: [2],
+15: [2],
+"type": 2
+}
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 8, -5, 8, 8, -8, 8)
+1:5/0/metadata/_better_terrain = {
+"type": 2
+}
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_krgxx"]
+texture = ExtResource("3_1cu5d")
+margins = Vector2i(1, 1)
+separation = Vector2i(1, 1)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 8, -5, 8, 8, -8, 8)
+0:0/0/metadata/_better_terrain = {
+3: [0, 1],
+"type": 0
+}
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 8, -5, 8, 8, -8, 8)
+1:0/0/metadata/_better_terrain = {
+3: [0, 1],
+7: [0, 1],
+"type": 0
+}
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 8, -5, 8, 8, -8, 8)
+2:0/0/metadata/_better_terrain = {
+7: [0, 1],
+"type": 0
+}
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0/metadata/_better_terrain = {
+3: [0, 1],
+15: [0, 1],
+"type": 0
+}
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0/metadata/_better_terrain = {
+3: [0, 1],
+7: [0, 1],
+11: [0, 1],
+15: [0, 1],
+"type": 0
+}
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0/metadata/_better_terrain = {
+7: [0, 1],
+11: [0, 1],
+"type": 0
+}
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0/metadata/_better_terrain = {
+15: [0, 1],
+"type": 0
+}
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0/metadata/_better_terrain = {
+11: [0, 1],
+15: [0, 1],
+"type": 0
+}
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0/metadata/_better_terrain = {
+11: [0, 1],
+"type": 0
+}
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:3/0/metadata/_better_terrain = {
+3: [0, 1],
+11: [0, 1],
+"type": 0
+}
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:3/0/metadata/_better_terrain = {
+3: [0, 1],
+7: [0, 1],
+15: [0, 1],
+"type": 0
+}
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:3/0/metadata/_better_terrain = {
+3: [0, 1],
+7: [0, 1],
+11: [0, 1],
+"type": 0
+}
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:4/0/metadata/_better_terrain = {
+7: [0, 1],
+15: [0, 1],
+"type": 0
+}
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:4/0/metadata/_better_terrain = {
+3: [0, 1],
+11: [0, 1],
+15: [0, 1],
+"type": 0
+}
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:4/0/metadata/_better_terrain = {
+7: [0, 1],
+11: [0, 1],
+15: [0, 1],
+"type": 0
+}
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5, 8, -5, 8, 8, -8, 8)
+1:5/0/metadata/_better_terrain = {
+"type": 0
+}
+
+[sub_resource type="TileSet" id="TileSet_lnoh8"]
+physics_layer_0/collision_layer = 15
+physics_layer_0/collision_mask = 15
+sources/0 = SubResource("TileSetAtlasSource_2s07a")
+sources/1 = SubResource("TileSetAtlasSource_lfnwf")
+sources/2 = SubResource("TileSetAtlasSource_krgxx")
+metadata/_better_terrain = {
+"decoration": ["Decoration", Color(0.411765, 0.411765, 0.411765, 1), 3, [], {
+"path": "res://addons/better-terrain/icons/Decoration.svg"
+}],
+"terrains": [["Grass", Color(0.936676, 1, 0.189453, 1), 1, [], {
+"coord": Vector2i(1, 0),
+"source_id": 2
+}], ["Dirt", Color(0.647059, 0.286275, 0.0509804, 1), 1, [], {
+"coord": Vector2i(1, 0),
+"source_id": 0
+}], ["Example", Color(0.0161629, 0.342168, 0.435547, 1), 1, [], {
+"path": ""
+}]],
+"version": "0.2"
+}
+
+[node name="room_BigLogExit" type="Node2D"]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(95, 182)
+tile_map_data = PackedByteArray("AAD+//7/AgABAAEAAAD+//3/AAABAAAAAAD///3/AAABAAAAAAD///7/AgABAAEAAAAAAP7/AgABAAEAAAABAP7/AgABAAEAAAABAP3/AAABAAAAAAAAAP3/AAABAAAAAAACAP3/AAABAAAAAAACAP7/AgABAAEAAAADAP7/AgABAAEAAAADAP3/AAABAAAAAAAEAP3/AAABAAAAAAAEAP7/AgABAAEAAAAFAP7/AgABAAEAAAAFAP3/AgABAAAAAAAGAP7/AgABAAEAAAAHAP7/AgABAAEAAAAIAP7/AgABAAEAAAAHAP//AgABAAIAAAAGAP//AgABAAIAAAAIAP//AgABAAIAAAAFAP//AgABAAIAAAAEAP//AgABAAIAAAADAP//AgABAAIAAAACAP//AgABAAIAAAD/////AgABAAIAAAAAAP//AgABAAIAAAABAP//AgABAAIAAAD+////AgABAAIAAAD9//7/AgAAAAEAAAD9////AgAAAAIAAAD9//3/AAAAAAAAAAAJAP//AgABAAIAAAAJAP7/AgABAAEAAAAKAP7/AgABAAEAAAALAP7/AgABAAEAAAALAP//AgABAAIAAAAKAP//AgABAAIAAAANAP7/AAABAAEAAAANAP//AAABAAIAAAAOAP//AAABAAIAAAAOAP7/AAABAAEAAAAOAP3/AgABAAAAAAAPAP3/AgABAAAAAAAQAP3/AgABAAAAAAARAP3/AgACAAAAAAAQAP7/AAABAAEAAAAPAP7/AAABAAEAAAARAP7/AAACAAMAAAARAP//AAABAAIAAAAQAP//AAABAAIAAAAPAP//AAABAAIAAAAMAP7/AAABAAEAAAAMAP//AAABAAIAAAANAP3/AgABAAAAAAAGAP3/AgABAAAAAAAHAP3/AgABAAAAAAAIAP3/AgABAAAAAAAJAP3/AgABAAAAAAAKAP3/AgABAAAAAAALAP3/AgABAAAAAAAMAP3/AgABAAAAAAD9//z/AQAAAAIAAAD+//z/AQABAAIAAAD///z/AQABAAIAAAAAAPz/AQABAAIAAAABAPz/AQABAAIAAAACAPz/AQACAAIAAAACAPv/AQACAAAAAAABAPv/AQABAAAAAAAAAPv/AQABAAAAAAD///v/AQABAAAAAAD+//v/AQABAAAAAAD9//v/AQAAAAAAAAD9//j/AQAAAAIAAAD+//j/AQABAAIAAAD///j/AQABAAIAAAAAAPj/AQABAAIAAAABAPj/AQABAAIAAAACAPj/AQACAAIAAAACAPf/AQACAAAAAAABAPf/AQABAAAAAAAAAPf/AQABAAAAAAD///f/AQABAAAAAAD+//f/AQABAAAAAAD9//f/AQAAAAAAAAASAP7/AgABAAAAAAATAP7/AgACAAAAAAATAP//AAACAAIAAAASAP//AAABAAIAAAAXAP3/AgABAAAAAAAWAP3/AgAAAAAAAAAXAP7/AAABAAEAAAAWAP7/AAAAAAEAAAAWAP//AAAAAAIAAAAXAP//AAABAAIAAAAYAP7/AAABAAEAAAAYAP3/AgABAAAAAAAYAP//AAABAAIAAAAZAP//AAABAAIAAAAZAP7/AAABAAEAAAAZAP3/AgABAAAAAAAaAP7/AAABAAEAAAAaAP//AAABAAIAAAAbAP//AAABAAIAAAAbAP7/AAABAAEAAAAcAP7/AAACAAEAAAAcAP3/AgACAAAAAAAbAP3/AgABAAAAAAAaAP3/AgABAAAAAAAcAP//AAACAAIAAAAaAPr/AQABAAUAAAA=")
+tile_set = SubResource("TileSet_lnoh8")
+metadata/_edit_group_ = true
+
+[node name="GluttonBug" parent="." instance=ExtResource("4_p4fdg")]
+position = Vector2(284, 123)

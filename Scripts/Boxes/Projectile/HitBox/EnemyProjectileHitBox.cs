@@ -6,18 +6,18 @@ public partial class EnemyProjectileHitBox : Area2D
 {
 	public EnemyProjectile parentProj;
 
-    public override void _Ready()
-    {
-        parentProj = GetParent<EnemyProjectile>();
-    }
+	public override void _Ready()
+	{
+		parentProj = GetParent<EnemyProjectile>();
+	}
 
-    public override void _PhysicsProcess(double delta)
-    {
-        Array<Node2D> collisions = GetOverlappingBodies();
+	public override void _PhysicsProcess(double delta)
+	{
+		Array<Node2D> collisions = GetOverlappingBodies();
 
-        foreach (var collided in collisions)
-        {
-            // TODO: Collision detection for destroying projectile
-        }
-    }
+		foreach (var collided in collisions)
+		{
+			// TODO: Collision detection for destroying projectile
+		}
+	}
 }
