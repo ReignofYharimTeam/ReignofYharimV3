@@ -4,38 +4,38 @@ using System;
 
 public partial class PlayerHitBox : Area2D
 {
-    [Export] float knockBackX;
-    [Export] float knockBackY;
-    [Export] float knockBackYJump;
+	[Export] float knockBackX;
+	[Export] float knockBackY;
+	[Export] float knockBackYJump;
 
-    public override void _PhysicsProcess(double delta)
-    {
-        Array<Area2D> collisions = GetOverlappingAreas();
+	public override void _PhysicsProcess(double delta)
+	{
+		Array<Area2D> collisions = GetOverlappingAreas();
 
-        foreach (var collided in collisions)
-        {
-            EnemyProjectileHurtBox? ProjHurtBox = collided.GetNodeOrNull<EnemyProjectileHurtBox>(".");
+		foreach (var collided in collisions)
+		{
+			EnemyProjectileHurtBox? ProjHurtBox = collided.GetNodeOrNull<EnemyProjectileHurtBox>(".");
 
-            if (ProjHurtBox != null)
-            {
-                if (ProjHurtBox.parentProj.IsInsideTree())
-                {
-                    ProjHurtBox.parentProj.ParentNPC.DamagePlayer(ProjHurtBox.parentProj.KnockbackX, ProjHurtBox.parentProj.KnockbackY, ProjHurtBox.parentProj.KnockbackYJump,
-                        ProjHurtBox.parentProj.damage, false);
+			if (ProjHurtBox != null)
+			{
+				if (ProjHurtBox.parentProj.IsInsideTree())
+				{
+					ProjHurtBox.parentProj.ParentNPC.DamagePlayer(ProjHurtBox.parentProj.KnockbackX, ProjHurtBox.parentProj.KnockbackY, ProjHurtBox.parentProj.KnockbackYJump,
+						ProjHurtBox.parentProj.damage, false);
 
-                    ProjHurtBox.parentProj.OnPlayerHit();
+					ProjHurtBox.parentProj.OnPlayerHit();
 
-                    ProjHurtBox.QueueFree();
-                }
-            }
+					ProjHurtBox.QueueFree();
+				}
+			}
 
-            NPCHurtBox? NpcHurtBox = collided.GetNodeOrNull<NPCHurtBox>(".");
+			NPCHurtBox? NpcHurtBox = collided.GetNodeOrNull<NPCHurtBox>(".");
 
-            if (NpcHurtBox != null)
-            {
-                if (NpcHurtBox.IsInsideTree())
-                    NpcHurtBox.ParentNPC.DamagePlayer(knockBackX, knockBackY, knockBackYJump, NpcHurtBox.ParentNPC.ContactDamage, true);
-            }
-        }
-    }
+			if (NpcHurtBox != null)
+			{
+				if (NpcHurtBox.IsInsideTree())
+					NpcHurtBox.ParentNPC.DamagePlayer(knockBackX, knockBackY, knockBackYJump, NpcHurtBox.ParentNPC.ContactDamage, true);
+			}
+		}
+	}
 }
