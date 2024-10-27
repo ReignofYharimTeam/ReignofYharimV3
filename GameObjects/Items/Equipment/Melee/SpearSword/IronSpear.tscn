@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://coq5lkkuenbmm"]
+
+[ext_resource type="PackedScene" uid="uid://dt65fkmsq4s6d" path="res://GameObjects/Items/Equipment/Melee/Bases/SpearSwordBase.tscn" id="1_0xxda"]
+[ext_resource type="Texture2D" uid="uid://birmjr80muypu" path="res://Assets/Textures/ItemTextures/WeaponTextures/SpearTextures/IronSpear.png" id="2_awwds"]
+[ext_resource type="PackedScene" uid="uid://cynahtgi4kkbu" path="res://GameObjects/Boxes/Hitboxes/HurtBoxes/MeleeItemHurtBox.tscn" id="3_pprwc"]
+
+[node name="SpearSwordBase" node_paths=PackedStringArray("hurtBox") instance=ExtResource("1_0xxda")]
+scale = Vector2(0.998919, 0.998919)
+hurtBox = [NodePath("MeleeItemHurtBox")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="1"]
+position = Vector2(10.0584, -1.14441e-05)
+rotation = 0.785398
+texture = ExtResource("2_awwds")
+
+[node name="MeleeItemHurtBox" parent="." index="2" instance=ExtResource("3_pprwc")]
+position = Vector2(10.0558, 0)
+scale = Vector2(7.13303, 1.48209)

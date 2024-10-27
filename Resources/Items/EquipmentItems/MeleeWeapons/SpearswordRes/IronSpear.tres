@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=4 format=3 uid="uid://dtdii6qyugab7"]
+
+[ext_resource type="PackedScene" uid="uid://bprjogo1qyj8s" path="res://GameObjects/Items/Equipment/Melee/SpearSword/QuartzSpear.tscn" id="1_s74bb"]
+[ext_resource type="Texture2D" uid="uid://d6aagemeg57c" path="res://Assets/Textures/ItemTextures/WeaponTextures/SpearTextures/Quartz_Spear.png" id="2_rel68"]
+[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/SpearswordBase.cs" id="3_65lhs"]
+
+[resource]
+script = ExtResource("3_65lhs")
+ParryMultiplier = 5.0
+Handle = ExtResource("1_s74bb")
+Damage = 12.0
+HasAltInteraction = true
+HoldToUse = false
+equipmentType = 0
+ItemName = "Iron Spear"
+ItemDescription = "Reinforced with iron, this spear uses a polished and sharp quartz crystal at it's tip."
+ItemSlotTexture = ExtResource("2_rel68")
