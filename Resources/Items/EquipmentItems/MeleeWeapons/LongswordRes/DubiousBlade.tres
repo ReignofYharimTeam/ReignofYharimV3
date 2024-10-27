@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=4 format=3 uid="uid://d0ag3wdrerpuj"]
 
-[ext_resource type="PackedScene" uid="uid://d1jdyq14b3dh1" path="res://GameObjects/Items/Equipment/Melee/LongSword/DubiousBlade.tscn" id="1_77udo"]
+[ext_resource type="PackedScene" uid="uid://klb4f07hsqmx" path="res://GameObjects/Items/Equipment/Melee/LongSword/DubiousBlade.tscn" id="1_qoo4p"]
 [ext_resource type="Texture2D" uid="uid://dekuxqroxt7te" path="res://Assets/Textures/ItemTextures/WeaponTextures/LongSwordTextures/DubiousBlade.png" id="2_wfwd8"]
 [ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/LongswordBase.cs" id="3_ylu0w"]
 
@@ -8,11 +8,11 @@
 script = ExtResource("3_ylu0w")
 StunXKB = 0.0
 StunYKB = 0.0
-Handle = ExtResource("1_77udo")
+Handle = ExtResource("1_qoo4p")
 Damage = 7.0
 HasAltInteraction = true
 HoldToUse = true
 equipmentType = 0
-ItemName = "DUBIOUS BLADE"
+ItemName = "Dubious Blade"
 ItemDescription = "Worn and brittle, this weapon has seen better days."
 ItemSlotTexture = ExtResource("2_wfwd8")

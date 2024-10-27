@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=4 format=3 uid="uid://btgfi2jgbku7w"]
 
-[ext_resource type="PackedScene" uid="uid://d1jdyq14b3dh1" path="res://GameObjects/Items/Equipment/Melee/LongSword/DubiousBlade.tscn" id="1_3kx0b"]
+[ext_resource type="PackedScene" uid="uid://ca7t2yg0tlah3" path="res://GameObjects/Items/Equipment/Melee/LongSword/IronLongsword.tscn" id="1_p1axf"]
 [ext_resource type="Texture2D" uid="uid://bvbml4ls3gmio" path="res://Assets/Textures/ItemTextures/WeaponTextures/LongSwordTextures/IronSword.png" id="2_1who0"]
 [ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/LongswordBase.cs" id="3_slmp3"]
 
@@ -8,7 +8,7 @@
 script = ExtResource("3_slmp3")
 StunXKB = 0.0
 StunYKB = 0.0
-Handle = ExtResource("1_3kx0b")
+Handle = ExtResource("1_p1axf")
 Damage = 11.0
 HasAltInteraction = true
 HoldToUse = true

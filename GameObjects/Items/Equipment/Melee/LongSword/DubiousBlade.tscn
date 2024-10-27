@@ -1,11 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://d1jdyq14b3dh1"]
+[gd_scene load_steps=4 format=3 uid="uid://klb4f07hsqmx"]
 
 [ext_resource type="PackedScene" uid="uid://bjrlp1lpepdx2" path="res://GameObjects/Items/Equipment/Melee/Bases/LongSwordBase.tscn" id="1_73ky4"]
 [ext_resource type="Texture2D" uid="uid://dekuxqroxt7te" path="res://Assets/Textures/ItemTextures/WeaponTextures/LongSwordTextures/DubiousBlade.png" id="2_p8le0"]
 [ext_resource type="PackedScene" uid="uid://cynahtgi4kkbu" path="res://GameObjects/Boxes/Hitboxes/HurtBoxes/MeleeItemHurtBox.tscn" id="3_7kls0"]
 
 [node name="LongSwordBase" node_paths=PackedStringArray("hurtBox") instance=ExtResource("1_73ky4")]
-scale = Vector2(0.995588, 0.995588)
+scale = Vector2(0.998081, 0.998081)
 hurtBox = [NodePath("MeleeItemHurtBox")]
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="1"]

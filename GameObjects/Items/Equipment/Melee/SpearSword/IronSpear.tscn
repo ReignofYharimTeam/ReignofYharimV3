@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cynahtgi4kkbu" path="res://GameObjects/Boxes/Hitboxes/HurtBoxes/MeleeItemHurtBox.tscn" id="3_pprwc"]
 
 [node name="SpearSwordBase" node_paths=PackedStringArray("hurtBox") instance=ExtResource("1_0xxda")]
-scale = Vector2(0.998919, 0.998919)
+scale = Vector2(0.997567, 0.997567)
 hurtBox = [NodePath("MeleeItemHurtBox")]
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="1"]
@@ -15,4 +15,4 @@ texture = ExtResource("2_awwds")
 
 [node name="MeleeItemHurtBox" parent="." index="2" instance=ExtResource("3_pprwc")]
 position = Vector2(10.0558, 0)
-scale = Vector2(7.13303, 1.48209)
+scale = Vector2(5.35588, 1.60259)

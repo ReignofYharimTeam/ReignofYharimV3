@@ -1,18 +1,18 @@
-[gd_scene load_steps=4 format=3 uid="uid://bartq0hejweo0"]
+[gd_scene load_steps=4 format=3 uid="uid://ca7t2yg0tlah3"]
 
 [ext_resource type="PackedScene" uid="uid://bjrlp1lpepdx2" path="res://GameObjects/Items/Equipment/Melee/Bases/LongSwordBase.tscn" id="1_umib8"]
 [ext_resource type="Texture2D" uid="uid://bvbml4ls3gmio" path="res://Assets/Textures/ItemTextures/WeaponTextures/LongSwordTextures/IronSword.png" id="2_wbumw"]
 [ext_resource type="PackedScene" uid="uid://cynahtgi4kkbu" path="res://GameObjects/Boxes/Hitboxes/HurtBoxes/MeleeItemHurtBox.tscn" id="3_7eeel"]
 
 [node name="LongSwordBase" node_paths=PackedStringArray("hurtBox") instance=ExtResource("1_umib8")]
-scale = Vector2(0.996138, 0.996138)
+scale = Vector2(0.997107, 0.997107)
 hurtBox = [NodePath("MeleeItemHurtBox")]
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="1"]
-position = Vector2(9.03615, -4.76837e-07)
-rotation = 0.775434
+position = Vector2(14, 0)
+rotation = 0.785398
 texture = ExtResource("2_wbumw")
 
 [node name="MeleeItemHurtBox" parent="." index="2" instance=ExtResource("3_7eeel")]
-position = Vector2(8.03043, 0)
-scale = Vector2(3.62154, 1.44097)
+position = Vector2(16, 0)
+scale = Vector2(4, 1.5)
