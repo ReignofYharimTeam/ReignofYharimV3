@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://Scenes/StarterScene.cs" id="1_tsvwr"]
 [ext_resource type="Texture2D" uid="uid://m25kikwdf53q" path="res://Assets/Textures/TileTextures/ExampleSheet.png" id="2_b0hgj"]
-[ext_resource type="Resource" uid="uid://bhhrmy72w6ade" path="res://Resources/Items/EquipmentItems/MeleeWeapons/LongswordRes/WulfrumSabre.tres" id="2_f636d"]
+[ext_resource type="Resource" uid="uid://d0ag3wdrerpuj" path="res://Resources/Items/EquipmentItems/MeleeWeapons/LongswordRes/DubiousBlade.tres" id="2_vpnsw"]
 [ext_resource type="Texture2D" uid="uid://duhhuto3bdkkx" path="res://Assets/Textures/TileTextures/GrassSheet.png" id="3_3dayq"]
 [ext_resource type="Resource" uid="uid://dyq8e40s7sokh" path="res://Resources/Items/EquipmentItems/MeleeWeapons/GreatswordRes/RustedGreatsword.tres" id="3_tc04t"]
 [ext_resource type="Texture2D" uid="uid://f1yasrkfv51h" path="res://Assets/Textures/TileTextures/DirtSheet.png" id="4_j77xl"]
@@ -387,7 +387,7 @@ metadata/_better_terrain = {
 
 [node name="StarterScene" type="Node2D"]
 script = ExtResource("1_tsvwr")
-Sabre = ExtResource("2_f636d")
+Sabre = ExtResource("2_vpnsw")
 RustedGreatSword = ExtResource("3_tc04t")
 QuartzSpear = ExtResource("4_kyv4u")
 
