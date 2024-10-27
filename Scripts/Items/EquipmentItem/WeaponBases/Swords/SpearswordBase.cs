@@ -36,9 +36,9 @@ public partial class SpearswordBase : MeleeItemBase
         }
     }
 
-    public override void ToggleStateSwitchable()
+    public override void ToggleStateSwitchable(bool value)
     {
-        base.ToggleStateSwitchable();
+        base.ToggleStateSwitchable(value);
 
         if (parried && stateSwitchable)
         {
@@ -49,7 +49,7 @@ public partial class SpearswordBase : MeleeItemBase
         TargetDegree = 0;
     }
 
-    public override void ToggleAttacking()
+    public override void ToggleAttacking(bool value)
     {
         if (ParryAttempt)
         {
@@ -57,7 +57,7 @@ public partial class SpearswordBase : MeleeItemBase
             ParryAttempt = false;
             MeleeHandle.Tree.Set(SPEARSWORD_PARRY, ParryAttempt);
         }
-        else base.ToggleAttacking();
+        else base.ToggleAttacking(value);
 
         if (Attacking)
         {

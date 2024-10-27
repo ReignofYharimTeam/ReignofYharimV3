@@ -37,7 +37,7 @@ _data = {
 }
 
 [node name="SpearSwordBase" type="Node2D" node_paths=PackedStringArray("hurtBox", "Tree")]
-scale = Vector2(0.997435, 0.997435)
+scale = Vector2(0.990565, 0.990565)
 script = ExtResource("1_3horm")
 hurtBox = []
 Tree = NodePath("AnimationTree")

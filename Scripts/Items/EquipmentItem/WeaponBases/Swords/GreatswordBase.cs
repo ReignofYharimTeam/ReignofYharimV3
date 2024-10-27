@@ -36,11 +36,11 @@ public partial class GreatswordBase : MeleeItemBase
         }
     }
 
-    public override void ToggleAttacking()
+    public override void ToggleAttacking(bool value)
     {
-        base.ToggleAttacking();
+        base.ToggleAttacking(value);
 
-        if (parrying && !Attacking)
+        if (parrying)
         {
             parrying = false;
             MeleeHandle.Tree.Set(GREATSWORD_PARRYSUCCESS, parrying);
@@ -49,9 +49,9 @@ public partial class GreatswordBase : MeleeItemBase
         }
     }
 
-    public override void ToggleStateSwitchable()
+    public override void ToggleStateSwitchable(bool value)
     {
-        base.ToggleStateSwitchable();
+        base.ToggleStateSwitchable(value);
         
         if (parryAttempting)
         {

@@ -27,17 +27,17 @@ public abstract partial class MeleeItemBase : WeaponBase
         }
     }
 
-    public virtual void ToggleAttacking()
+    public virtual void ToggleAttacking(bool value)
     {
-        Attacking = !Attacking;
+        Attacking = value;
     }
-    public virtual void ToggleItemSwapping()
+    public virtual void ToggleItemSwapping(bool value)
     {
-        GameManager.CanSwapItem = !GameManager.CanSwapItem;
+        GameManager.CanSwapItem = value;
     }
-    public virtual void ToggleStateSwitchable()
+    public virtual void ToggleStateSwitchable(bool value)
     {
-        stateSwitchable = !stateSwitchable;
+        stateSwitchable = value;
     }
 
     public override void onEquip()
