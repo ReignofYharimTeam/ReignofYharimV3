@@ -25,6 +25,7 @@ public partial class GameManager : Node2D
 	public static LastInput lastInput = LastInput.KBM;
 	
 	public static GameManager manager;
+	public static Node CurrentScene;
 
 	public static PlayerScript playerScript;
 	public static CameraController cameraController;

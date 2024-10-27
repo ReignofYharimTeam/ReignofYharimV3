@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvjle7ylyxpak"]
+
+[ext_resource type="Script" path="res://Scripts/WorldInteractables/SceneTranslator/SceneTranslator.cs" id="1_e40mi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_etq38"]
+size = Vector2(10, 10)
+
+[node name="SceneTranslator" type="Area2D"]
+collision_layer = 1024
+collision_mask = 1024
+script = ExtResource("1_e40mi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_etq38")
