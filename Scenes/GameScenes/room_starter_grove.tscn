@@ -1,10 +1,8 @@
-[gd_scene load_steps=10 format=4 uid="uid://k367qj3r4reb"]
+[gd_scene load_steps=8 format=4 uid="uid://k367qj3r4reb"]
 
 [ext_resource type="Texture2D" uid="uid://f1yasrkfv51h" path="res://Assets/Textures/TileTextures/DirtSheet.png" id="1_2575m"]
 [ext_resource type="Texture2D" uid="uid://m25kikwdf53q" path="res://Assets/Textures/TileTextures/ExampleSheet.png" id="2_6mgtk"]
 [ext_resource type="Texture2D" uid="uid://duhhuto3bdkkx" path="res://Assets/Textures/TileTextures/GrassSheet.png" id="3_3xkel"]
-[ext_resource type="PackedScene" uid="uid://cvjle7ylyxpak" path="res://Scenes/scene_translator.tscn" id="4_oiju3"]
-[ext_resource type="PackedScene" uid="uid://vw6pvmd58t6u" path="res://Scenes/GameScenes/room_drone_give_weapon.tscn" id="5_uvtbp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ugt7q"]
 texture = ExtResource("1_2575m")
@@ -380,7 +378,6 @@ metadata/_better_terrain = {
 }
 
 [node name="room_StarterGrove" type="Node2D"]
-position = Vector2(24, 9)
 metadata/_edit_vertical_guides_ = [4751.0]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
@@ -392,8 +389,3 @@ metadata/_edit_group_ = true
 visible = false
 position = Vector2(-181, -137)
 color = Color(0.197937, 0.197937, 0.197937, 1)
-
-[node name="SceneTranslator" parent="." instance=ExtResource("4_oiju3")]
-position = Vector2(160, 29)
-scale = Vector2(0.725221, 146.984)
-SceneTransitioningTo = ExtResource("5_uvtbp")
