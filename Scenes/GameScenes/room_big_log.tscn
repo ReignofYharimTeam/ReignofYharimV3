@@ -1,12 +1,9 @@
-[gd_scene load_steps=12 format=4 uid="uid://dw32rykmx5s51"]
+[gd_scene load_steps=9 format=4 uid="uid://dw32rykmx5s51"]
 
 [ext_resource type="Texture2D" uid="uid://f1yasrkfv51h" path="res://Assets/Textures/TileTextures/DirtSheet.png" id="1_6tlg3"]
 [ext_resource type="Texture2D" uid="uid://m25kikwdf53q" path="res://Assets/Textures/TileTextures/ExampleSheet.png" id="2_nuktq"]
 [ext_resource type="Texture2D" uid="uid://duhhuto3bdkkx" path="res://Assets/Textures/TileTextures/GrassSheet.png" id="3_382xf"]
 [ext_resource type="PackedScene" uid="uid://viuvwbama643" path="res://GameObjects/NPCs/GluttonBug.tscn" id="4_otu40"]
-[ext_resource type="PackedScene" uid="uid://cvjle7ylyxpak" path="res://Scenes/scene_translator.tscn" id="5_uxna6"]
-[ext_resource type="PackedScene" uid="uid://deobrr6pjo5ga" path="res://Scenes/GameScenes/room_big_log_entrance.tscn" id="6_xy6vk"]
-[ext_resource type="PackedScene" uid="uid://dpdj7s26y41nq" path="res://Scenes/GameScenes/room_big_log_exit.tscn" id="7_tnx57"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wfs4j"]
 texture = ExtResource("1_6tlg3")
@@ -395,13 +392,3 @@ position = Vector2(2725, -124)
 
 [node name="GluttonBug2" parent="." instance=ExtResource("4_otu40")]
 position = Vector2(2840, -124)
-
-[node name="SceneTranslator" parent="." instance=ExtResource("5_uxna6")]
-position = Vector2(811, 63)
-scale = Vector2(1, 3.92)
-SceneTransitioningTo = ExtResource("6_xy6vk")
-
-[node name="SceneTranslator2" parent="." instance=ExtResource("5_uxna6")]
-position = Vector2(1374, 58)
-scale = Vector2(-1.20281, 3.83584)
-SceneTransitioningTo = ExtResource("7_tnx57")

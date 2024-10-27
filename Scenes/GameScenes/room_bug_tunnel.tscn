@@ -1,13 +1,10 @@
-[gd_scene load_steps=14 format=4 uid="uid://cc2grnou0k7kq"]
+[gd_scene load_steps=11 format=4 uid="uid://cc2grnou0k7kq"]
 
 [ext_resource type="Texture2D" uid="uid://f1yasrkfv51h" path="res://Assets/Textures/TileTextures/DirtSheet.png" id="1_ohjkk"]
 [ext_resource type="Texture2D" uid="uid://m25kikwdf53q" path="res://Assets/Textures/TileTextures/ExampleSheet.png" id="2_g6ov3"]
 [ext_resource type="Texture2D" uid="uid://duhhuto3bdkkx" path="res://Assets/Textures/TileTextures/GrassSheet.png" id="3_xjkom"]
 [ext_resource type="Texture2D" uid="uid://piwl2k1dqam4" path="res://icon.svg" id="4_qh1e5"]
-[ext_resource type="PackedScene" uid="uid://cvjle7ylyxpak" path="res://Scenes/scene_translator.tscn" id="6_rupxw"]
 [ext_resource type="PackedScene" uid="uid://viuvwbama643" path="res://GameObjects/NPCs/GluttonBug.tscn" id="6_u02b4"]
-[ext_resource type="PackedScene" uid="uid://cqwv6xa43jim1" path="res://Scenes/GameScenes/room_burrow_platforms_money.tscn" id="7_xobma"]
-[ext_resource type="PackedScene" uid="uid://d3b3ngrcfnmrn" path="res://Scenes/GameScenes/room_bug_tunnel_entrance.tscn" id="8_c0ium"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_58riy"]
 texture = ExtResource("1_ohjkk")
@@ -422,13 +419,3 @@ position = Vector2(1695, 84)
 
 [node name="GluttonBug4" parent="." instance=ExtResource("6_u02b4")]
 position = Vector2(2069, 102)
-
-[node name="SceneTranslator" parent="." instance=ExtResource("6_rupxw")]
-position = Vector2(2138, 88)
-scale = Vector2(1, 5.72)
-SceneTransitioningTo = ExtResource("7_xobma")
-
-[node name="SceneTranslator2" parent="." instance=ExtResource("6_rupxw")]
-position = Vector2(1176, 85)
-scale = Vector2(1, 5.8)
-SceneTransitioningTo = ExtResource("8_c0ium")

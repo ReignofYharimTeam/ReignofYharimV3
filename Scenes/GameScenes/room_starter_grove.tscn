@@ -1,10 +1,8 @@
-[gd_scene load_steps=10 format=4 uid="uid://k367qj3r4reb"]
+[gd_scene load_steps=8 format=4 uid="uid://k367qj3r4reb"]
 
 [ext_resource type="Texture2D" uid="uid://f1yasrkfv51h" path="res://Assets/Textures/TileTextures/DirtSheet.png" id="1_2575m"]
 [ext_resource type="Texture2D" uid="uid://m25kikwdf53q" path="res://Assets/Textures/TileTextures/ExampleSheet.png" id="2_6mgtk"]
 [ext_resource type="Texture2D" uid="uid://duhhuto3bdkkx" path="res://Assets/Textures/TileTextures/GrassSheet.png" id="3_3xkel"]
-[ext_resource type="PackedScene" uid="uid://cvjle7ylyxpak" path="res://Scenes/scene_translator.tscn" id="4_mih8b"]
-[ext_resource type="PackedScene" uid="uid://d3b3ngrcfnmrn" path="res://Scenes/GameScenes/room_bug_tunnel_entrance.tscn" id="5_xvutb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ugt7q"]
 texture = ExtResource("1_2575m")
@@ -391,8 +389,3 @@ metadata/_edit_group_ = true
 visible = false
 position = Vector2(-181, -137)
 color = Color(0.197937, 0.197937, 0.197937, 1)
-
-[node name="SceneTranslator" parent="." instance=ExtResource("4_mih8b")]
-position = Vector2(161, -58)
-scale = Vector2(1.08, 66.6552)
-SceneTransitioningTo = ExtResource("5_xvutb")

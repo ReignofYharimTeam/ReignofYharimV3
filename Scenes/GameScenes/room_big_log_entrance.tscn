@@ -1,10 +1,8 @@
-[gd_scene load_steps=10 format=4 uid="uid://deobrr6pjo5ga"]
+[gd_scene load_steps=8 format=4 uid="uid://deobrr6pjo5ga"]
 
 [ext_resource type="Texture2D" uid="uid://f1yasrkfv51h" path="res://Assets/Textures/TileTextures/DirtSheet.png" id="1_htyor"]
 [ext_resource type="Texture2D" uid="uid://m25kikwdf53q" path="res://Assets/Textures/TileTextures/ExampleSheet.png" id="2_psw5n"]
 [ext_resource type="Texture2D" uid="uid://duhhuto3bdkkx" path="res://Assets/Textures/TileTextures/GrassSheet.png" id="3_bf0p4"]
-[ext_resource type="PackedScene" uid="uid://cvjle7ylyxpak" path="res://Scenes/scene_translator.tscn" id="4_ir1um"]
-[ext_resource type="PackedScene" uid="uid://dw32rykmx5s51" path="res://Scenes/GameScenes/room_big_log.tscn" id="5_qw2kq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8xaft"]
 texture = ExtResource("1_htyor")
@@ -386,12 +384,3 @@ position = Vector2(-37, 8)
 tile_map_data = PackedByteArray("AAD+//7/AgABAAEAAAD+//3/AgABAAAAAAD///3/AgABAAAAAAD///7/AgABAAEAAAAAAP7/AgABAAEAAAABAP7/AgABAAEAAAABAP3/AgABAAAAAAAAAP3/AgABAAAAAAACAP3/AgABAAAAAAACAP7/AgABAAEAAAADAP7/AgABAAEAAAADAP3/AgABAAAAAAAEAP3/AgABAAAAAAAEAP7/AgABAAEAAAAFAP7/AgACAAMAAAAFAP3/AgACAAAAAAAGAP7/AgABAAAAAAAHAP7/AgABAAAAAAAIAP7/AgABAAAAAAAHAP//AgABAAIAAAAGAP//AgABAAIAAAAIAP//AgABAAIAAAAFAP//AgABAAIAAAAEAP//AgABAAIAAAADAP//AgABAAIAAAACAP//AgABAAIAAAD/////AgABAAIAAAAAAP//AgABAAIAAAABAP//AgABAAIAAAD+////AgABAAIAAAD9//7/AgAAAAEAAAD9////AgAAAAIAAAD9//3/AgAAAAAAAAAJAP//AgABAAIAAAAJAP7/AgABAAAAAAAKAP7/AgABAAAAAAALAP7/AgABAAAAAAALAP//AgABAAIAAAAKAP//AgABAAIAAAANAP7/AAABAAAAAAANAP//AAABAAIAAAAOAP//AAABAAIAAAAOAP7/AAABAAAAAAAOAP3/AQABAAIAAAAPAP3/AQABAAIAAAAQAP3/AQABAAIAAAARAP3/AQACAAIAAAAOAPz/AQABAAAAAAAPAPz/AQABAAAAAAAQAPz/AQABAAAAAAAOAPj/AQABAAAAAAAPAPj/AQABAAAAAAAQAPj/AQABAAAAAAARAPj/AQACAAAAAAARAPz/AQACAAAAAAAQAP7/AAABAAAAAAAPAP7/AAABAAAAAAARAP7/AAACAAAAAAARAP//AAACAAIAAAAQAP//AAABAAIAAAAPAP//AAABAAIAAAAMAP7/AAABAAAAAAAMAP//AAABAAIAAAANAPj/AQAAAAAAAAANAPz/AQAAAAAAAAANAP3/AQAAAAIAAAAOAPn/AQABAAIAAAANAPn/AQAAAAIAAAAPAPn/AQABAAIAAAAQAPn/AQABAAIAAAARAPn/AQACAAIAAAADAPr/AQABAAUAAAA=")
 tile_set = SubResource("TileSet_7qv4k")
 metadata/_edit_group_ = true
-
-[node name="SceneTranslator" parent="." instance=ExtResource("4_ir1um")]
-position = Vector2(-78, -181)
-scale = Vector2(1, 28.32)
-
-[node name="SceneTranslator2" parent="." instance=ExtResource("4_ir1um")]
-position = Vector2(244, -75)
-scale = Vector2(1, 3.64)
-SceneTransitioningTo = ExtResource("5_qw2kq")
