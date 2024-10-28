@@ -1,0 +1,34 @@
+using Godot;
+using Godot.Collections;
+using System;
+
+public partial class BreakableCrate : Area2D
+{
+	[Export] Sprite2D CrateTexture;
+	[Export] GpuParticles2D DestroyedParticles;
+	[Export] ItemBase Item;
+    [Export] int MaxDrop;
+
+    bool broken = false;
+
+	public override void _Process(double delta)
+	{
+        foreach (var area in GetOverlappingAreas())
+        {
+			MeleeItemHurtBox box = area.GetNodeOrNull<MeleeItemHurtBox>(".");
+            if (box != null && GameManager.MeleeItemEquipped.Attacking && !broken)
+			{
+				broken = true;
+				GameManager.AddItemToInventory(ItemStack.SpawnItemStack(Item, (uint) Mathf.RoundToInt(Helpers.GetRandomNumberBetween(1, MaxDrop))));
+
+				CrateTexture.Visible = false;
+				DestroyedParticles.Emitting = true;
+			}
+        }
+    }
+
+	private void onFinishEmitting()
+	{
+		QueueFree();
+	}
+}
