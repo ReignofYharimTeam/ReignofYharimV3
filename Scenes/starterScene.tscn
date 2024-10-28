@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://duoqal8o2utob"]
+[gd_scene load_steps=18 format=4 uid="uid://duoqal8o2utob"]
 
 [ext_resource type="Script" path="res://Scenes/StarterScene.cs" id="1_tsvwr"]
 [ext_resource type="Texture2D" uid="uid://m25kikwdf53q" path="res://Assets/Textures/TileTextures/ExampleSheet.png" id="2_b0hgj"]
@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://viuvwbama643" path="res://GameObjects/NPCs/GluttonBug.tscn" id="9_tx5gi"]
 [ext_resource type="PackedScene" uid="uid://cvjle7ylyxpak" path="res://Scenes/scene_translator.tscn" id="11_oqyge"]
 [ext_resource type="PackedScene" uid="uid://k367qj3r4reb" path="res://Scenes/GameScenes/room_starter_grove.tscn" id="12_8van7"]
+[ext_resource type="PackedScene" uid="uid://cer4266bagjsy" path="res://GameObjects/WorldInteractables/WoodCrate.tscn" id="12_ywemm"]
+[ext_resource type="Resource" uid="uid://bvl7b33o2efiw" path="res://Resources/Items/InventoryItems/Materials/WulfrumChip.tres" id="13_x6prx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gulll"]
 texture = ExtResource("4_j77xl")
@@ -411,3 +413,8 @@ color = Color(0.197937, 0.197937, 0.197937, 1)
 position = Vector2(144, -8)
 scale = Vector2(2, 5)
 SceneTransitioningTo = ExtResource("12_8van7")
+
+[node name="Area2D" parent="." instance=ExtResource("12_ywemm")]
+position = Vector2(80, 8)
+Item = ExtResource("13_x6prx")
+MaxDrop = 4

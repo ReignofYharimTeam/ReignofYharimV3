@@ -19,7 +19,6 @@ public partial class GameManager : Node2D
 	[Export] public Texture2D MeleeSelectedSlot;
 	[Export] public Texture2D RangeSelectedSlot;
 	[Export] public Texture2D MagicSelectedSlot;
-	[Export] public PackedScene EmptyWorldItemStack;
 	[Export] public Buff SpearParryBuff;
 
 	public static LastInput lastInput = LastInput.KBM;
@@ -71,7 +70,7 @@ public partial class GameManager : Node2D
 		return new Vector2(currentVel.X, Mathf.MoveToward(currentVel.Y, slamVel, GravityVector.Y * deltaTime * slamCoefficient));
 	}
 
-	public static void PickUpItemOffGround(ItemStack item)
+	public static void AddItemToInventory(ItemStack item)
 	{
 		bool found = false;
 

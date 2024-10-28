@@ -6,20 +6,16 @@ public partial class ItemStack
     public ItemBase Item = null;
     public int Num = 0;
 
-    public static ItemStack SpawnItemStackInWorld(ItemBase item, Vector2 positionInWorld, uint stackNum = 1)
+    public static ItemStack SpawnItemStack(ItemBase item, uint stackNum = 1)
     {
         if (stackNum > 0)
         {
-            WorldItemStack GeneratedStack = GameManager.manager.EmptyWorldItemStack.Instantiate<WorldItemStack>();
+            ItemStack Item = new ItemStack();
 
-            GeneratedStack.Item = new ItemStack();
+            Item.Item = item;
+            Item.Num = (int)stackNum;
 
-            GeneratedStack.Item.Item = item;
-            GeneratedStack.Item.Num = (int)stackNum;
-            GeneratedStack.GlobalPosition = positionInWorld;
-            GameManager.CurrentScene.AddChild(GeneratedStack);
-
-            return GeneratedStack.Item;
+            return Item;
         }
         else
         {
