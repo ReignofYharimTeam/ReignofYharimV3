@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://du7w2ysm6fpiy"]
+[gd_scene load_steps=11 format=3 uid="uid://du7w2ysm6fpiy"]
 
 [ext_resource type="Script" path="res://Scripts/GameManager.cs" id="1_fcbhq"]
 [ext_resource type="PackedScene" uid="uid://tc0eouch7sy8" path="res://GameObjects/Player/Player.tscn" id="2_pdsoj"]
@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://bi7slo6t8gnue" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryTopMagicSelected.png" id="5_3mlv6"]
 [ext_resource type="Resource" uid="uid://ds0s3cs4g531u" path="res://Resources/Buffs/SpearParry.tres" id="6_a4mdl"]
 [ext_resource type="PackedScene" uid="uid://tk53bql4t0yb" path="res://GameObjects/GUI/PlayerGUI.tscn" id="6_br7sj"]
-[ext_resource type="PackedScene" uid="uid://ck7ydtag2t3si" path="res://GameObjects/Items/EmptyWorldItemStack.tscn" id="6_om62j"]
 [ext_resource type="Texture2D" uid="uid://bet60x4v30tw6" path="res://Assets/Textures/MiscTextures/NeutralLight.webp" id="8_m3lu0"]
 
 [node name="Systems" type="Node2D"]
@@ -17,7 +16,6 @@ script = ExtResource("1_fcbhq")
 MeleeSelectedSlot = ExtResource("3_qgec8")
 RangeSelectedSlot = ExtResource("4_ejkwc")
 MagicSelectedSlot = ExtResource("5_3mlv6")
-EmptyWorldItemStack = ExtResource("6_om62j")
 SpearParryBuff = ExtResource("6_a4mdl")
 
 [node name="Player" parent="." instance=ExtResource("2_pdsoj")]

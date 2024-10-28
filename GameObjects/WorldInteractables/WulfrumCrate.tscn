@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://gfpqwqg5ta8k"]
+
+[ext_resource type="Script" path="res://Scripts/WorldInteractables/BreakableCrate/BreakableCrate.cs" id="1_hisbn"]
+[ext_resource type="Texture2D" uid="uid://c8352t0twl3q7" path="res://Assets/Textures/WorldInteractables/BreakableCrates/WulfrumBox.png" id="2_p0xsj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d3pnh"]
+size = Vector2(10, 10)
+
+[sub_resource type="Gradient" id="Gradient_u5ril"]
+offsets = PackedFloat32Array(0, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cut6g"]
+gradient = SubResource("Gradient_u5ril")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ve2yt"]
+particle_flag_disable_z = true
+angle_min = -720.0
+angle_max = 720.0
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 98, 0)
+scale_min = 4.0
+scale_max = 4.0
+color = Color(0.235294, 0.564706, 0.196078, 1)
+color_ramp = SubResource("GradientTexture1D_cut6g")
+
+[node name="WulfrumCrate" type="Area2D" node_paths=PackedStringArray("CrateTexture", "DestroyedParticles")]
+collision_layer = 512
+collision_mask = 512
+script = ExtResource("1_hisbn")
+CrateTexture = NodePath("WulfrumBox")
+DestroyedParticles = NodePath("GPUParticles2D")
+
+[node name="WulfrumBox" type="Sprite2D" parent="."]
+texture = ExtResource("2_p0xsj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_d3pnh")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+emitting = false
+process_material = SubResource("ParticleProcessMaterial_ve2yt")
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0

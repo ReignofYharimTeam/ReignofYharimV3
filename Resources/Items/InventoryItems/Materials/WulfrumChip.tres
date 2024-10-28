@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://bvl7b33o2efiw"]
+
+[ext_resource type="Texture2D" uid="uid://6bmu2h6i46m7" path="res://Assets/Textures/ItemTextures/MaterialTextures/WulfrumScrap.png" id="1_i0xxe"]
+[ext_resource type="Script" path="res://Scripts/Items/ItemBase.cs" id="2_86l4q"]
+
+[resource]
+script = ExtResource("2_86l4q")
+ItemName = "Wulfrum Chips"
+itemType = 0
+ItemDescription = "Scrap. can be used as currency
+"
+DespawnAtDistance = true
+AffectedByWorldGravity = true
+ItemSlotTexture = ExtResource("1_i0xxe")

@@ -17,7 +17,7 @@ public partial class NPCHurtBox : Area2D
 
 		foreach (var collided in collisions)
 		{
-			FriendlyProjectileHurtBox? ProjHurtBox = collided.GetNodeOrNull<FriendlyProjectileHurtBox>(".");
+			FriendlyProjectileHurtBox ProjHurtBox = collided.GetNodeOrNull<FriendlyProjectileHurtBox>(".");
 
 			if (ProjHurtBox != null)
 			{
