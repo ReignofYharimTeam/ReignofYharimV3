@@ -14,7 +14,7 @@ public partial class PlayerHitBox : Area2D
 
 		foreach (var collided in collisions)
 		{
-			EnemyProjectileHurtBox? ProjHurtBox = collided.GetNodeOrNull<EnemyProjectileHurtBox>(".");
+			EnemyProjectileHurtBox ProjHurtBox = collided.GetNodeOrNull<EnemyProjectileHurtBox>(".");
 
 			if (ProjHurtBox != null)
 			{
@@ -29,7 +29,7 @@ public partial class PlayerHitBox : Area2D
 				}
 			}
 
-			NPCHurtBox? NpcHurtBox = collided.GetNodeOrNull<NPCHurtBox>(".");
+			NPCHurtBox NpcHurtBox = collided.GetNodeOrNull<NPCHurtBox>(".");
 
 			if (NpcHurtBox != null)
 			{
