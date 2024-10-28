@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://viuvwbama643" path="res://GameObjects/NPCs/GluttonBug.tscn" id="9_tx5gi"]
 [ext_resource type="PackedScene" uid="uid://cvjle7ylyxpak" path="res://Scenes/scene_translator.tscn" id="11_oqyge"]
 [ext_resource type="PackedScene" uid="uid://k367qj3r4reb" path="res://Scenes/GameScenes/room_starter_grove.tscn" id="12_8van7"]
-[ext_resource type="PackedScene" uid="uid://cer4266bagjsy" path="res://GameObjects/WorldInteractables/WoodCrate.tscn" id="12_ywemm"]
+[ext_resource type="PackedScene" uid="uid://gfpqwqg5ta8k" path="res://GameObjects/WorldInteractables/WulfrumCrate.tscn" id="12_b30i3"]
 [ext_resource type="Resource" uid="uid://bvl7b33o2efiw" path="res://Resources/Items/InventoryItems/Materials/WulfrumChip.tres" id="13_x6prx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gulll"]
@@ -414,7 +414,7 @@ position = Vector2(144, -8)
 scale = Vector2(2, 5)
 SceneTransitioningTo = ExtResource("12_8van7")
 
-[node name="Area2D" parent="." instance=ExtResource("12_ywemm")]
-position = Vector2(80, 8)
+[node name="WulfrumCrate" parent="." instance=ExtResource("12_b30i3")]
+position = Vector2(72, 8)
 Item = ExtResource("13_x6prx")
 MaxDrop = 4
