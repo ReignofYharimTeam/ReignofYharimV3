@@ -5,18 +5,15 @@ public partial class LongswordBase : MeleeItemBase
 {
     public static readonly String LONGSWORD_PARRY = "parameters/conditions/Parry";
     public static readonly String LONGSWORD_PARRYSUCCESS = "parameters/conditions/ParrySuccess";
-    public static readonly String LONGSWORD_PARRYBUFFER = "parameters/conditions/ParryBuffer";
 
     public bool parryAttempt = false;
     public bool parried = false;
-    private bool parryBuffer = false;
-    private bool parryBufferTwo = false;
     [Export] public float StunXKB;
     [Export] public float StunYKB;
 
     public override void onInteractionJustPressed()
     {
-        if (stateSwitchable && !parryBuffer)
+        if (stateSwitchable)
         {
             Swinginging = true;
             MeleeHandle.Tree.Set(SWINGING, Swinginging);
@@ -31,54 +28,31 @@ public partial class LongswordBase : MeleeItemBase
 
     public override void onAltInteractionJustPressed()
     {
-        if (stateSwitchable && !parryBuffer)
+        if (stateSwitchable)
         {
-            parryAttempt = true;
-            MeleeHandle.Tree.Set(LONGSWORD_PARRY, parryAttempt);
-        } 
-        else if (Swinginging)
-        {
-            parryBuffer = true;
-            parryBufferTwo = true;
-            Swinginging = false;
-            MeleeHandle.Tree.Set(SWINGING, Swinginging);
-            MeleeHandle.Tree.Set(LONGSWORD_PARRYBUFFER, parryBuffer);
-            
             parryAttempt = true;
             MeleeHandle.Tree.Set(LONGSWORD_PARRY, parryAttempt);
         }
     }
 
-    public override void ToggleItemSwapping()
+    public override void ToggleStateSwitchable(bool value)
     {
-        base.ToggleItemSwapping();
-        if (parryBufferTwo)
-        {
-            GameManager.CanSwapItem = false;
-            parryBufferTwo = false;
-        }
-        else if (parried)
-        {
-            parried = false;
-            MeleeHandle.Tree.Set(LONGSWORD_PARRYSUCCESS, parried);
-        }
-    }
-
-    public override void ToggleStateSwitchable()
-    {
-        base.ToggleStateSwitchable();
-        if (stateSwitchable && parryBuffer)
-        {
-            stateSwitchable = false;
-            parryBuffer = false;
-        }
-        else if (stateSwitchable && parryAttempt)
+        if (!stateSwitchable && !value && parryAttempt)
         {
             stateSwitchable = false;
             parryAttempt = false;
             MeleeHandle.Tree.Set(LONGSWORD_PARRY, parryAttempt);
-            MeleeHandle.Tree.Set(LONGSWORD_PARRYBUFFER, parryBuffer);
         }
+
+        if (parried)
+        {
+            parried = false;
+            parryAttempt = false;
+            MeleeHandle.Tree.Set(LONGSWORD_PARRYSUCCESS, parried);
+            MeleeHandle.Tree.Set(LONGSWORD_PARRY, parryAttempt);
+        }
+
+        base.ToggleStateSwitchable(value);
     }
 
     public override void onHitboxHit(NPCHitBox hitBox, MeleeItemHurtBox hurtBox)
@@ -104,7 +78,6 @@ public partial class LongswordBase : MeleeItemBase
             parryAttempt = false;
             MeleeHandle.Tree.Set(LONGSWORD_PARRYSUCCESS, parried);
             MeleeHandle.Tree.Set(LONGSWORD_PARRY, parryAttempt);
-            MeleeHandle.Tree.Set(LONGSWORD_PARRYBUFFER, parryBuffer);
         }
 
         if (parried && hitBox.ParentNPC.canBeStunned && !hitBox.ParentNPC.isStunned)

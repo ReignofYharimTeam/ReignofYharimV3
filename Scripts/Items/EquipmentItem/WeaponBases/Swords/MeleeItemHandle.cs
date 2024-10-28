@@ -6,23 +6,23 @@ public partial class MeleeItemHandle : Node2D
     [Export] public MeleeItemHurtBox[] hurtBox;
     [Export] public AnimationTree Tree;
 
-    [Signal] public delegate void HitboxesToggledEventHandler();
-    [Signal] public delegate void EquipmentSwappingEnableToggleEventHandler();
-    [Signal] public delegate void StateSwitchableToggleEventHandler();
+    [Signal] public delegate void HitboxesToggledEventHandler(bool value);
+    [Signal] public delegate void EquipmentSwappingEnableToggleEventHandler(bool value);
+    [Signal] public delegate void StateSwitchableToggleEventHandler(bool value);
 
-    public void ToggleHitbox()
+    public void ToggleHitbox(bool value)
     {
-        EmitSignal("HitboxesToggled");
+        EmitSignal("HitboxesToggled", value);
     }
 
-    public void ToggleEquipmentSwapping()
+    public void ToggleEquipmentSwapping(bool value)
     {
-        EmitSignal("EquipmentSwappingEnableToggle");
+        EmitSignal("EquipmentSwappingEnableToggle", value);
     }
 
-    public void StateSwitchToggle()
+    public void StateSwitchToggle(bool value)
     {
-        EmitSignal("StateSwitchableToggle");
+        EmitSignal("StateSwitchableToggle", value);
     }
 
     public void EnableMeleeRelatedPlayerInvulnerability()
