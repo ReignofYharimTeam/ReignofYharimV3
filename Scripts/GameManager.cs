@@ -37,9 +37,9 @@ public partial class GameManager : Node2D
 
 	public static float TerminalVelocity = 200f;
 
-	public static List<ItemStack<ItemBase>> MaterialInventory;
-	public static List<ItemStack<ItemBase>> IngredientInventory;
-	public static List<ItemStack<ItemBase>> KeyItemInventory;
+	public static List<ItemStack> MaterialInventory;
+	public static List<ItemStack> IngredientInventory;
+	public static List<ItemStack> KeyItemInventory;
 
 	public static int MaximumAccessoriesAllowed = 2;
 
@@ -71,7 +71,7 @@ public partial class GameManager : Node2D
 		return new Vector2(currentVel.X, Mathf.MoveToward(currentVel.Y, slamVel, GravityVector.Y * deltaTime * slamCoefficient));
 	}
 
-	public static void PickUpItemOffGround(ItemStack<ItemBase> item)
+	public static void PickUpItemOffGround(ItemStack item)
 	{
 		bool found = false;
 
@@ -136,9 +136,9 @@ public partial class GameManager : Node2D
 		playerGUI = GetNode<PlayerGUI>("PlayerGUI");
 		cameraController.MakeCurrent();
 
-		MaterialInventory = new List<ItemStack<ItemBase>>();
-		IngredientInventory = new List<ItemStack<ItemBase>>();
-		KeyItemInventory = new List<ItemStack<ItemBase>>();
+		MaterialInventory = new List<ItemStack>();
+		IngredientInventory = new List<ItemStack>();
+		KeyItemInventory = new List<ItemStack>();
 		EquippedAccessories = new List<AccessoryItem>();
 		CurrentlySelectedHotbar = HotbarValues.Melee;
 		playerGUI.Hotbar.Texture = MeleeSelectedSlot;

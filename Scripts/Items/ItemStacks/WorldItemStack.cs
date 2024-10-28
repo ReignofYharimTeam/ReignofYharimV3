@@ -4,7 +4,7 @@ using System;
 
 public partial class WorldItemStack : RigidBody2D
 {
-	public ItemStack<ItemBase> Item = null;
+	public ItemStack Item = null;
 	
 	[Export] public Sprite2D Sprite;
 	[Export] Area2D PlayerPickupDetectionArea;
