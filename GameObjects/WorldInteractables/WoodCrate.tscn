@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://cer4266bagjsy"]
+[gd_scene load_steps=8 format=3 uid="uid://cer4266bagjsy"]
 
 [ext_resource type="Script" path="res://Scripts/WorldInteractables/BreakableCrate/BreakableCrate.cs" id="1_s3w88"]
 [ext_resource type="Texture2D" uid="uid://chhv06n2gyk30" path="res://Assets/Textures/WorldInteractables/BreakableCrates/WoodBox.png" id="2_7c8hd"]
+[ext_resource type="Resource" uid="uid://knd67qkm31l1" path="res://Resources/Items/InventoryItems/Materials/WulfrumPlating.tres" id="2_luyq6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d3pnh"]
 size = Vector2(10, 10)
@@ -33,6 +34,8 @@ collision_mask = 512
 script = ExtResource("1_s3w88")
 CrateTexture = NodePath("WoodBox")
 DestroyedParticles = NodePath("GPUParticles2D")
+Item = ExtResource("2_luyq6")
+MaxDrop = 1
 
 [node name="WoodBox" type="Sprite2D" parent="."]
 texture = ExtResource("2_7c8hd")

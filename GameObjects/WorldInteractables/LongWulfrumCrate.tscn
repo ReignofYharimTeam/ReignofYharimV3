@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://m3ayylutld0l"]
+[gd_scene load_steps=8 format=3 uid="uid://m3ayylutld0l"]
 
 [ext_resource type="Script" path="res://Scripts/WorldInteractables/BreakableCrate/BreakableCrate.cs" id="1_882rc"]
 [ext_resource type="Texture2D" uid="uid://oadh4hujqvni" path="res://Assets/Textures/WorldInteractables/BreakableCrates/LongWulfrumBox.png" id="2_40iea"]
+[ext_resource type="Resource" uid="uid://knd67qkm31l1" path="res://Resources/Items/InventoryItems/Materials/WulfrumPlating.tres" id="2_cweei"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d3pnh"]
 size = Vector2(10, 26)
@@ -33,6 +34,8 @@ collision_mask = 512
 script = ExtResource("1_882rc")
 CrateTexture = NodePath("LongWulfrumBox")
 DestroyedParticles = NodePath("GPUParticles2D")
+Item = ExtResource("2_cweei")
+MaxDrop = 2
 
 [node name="LongWulfrumBox" type="Sprite2D" parent="."]
 texture = ExtResource("2_40iea")
