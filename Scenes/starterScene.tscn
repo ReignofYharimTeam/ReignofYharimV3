@@ -415,6 +415,6 @@ scale = Vector2(2, 5)
 SceneTransitioningTo = ExtResource("12_8van7")
 
 [node name="WulfrumCrate" parent="." instance=ExtResource("12_b30i3")]
-position = Vector2(72, 8)
+position = Vector2(64, 8)
 Item = ExtResource("13_x6prx")
-MaxDrop = 4
+MaxDrop = 3
