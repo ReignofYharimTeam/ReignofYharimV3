@@ -13,17 +13,11 @@ public partial class LongswordBase : MeleeItemBase
 
     public override void onInteractionJustPressed()
     {
-        if (stateSwitchable)
+        if (!parryAttempt && !parried)
         {
             Swinginging = true;
             MeleeHandle.Tree.Set(SWINGING, Swinginging);
         }
-    }
-
-    public override void onInteractionKeyRelease()
-    {
-        Swinginging = false;
-        MeleeHandle.Tree.Set(SWINGING, Swinginging);
     }
 
     public override void onAltInteractionJustPressed()
@@ -53,6 +47,12 @@ public partial class LongswordBase : MeleeItemBase
         }
 
         base.ToggleStateSwitchable(value);
+    }
+
+    public override void PlayerInputDebounce()
+    {
+        Swinginging = false;
+        MeleeHandle.Tree.Set(SWINGING, Swinginging);
     }
 
     public override void onHitboxHit(NPCHitBox hitBox, MeleeItemHurtBox hurtBox)
