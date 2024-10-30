@@ -1,37 +1,102 @@
-[gd_scene load_steps=7 format=3 uid="uid://m3ayylutld0l"]
+[gd_scene load_steps=20 format=3 uid="uid://m3ayylutld0l"]
 
 [ext_resource type="Script" path="res://Scripts/WorldInteractables/BreakableCrate/BreakableCrate.cs" id="1_882rc"]
 [ext_resource type="Texture2D" uid="uid://oadh4hujqvni" path="res://Assets/Textures/WorldInteractables/BreakableCrates/LongWulfrumBox.png" id="2_40iea"]
+[ext_resource type="Texture2D" uid="uid://bm15i0i0myoal" path="res://Assets/Textures/ParticleTextures/Crates/Crate_piece_W1.png" id="3_agshf"]
+[ext_resource type="Texture2D" uid="uid://ddpbmgyavbh7t" path="res://Assets/Textures/ParticleTextures/Crates/Crate_piece_W2.png" id="4_41rj6"]
+[ext_resource type="Texture2D" uid="uid://46wm6ryfv8ce" path="res://Assets/Textures/ParticleTextures/Crates/Crate_piece_W3.png" id="5_s1wne"]
+[ext_resource type="Texture2D" uid="uid://dciwq477pg816" path="res://Assets/Textures/ParticleTextures/Crates/Crate_piece_W4.png" id="6_trrc1"]
+[ext_resource type="Texture2D" uid="uid://c78cxi3d6bquu" path="res://Assets/Textures/ParticleTextures/Crates/Crate_piece_W5.png" id="7_xd1go"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d3pnh"]
 size = Vector2(10, 26)
 
-[sub_resource type="Gradient" id="Gradient_443dt"]
+[sub_resource type="Gradient" id="Gradient_3rgoo"]
 offsets = PackedFloat32Array(0, 0.8, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 metadata/_snap_enabled = true
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_g574x"]
-gradient = SubResource("Gradient_443dt")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_gxv70"]
+gradient = SubResource("Gradient_3rgoo")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hhoh2"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5bf6l"]
 particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(10, 26, 0)
 angle_min = -720.0
 angle_max = 720.0
 spread = 180.0
 initial_velocity_min = 100.0
 initial_velocity_max = 100.0
 gravity = Vector3(0, 98, 0)
-scale_min = 4.0
-scale_max = 4.0
-color = Color(0.235294, 0.564706, 0.196078, 1)
-color_ramp = SubResource("GradientTexture1D_g574x")
+color_ramp = SubResource("GradientTexture1D_gxv70")
 
-[node name="LongWulfrumCrate" type="Area2D" node_paths=PackedStringArray("CrateTexture")]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dxttn"]
+gradient = SubResource("Gradient_3rgoo")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1non7"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(10, 10, 0)
+angle_min = -720.0
+angle_max = 720.0
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 98, 0)
+color_ramp = SubResource("GradientTexture1D_dxttn")
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xrjo5"]
+gradient = SubResource("Gradient_3rgoo")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_p56pe"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(10, 10, 0)
+angle_min = -720.0
+angle_max = 720.0
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 98, 0)
+color_ramp = SubResource("GradientTexture1D_xrjo5")
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_x3rby"]
+gradient = SubResource("Gradient_3rgoo")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3hxbm"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(10, 10, 0)
+angle_min = -720.0
+angle_max = 720.0
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 98, 0)
+color_ramp = SubResource("GradientTexture1D_x3rby")
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jjmjo"]
+gradient = SubResource("Gradient_3rgoo")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3hjbx"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(10, 10, 0)
+angle_min = -720.0
+angle_max = 720.0
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 98, 0)
+color_ramp = SubResource("GradientTexture1D_jjmjo")
+
+[node name="LongWulfrumCrate" type="Area2D" node_paths=PackedStringArray("CrateTexture", "DestroyedParticles")]
 collision_layer = 512
 collision_mask = 512
 script = ExtResource("1_882rc")
 CrateTexture = NodePath("LongWulfrumBox")
+DestroyedParticles = [NodePath("GPUParticles2D"), NodePath("GPUParticles2D2"), NodePath("GPUParticles2D3"), NodePath("GPUParticles2D4"), NodePath("GPUParticles2D5")]
 
 [node name="LongWulfrumBox" type="Sprite2D" parent="."]
 texture = ExtResource("2_40iea")
@@ -41,10 +106,49 @@ position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_d3pnh")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(0, 5)
 emitting = false
-process_material = SubResource("ParticleProcessMaterial_hhoh2")
+process_material = SubResource("ParticleProcessMaterial_5bf6l")
+texture = ExtResource("3_agshf")
 lifetime = 5.0
 one_shot = true
 explosiveness = 1.0
 
-[connection signal="finished" from="GPUParticles2D" to="." method="onFinishEmitting"]
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="."]
+position = Vector2(0, 5)
+emitting = false
+process_material = SubResource("ParticleProcessMaterial_1non7")
+texture = ExtResource("4_41rj6")
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+
+[node name="GPUParticles2D3" type="GPUParticles2D" parent="."]
+position = Vector2(0, 5)
+emitting = false
+process_material = SubResource("ParticleProcessMaterial_p56pe")
+texture = ExtResource("5_s1wne")
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+
+[node name="GPUParticles2D4" type="GPUParticles2D" parent="."]
+position = Vector2(0, 5)
+emitting = false
+amount = 2
+process_material = SubResource("ParticleProcessMaterial_3hxbm")
+texture = ExtResource("6_trrc1")
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+
+[node name="GPUParticles2D5" type="GPUParticles2D" parent="."]
+position = Vector2(0, 5)
+emitting = false
+process_material = SubResource("ParticleProcessMaterial_3hjbx")
+texture = ExtResource("7_xd1go")
+lifetime = 5.0
+one_shot = true
+explosiveness = 1.0
+
+[connection signal="finished" from="GPUParticles2D4" to="." method="onFinishEmitting"]
