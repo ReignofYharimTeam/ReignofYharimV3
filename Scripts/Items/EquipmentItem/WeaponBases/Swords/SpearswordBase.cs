@@ -55,7 +55,12 @@ public partial class SpearswordBase : MeleeItemBase
         {
             GameManager.playerScript.canFlip = false;
 
-            Vector2 Cpos = GameManager.manager.GetGlobalMousePosition();
+            Vector2 Cpos;
+            if (GameManager.lastInput.Equals(LastInput.KBM)) Cpos = GameManager.manager.GetGlobalMousePosition();
+            else Cpos = GameManager.cameraController.Position;
+
+            Cpos.X += 1;
+
             if (Cpos.X > GameManager.playerScript.Position.X)
                 TargetDegree = Mathf.Atan((Cpos.Y - GameManager.playerScript.Position.Y) / (Cpos.X - GameManager.playerScript.Position.X));
             else
