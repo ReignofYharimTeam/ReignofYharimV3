@@ -7,10 +7,7 @@
 script = ExtResource("2_u2gqd")
 ItemName = "Wulfrum Plating"
 itemType = 0
-ItemDescription = "Crafting material or something idk
-
-[color=#f7c316]Feels kind of malleable[/color]"
+ItemDescription = "A very malleable alloy, made of a mix of lead and tungsten. It's easy to use and very common, but also brittle."
 DespawnAtDistance = true
 AffectedByWorldGravity = true
-SingleStack = false
 ItemSlotTexture = ExtResource("1_fyxni")

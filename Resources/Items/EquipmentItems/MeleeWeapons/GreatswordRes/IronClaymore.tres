@@ -15,5 +15,5 @@ HasAltInteraction = true
 HoldToUse = false
 equipmentType = 0
 ItemName = "Iron Claymore"
-ItemDescription = "A heavy blade forged from a fine selection of iron."
+ItemDescription = "Making such a heavy blade requires good handling of metals and skillfull technique. It both crushes and slices enemies."
 ItemSlotTexture = ExtResource("2_ygd1g")

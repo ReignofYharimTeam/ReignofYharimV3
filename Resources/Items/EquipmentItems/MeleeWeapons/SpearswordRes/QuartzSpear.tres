@@ -13,5 +13,5 @@ HasAltInteraction = true
 HoldToUse = false
 equipmentType = 0
 ItemName = "Quartz Spear"
-ItemDescription = "Reinforced with iron, this spear uses a polished and sharp quartz crystal at it's tip."
+ItemDescription = "Reinforced with iron, this spear uses a polished and sharp quartz crystal at its tip."
 ItemSlotTexture = ExtResource("2_hxh27")

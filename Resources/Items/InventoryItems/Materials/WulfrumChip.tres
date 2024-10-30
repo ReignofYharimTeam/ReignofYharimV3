@@ -7,7 +7,7 @@
 script = ExtResource("2_86l4q")
 ItemName = "Wulfrum Chips"
 itemType = 0
-ItemDescription = "Scrap. can be used as currency
+ItemDescription = "Due to how common and brittle it is, Wulfrum is often used as currency. Wulfrum chips are coin-like objects fashioned from this alloy.
 "
 DespawnAtDistance = true
 AffectedByWorldGravity = true

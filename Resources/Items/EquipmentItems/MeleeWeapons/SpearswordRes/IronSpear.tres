@@ -13,6 +13,6 @@ HasAltInteraction = true
 HoldToUse = false
 equipmentType = 0
 ItemName = "Iron Spear"
-ItemDescription = "A common weapo, spears are rather practical and a good way of keeping enemies at bay.
+ItemDescription = "A common weapon, it's  rather practical and a good way of keeping enemies at bay.
 "
 ItemSlotTexture = ExtResource("2_juvs3")

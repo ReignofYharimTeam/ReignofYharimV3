@@ -35,7 +35,7 @@ script = ExtResource("1_47tfv")
 CrateTexture = NodePath("LongWoodBox")
 DestroyedParticles = NodePath("GPUParticles2D")
 Item = ExtResource("2_580j2")
-MaxDrop = 10
+MaxDrop = 8
 
 [node name="LongWoodBox" type="Sprite2D" parent="."]
 position = Vector2(-1, -1)

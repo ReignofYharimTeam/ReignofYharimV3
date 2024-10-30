@@ -14,5 +14,5 @@ HasAltInteraction = true
 HoldToUse = true
 equipmentType = 0
 ItemName = "Dubious Blade"
-ItemDescription = "Worn and brittle, this weapon has seen better days."
+ItemDescription = "Worn and brittle, this weapon has seen better days. There are strange carvings on it."
 ItemSlotTexture = ExtResource("2_wfwd8")
