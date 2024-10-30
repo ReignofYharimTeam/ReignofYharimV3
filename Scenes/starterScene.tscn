@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://duoqal8o2utob"]
+[gd_scene load_steps=19 format=4 uid="uid://duoqal8o2utob"]
 
 [ext_resource type="Script" path="res://Scenes/StarterScene.cs" id="1_tsvwr"]
 [ext_resource type="Texture2D" uid="uid://m25kikwdf53q" path="res://Assets/Textures/TileTextures/ExampleSheet.png" id="2_b0hgj"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://k367qj3r4reb" path="res://Scenes/GameScenes/room_starter_grove.tscn" id="12_8van7"]
 [ext_resource type="PackedScene" uid="uid://gfpqwqg5ta8k" path="res://GameObjects/WorldInteractables/WulfrumCrate.tscn" id="12_b30i3"]
 [ext_resource type="Resource" uid="uid://bvl7b33o2efiw" path="res://Resources/Items/InventoryItems/Materials/WulfrumChip.tres" id="13_x6prx"]
+[ext_resource type="PackedScene" uid="uid://b5a0a8iaxxm4f" path="res://GameObjects/Temp Shit (delete later)/TempPlatform.tscn" id="14_n817v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gulll"]
 texture = ExtResource("4_j77xl")
@@ -418,3 +419,6 @@ SceneTransitioningTo = ExtResource("12_8van7")
 position = Vector2(64, 8)
 Item = ExtResource("13_x6prx")
 MaxDrop = 3
+
+[node name="TempPlatform" parent="." instance=ExtResource("14_n817v")]
+position = Vector2(40, -16)
