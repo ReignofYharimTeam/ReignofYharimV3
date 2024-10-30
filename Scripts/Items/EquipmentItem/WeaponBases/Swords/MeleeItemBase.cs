@@ -10,6 +10,8 @@ public abstract partial class MeleeItemBase : WeaponBase
     public bool Swinginging = false;
     public MeleeItemHandle MeleeHandle;
     public bool stateSwitchable = true;
+    public bool ParryAttempt = false;
+    public bool Parried = false;
 
     public virtual void onHitboxHit(NPCHitBox hitBox, MeleeItemHurtBox hurtBox) { /*...*/ }
     
