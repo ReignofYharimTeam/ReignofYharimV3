@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://ex35blx2i5nn"]
+
+[ext_resource type="Texture2D" uid="uid://drf7cxnbb6llw" path="res://Assets/Textures/MiscTextures/LogoCircle.png" id="1_ahmd3"]
+[ext_resource type="Script" path="res://Scripts/Buffs/Systems/Buff.cs" id="1_x1iwr"]
+
+[resource]
+script = ExtResource("1_x1iwr")
+BuffID = "SappedDebuff"
+BuffImg = ExtResource("1_ahmd3")
+BuffName = "Sapped"
+BuffDescription = "sticky and slow"
+durationInSeconds = 5
+infiniteDuration = false
+GENERIC_speedMultiplierPercentage = -0.3
+GENERIC_maxHealthMultiplierPercentage = 0.0
+GENERIC_accelerationMultiplierPercentage = 0.0
+GENERIC_damageMultiplierPercentage = 0.0
+GENERIC_jumpVelocityMultiplierPercentage = -0.1
+GENERIC_damageReductionMultiplierPercentage = 0.0

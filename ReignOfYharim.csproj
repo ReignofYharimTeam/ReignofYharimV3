@@ -12,5 +12,6 @@
   <ItemGroup>
     <Folder Include="Scripts\Boxes\MeleeItem\" />
     <Folder Include="Scripts\Boxes\NPC\" />
+    <Folder Include="Scripts\Items\EquipmentItem\WeaponBases\Swords\Systems\" />
   </ItemGroup>
 </Project>

@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bprjogo1qyj8s" path="res://GameObjects/Items/Equipment/Melee/SpearSword/QuartzSpear.tscn" id="1_fd80k"]
 [ext_resource type="Texture2D" uid="uid://d6aagemeg57c" path="res://Assets/Textures/ItemTextures/WeaponTextures/SpearTextures/Quartz_Spear.png" id="2_hxh27"]
-[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/SpearswordBase.cs" id="3_j36df"]
+[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/Systems/SpearswordBase.cs" id="3_j36df"]
 
 [resource]
 script = ExtResource("3_j36df")

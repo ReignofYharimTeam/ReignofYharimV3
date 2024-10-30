@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ca7t2yg0tlah3" path="res://GameObjects/Items/Equipment/Melee/LongSword/IronLongsword.tscn" id="1_p1axf"]
 [ext_resource type="Texture2D" uid="uid://bvbml4ls3gmio" path="res://Assets/Textures/ItemTextures/WeaponTextures/LongSwordTextures/IronSword.png" id="2_1who0"]
-[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/LongswordBase.cs" id="3_slmp3"]
+[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/Systems/LongswordBase.cs" id="3_slmp3"]
 
 [resource]
 script = ExtResource("3_slmp3")

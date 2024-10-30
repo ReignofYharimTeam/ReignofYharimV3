@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=3 format=3 uid="uid://b1cyowv7trcbb"]
+
+[ext_resource type="Texture2D" uid="uid://bwyibwabu1d1u" path="res://Assets/Textures/ParticleTextures/SparkParticle.png" id="1_n1tl8"]
+[ext_resource type="Script" path="res://Scripts/Buffs/Debuffs/ElectrifiedDebuff.cs" id="2_rd4xj"]
+
+[resource]
+script = ExtResource("2_rd4xj")
+damage = 1
+BuffID = "ElectrifiedDebuff"
+BuffImg = ExtResource("1_n1tl8")
+BuffName = "Electrified"
+BuffDescription = "Zap zap zap or something idk"
+durationInSeconds = 5
+infiniteDuration = false
+GENERIC_speedMultiplierPercentage = -0.1
+GENERIC_maxHealthMultiplierPercentage = 0.0
+GENERIC_accelerationMultiplierPercentage = 0.0
+GENERIC_damageMultiplierPercentage = 0.0
+GENERIC_jumpVelocityMultiplierPercentage = 0.0
+GENERIC_damageReductionMultiplierPercentage = 0.0

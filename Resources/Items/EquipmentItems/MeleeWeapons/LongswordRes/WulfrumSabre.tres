@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://nmc8duailk2a" path="res://GameObjects/Items/Equipment/Melee/LongSword/WulfrumSabre.tscn" id="1_b11kp"]
 [ext_resource type="Texture2D" uid="uid://lj5u0ewtytri" path="res://Assets/Textures/ItemTextures/WeaponTextures/LongSwordTextures/Wulfrum_Saber_LongSword.png" id="1_u36cg"]
-[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/LongswordBase.cs" id="2_ppe0m"]
+[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/Systems/LongswordBase.cs" id="2_ppe0m"]
 
 [resource]
 script = ExtResource("2_ppe0m")
