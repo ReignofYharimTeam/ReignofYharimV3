@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://drlr5kyluqx8g"]
 
-[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/MeleeItemHandle.cs" id="1_ijynx"]
+[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/Systems/MeleeItemHandle.cs" id="1_ijynx"]
 [ext_resource type="AnimationLibrary" uid="uid://dnld0o52mdp1b" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Greatsword/GreatswordAnimations.res" id="1_rk0sy"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://dapqwo0du8po2" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Greatsword/GreatswordAnimationNodeStateMachine.tres" id="2_o2j17"]
 
@@ -38,7 +38,7 @@ _data = {
 
 [node name="GreatSwordBase" type="Node2D" node_paths=PackedStringArray("hurtBox", "Tree")]
 rotation = 1.5708
-scale = Vector2(0.999834, 0.999834)
+scale = Vector2(0.99707, 0.99707)
 script = ExtResource("1_ijynx")
 hurtBox = []
 Tree = NodePath("AnimationTree")

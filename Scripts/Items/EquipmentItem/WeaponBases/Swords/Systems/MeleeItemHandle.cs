@@ -9,6 +9,7 @@ public partial class MeleeItemHandle : Node2D
     [Signal] public delegate void HitboxesToggledEventHandler(bool value);
     [Signal] public delegate void EquipmentSwappingEnableToggleEventHandler(bool value);
     [Signal] public delegate void StateSwitchableToggleEventHandler(bool value);
+    [Signal] public delegate void PlayerInputDebounceEventHandler();
 
     public void ToggleHitbox(bool value)
     {
@@ -23,6 +24,11 @@ public partial class MeleeItemHandle : Node2D
     public void StateSwitchToggle(bool value)
     {
         EmitSignal("StateSwitchableToggle", value);
+    }
+
+    public void InputDebounce()
+    {
+        EmitSignal("PlayerInputDebounce");
     }
 
     public void EnableMeleeRelatedPlayerInvulnerability()

@@ -10,6 +10,8 @@ public abstract partial class MeleeItemBase : WeaponBase
     public bool Swinginging = false;
     public MeleeItemHandle MeleeHandle;
     public bool stateSwitchable = true;
+    public bool ParryAttempt = false;
+    public bool Parried = false;
 
     public virtual void onHitboxHit(NPCHitBox hitBox, MeleeItemHurtBox hurtBox) { /*...*/ }
     
@@ -39,6 +41,7 @@ public abstract partial class MeleeItemBase : WeaponBase
     {
         stateSwitchable = value;
     }
+    public virtual void PlayerInputDebounce() { /*...*/ }
 
     public override void onEquip()
     {
@@ -47,6 +50,7 @@ public abstract partial class MeleeItemBase : WeaponBase
         MeleeHandle.HitboxesToggled += ToggleAttacking;
         MeleeHandle.EquipmentSwappingEnableToggle += ToggleItemSwapping;
         MeleeHandle.StateSwitchableToggle += ToggleStateSwitchable;
+        MeleeHandle.PlayerInputDebounce += PlayerInputDebounce;
 
         GameManager.playerScript.Hand.AddChild(MeleeHandle);
     }
@@ -56,6 +60,7 @@ public abstract partial class MeleeItemBase : WeaponBase
         MeleeHandle.HitboxesToggled -= ToggleAttacking;
         MeleeHandle.EquipmentSwappingEnableToggle -= ToggleItemSwapping;
         MeleeHandle.StateSwitchableToggle -= ToggleStateSwitchable;
+        MeleeHandle.PlayerInputDebounce -= PlayerInputDebounce;
 
         GameManager.playerScript.Hand.RemoveChild(MeleeHandle);
     }

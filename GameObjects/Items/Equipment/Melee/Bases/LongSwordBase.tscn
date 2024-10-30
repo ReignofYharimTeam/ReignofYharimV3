@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://bjrlp1lpepdx2"]
 
 [ext_resource type="AnimationLibrary" uid="uid://dod8882allmws" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Longsword/LongswordAnimations.res" id="1_hk53w"]
-[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/MeleeItemHandle.cs" id="1_vbdh6"]
+[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/Systems/MeleeItemHandle.cs" id="1_vbdh6"]
 [ext_resource type="AnimationNodeStateMachine" uid="uid://c2ml13dse22mg" path="res://Animations/ItemAnims/WeaponAnims/MeleeItems/Longsword/LongswordAnimationNodeStateMachine.tres" id="2_tuc27"]
 
 [sub_resource type="Animation" id="Animation_1i7qs"]

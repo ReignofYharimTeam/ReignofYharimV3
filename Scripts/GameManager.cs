@@ -55,6 +55,8 @@ public partial class GameManager : Node2D
 	public static List<RangeItemBase> AvailableRanges;
 	public static List<MagicItemBase> AvailableMagics;
 
+	// Metroidvania powerups
+	public static bool CanSlam = false;
 
 	public static HotbarValues CurrentlySelectedHotbar;
 

@@ -59,6 +59,9 @@ public partial class PlayerGUI : CanvasLayer
 
     [Export] public AnimationPlayer HeartPlayer;
     [Export] public AnimationPlayer ManaPlayer;
+    [Export] public AnimationPlayer MoneyPlayer;
+
+    [Export] public Label moneyCounter;
 
     [Export] public TextureRect Hotbar;
 
@@ -113,6 +116,7 @@ public partial class PlayerGUI : CanvasLayer
         FlashAnimator.Play("Flash");
         HeartPlayer.Play("HeartMotion");
         ManaPlayer.Play("ManaMotion");
+        MoneyPlayer.Play("MoneyMotion");
 
         InventorySlots = new List<ItemSlot>();
         EquipmentSlots = new List<EquipmentSlot>();
@@ -139,6 +143,16 @@ public partial class PlayerGUI : CanvasLayer
 
     public override void _PhysicsProcess(double delta)
     {
+        ItemStack wulfrumChips = GameManager.MaterialInventory.Find(x => x.Item.ItemName.Equals("Wulfrum Chips"));
+
+        if (wulfrumChips != null)
+        {
+            moneyCounter.Text = wulfrumChips.Num.ToString();
+        } else
+        {
+            moneyCounter.Text = "0";
+        }
+
         if (Input.IsActionJustPressed("UI_Inventory_ToggleOpen"))
         {
             if (equipmentChestOpened)

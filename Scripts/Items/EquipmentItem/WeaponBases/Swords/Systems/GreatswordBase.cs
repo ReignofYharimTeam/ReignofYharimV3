@@ -6,33 +6,25 @@ public partial class GreatswordBase : MeleeItemBase
     public static readonly String GREATSWORD_PARRY = "parameters/conditions/Parrying";
     public static readonly String GREATSWORD_PARRYSUCCESS = "parameters/conditions/Parried";
 
-    public bool parryAttempting = false;
-    public bool parrying = false;
     [Export] public float SuccessfulCounterMultiplier;
     [Export] public float ParryXKB;
     [Export] public float ParryYKB;
 
     public override void onInteractionJustPressed()
     {
-        if (stateSwitchable)
+        if (!ParryAttempt && !Parried)
         {
             Swinginging = true;
             MeleeHandle.Tree.Set(SWINGING, Swinginging);
         }
     }
 
-    public override void onInteractionKeyRelease()
-    {
-        Swinginging = false;
-        MeleeHandle.Tree.Set(SWINGING, Swinginging);
-    }
-
     public override void onAltInteractionJustPressed()
     {
         if (stateSwitchable)
         {
-            parryAttempting = true;
-            MeleeHandle.Tree.Set(GREATSWORD_PARRY, parryAttempting);
+            ParryAttempt = true;
+            MeleeHandle.Tree.Set(GREATSWORD_PARRY, ParryAttempt);
         }
     }
 
@@ -40,12 +32,12 @@ public partial class GreatswordBase : MeleeItemBase
     {
         base.ToggleAttacking(value);
 
-        if (parrying)
+        if (Parried)
         {
-            parrying = false;
-            MeleeHandle.Tree.Set(GREATSWORD_PARRYSUCCESS, parrying);
-            parryAttempting = false;
-            MeleeHandle.Tree.Set(GREATSWORD_PARRY, parryAttempting);
+            Parried = false;
+            MeleeHandle.Tree.Set(GREATSWORD_PARRYSUCCESS, Parried);
+            ParryAttempt = false;
+            MeleeHandle.Tree.Set(GREATSWORD_PARRY, ParryAttempt);
         }
     }
 
@@ -53,16 +45,24 @@ public partial class GreatswordBase : MeleeItemBase
     {
         base.ToggleStateSwitchable(value);
         
-        if (parryAttempting)
+        if (ParryAttempt)
         {
-            parryAttempting = false;
-            MeleeHandle.Tree.Set(GREATSWORD_PARRY, parryAttempting);
+            ParryAttempt = false;
+            MeleeHandle.Tree.Set(GREATSWORD_PARRY, ParryAttempt);
         }
+
+        GameManager.playerScript.canFlip = value;
+    }
+
+    public override void PlayerInputDebounce()
+    {
+        Swinginging = false;
+        MeleeHandle.Tree.Set(SWINGING, Swinginging);
     }
 
     public override void onHitboxHit(NPCHitBox hitBox, MeleeItemHurtBox hurtBox)
     {
-        if (Attacking && !parrying)
+        if (Attacking && !Parried)
         {
             if (!hitBox.ParentNPC.iFrameImmune)
             {
@@ -77,7 +77,7 @@ public partial class GreatswordBase : MeleeItemBase
                 BloodParticles.Emitting = true;
             }
         }
-        else if (Attacking && parrying)
+        else if (Attacking && Parried)
         {
             if (!hitBox.ParentNPC.iFrameImmune)
             {
@@ -98,14 +98,14 @@ public partial class GreatswordBase : MeleeItemBase
                 stunParticles.Emitting = true;
             }
         }
-        else if (parryAttempting)
+        else if (ParryAttempt)
         {
             if (!hitBox.ParentNPC.iFrameImmune)
             {
-                parryAttempting = false;
-                parrying = true;
-                MeleeHandle.Tree.Set(GREATSWORD_PARRYSUCCESS, parrying);
-                MeleeHandle.Tree.Set(GREATSWORD_PARRY, parryAttempting);
+                ParryAttempt = false;
+                Parried = true;
+                MeleeHandle.Tree.Set(GREATSWORD_PARRYSUCCESS, Parried);
+                MeleeHandle.Tree.Set(GREATSWORD_PARRY, ParryAttempt);
                 GameManager.cameraController.Hitstop(0.35f, true, true, true, 4f);
             }
         }

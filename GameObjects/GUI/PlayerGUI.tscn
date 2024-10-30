@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3 uid="uid://tk53bql4t0yb"]
+[gd_scene load_steps=52 format=3 uid="uid://tk53bql4t0yb"]
 
 [ext_resource type="Script" path="res://Scripts/GUIs/PlayerGUI.cs" id="1_6f0f7"]
 [ext_resource type="Texture2D" uid="uid://dgy103hcwuf2x" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryBottom.png" id="2_b7efn"]
@@ -36,6 +36,7 @@
 [ext_resource type="Texture2D" uid="uid://cqke74lk7erby" path="res://Assets/Textures/UITextures/InventoryUI/AccessorySlotSelected.png" id="31_e4cxl"]
 [ext_resource type="PackedScene" uid="uid://30nk043yhd44" path="res://GameObjects/GUI/AccessorySlot.tscn" id="32_ru82d"]
 [ext_resource type="Texture2D" uid="uid://c4w3pcnbq2o8" path="res://Assets/Textures/MiscTextures/Black.png" id="36_x18jd"]
+[ext_resource type="Texture2D" uid="uid://6bmu2h6i46m7" path="res://Assets/Textures/ItemTextures/MaterialTextures/WulfrumScrap.png" id="37_u26p8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4d6k"]
 shader = ExtResource("7_hx6yg")
@@ -204,7 +205,50 @@ _data = {
 "RESET": SubResource("Animation_8qv2y")
 }
 
-[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "Hotbar", "BuffSlots", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel", "Flash", "FlashAnimator")]
+[sub_resource type="Animation" id="Animation_ryyri"]
+resource_name = "MoneyMotion"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0349066, -0.0349066, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_u1wyo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yjbcg"]
+_data = {
+"MoneyMotion": SubResource("Animation_ryyri"),
+"RESET": SubResource("Animation_u1wyo")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_dsgnc"]
+font_size = 32
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "MoneyPlayer", "moneyCounter", "Hotbar", "BuffSlots", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel", "Flash", "FlashAnimator")]
 layer = 2
 script = ExtResource("1_6f0f7")
 OverMelee = NodePath("OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect/OverMelee")
@@ -231,6 +275,8 @@ HeartOverlay = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthHeart
 Heart = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthHeart")
 HeartPlayer = NodePath("OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HeartMotion")
 ManaPlayer = NodePath("OverUI/MarginContainer/VBoxContainer/Mana/ManaStar/ManaMotion")
+MoneyPlayer = NodePath("WulfrumChip/AnimationPlayer")
+moneyCounter = NodePath("MoneyLabel")
 Hotbar = NodePath("OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect")
 BuffSlots = NodePath("OverUI/BuffSlots")
 InventoryUI = NodePath("InventoryUI")
@@ -1425,6 +1471,27 @@ texture = ExtResource("36_x18jd")
 libraries = {
 "": SubResource("AnimationLibrary_h3pb8")
 }
+
+[node name="WulfrumChip" type="TextureRect" parent="."]
+offset_left = 64.0
+offset_top = 16.0
+offset_right = 104.0
+offset_bottom = 56.0
+pivot_offset = Vector2(20, 20)
+texture = ExtResource("37_u26p8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WulfrumChip"]
+libraries = {
+"": SubResource("AnimationLibrary_yjbcg")
+}
+
+[node name="MoneyLabel" type="Label" parent="."]
+offset_left = 112.0
+offset_top = 24.0
+offset_right = 236.0
+offset_bottom = 54.0
+text = "0"
+label_settings = SubResource("LabelSettings_dsgnc")
 
 [connection signal="timeout" from="OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HeatBeat" to="." method="HeartBeat"]
 [connection signal="pressed" from="InventoryUI/VBoxContainer/MainTabButton" to="." method="MainTabButtonPressed"]

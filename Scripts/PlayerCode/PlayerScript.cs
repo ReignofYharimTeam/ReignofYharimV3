@@ -105,14 +105,29 @@ public partial class PlayerScript : CharacterBody2D
 		// Add the gravity
 		if (!IsOnFloor())
 		{
-			if (Input.IsActionPressed("Player_SlamDown") && !GameManager.playerGUI.inventoryOpened)
+			if (Input.IsActionPressed("Player_SlamDown") && !GameManager.playerGUI.inventoryOpened && GameManager.CanSlam)
+			{
 				velocity = GameManager.CalculatePlayerSlamVelocity(velocity, GetGravity(), (float)delta, slamSpeed, slamSpeedCoefficient);
+			}
 			else
+			{
 				velocity = GameManager.CalculateGravity(velocity, GetGravity(), (float)delta);
+            }
 		}
 
+        if (Input.IsActionPressed("Player_SlamDown") && !GameManager.playerGUI.inventoryOpened)
+        {
+            SetCollisionLayerValue(2, false);
+            SetCollisionMaskValue(2, false);
+        }
+        else
+        {
+            SetCollisionLayerValue(2, true);
+            SetCollisionMaskValue(2, true);
+        }
 
-		if (GameManager.CurrentlySelectedHotbar.Equals(HotbarValues.Melee) && GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.InHandUpdate();
+
+        if (GameManager.CurrentlySelectedHotbar.Equals(HotbarValues.Melee) && GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.InHandUpdate();
 
 		if (!GameManager.playerGUI.inventoryOpened && !GameManager.playerGUI.equipmentChestOpened)
 		{

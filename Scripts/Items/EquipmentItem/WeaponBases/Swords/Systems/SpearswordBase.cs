@@ -8,23 +8,15 @@ public partial class SpearswordBase : MeleeItemBase
 
     [Export(PropertyHint.Range, "1,10,0.1,or_greater")] public float ParryMultiplier = 5f;
 
-    public bool ParryAttempt = false;
-    public bool parried = false;
     public float TargetDegree = 0;
 
     public override void onInteractionJustPressed()
     {
-        if (stateSwitchable)
+        if (!ParryAttempt && !Parried)
         {
             Swinginging = true;
             MeleeHandle.Tree.Set(SWINGING, Swinginging);
         }
-    }
-
-    public override void onInteractionKeyRelease()
-    {
-        Swinginging = false;
-        MeleeHandle.Tree.Set(SWINGING, Swinginging);
     }
 
     public override void onAltInteractionJustPressed()
@@ -40,10 +32,10 @@ public partial class SpearswordBase : MeleeItemBase
     {
         base.ToggleStateSwitchable(value);
 
-        if (parried && stateSwitchable)
+        if (Parried && stateSwitchable)
         {
-            parried = false;
-            MeleeHandle.Tree.Set(SPEARSWORD_PARRIED, parried);
+            Parried = false;
+            MeleeHandle.Tree.Set(SPEARSWORD_PARRIED, Parried);
         }
 
         TargetDegree = 0;
@@ -63,7 +55,12 @@ public partial class SpearswordBase : MeleeItemBase
         {
             GameManager.playerScript.canFlip = false;
 
-            Vector2 Cpos = GameManager.manager.GetGlobalMousePosition();
+            Vector2 Cpos;
+            if (GameManager.lastInput.Equals(LastInput.KBM)) Cpos = GameManager.manager.GetGlobalMousePosition();
+            else Cpos = GameManager.cameraController.Position;
+
+            Cpos.X += 1;
+
             if (Cpos.X > GameManager.playerScript.Position.X)
                 TargetDegree = Mathf.Atan((Cpos.Y - GameManager.playerScript.Position.Y) / (Cpos.X - GameManager.playerScript.Position.X));
             else
@@ -71,6 +68,12 @@ public partial class SpearswordBase : MeleeItemBase
             TargetDegree = Mathf.RadToDeg(TargetDegree);
         }
         else GameManager.playerScript.canFlip = true;
+    }
+
+    public override void PlayerInputDebounce()
+    {
+        Swinginging = false;
+        MeleeHandle.Tree.Set(SWINGING, Swinginging);
     }
 
     public override void InHandUpdate()
@@ -95,9 +98,9 @@ public partial class SpearswordBase : MeleeItemBase
         }
         else if (ParryAttempt)
         {
-            parried = true;
+            Parried = true;
             ParryAttempt = false;
-            MeleeHandle.Tree.Set(SPEARSWORD_PARRIED, parried);
+            MeleeHandle.Tree.Set(SPEARSWORD_PARRIED, Parried);
             MeleeHandle.Tree.Set(SPEARSWORD_PARRY, ParryAttempt);
             GameManager.cameraController.Hitstop(0.1f, true, true, true);
 

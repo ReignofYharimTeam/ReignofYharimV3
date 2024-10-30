@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://klb4f07hsqmx" path="res://GameObjects/Items/Equipment/Melee/LongSword/DubiousBlade.tscn" id="1_qoo4p"]
 [ext_resource type="Texture2D" uid="uid://dekuxqroxt7te" path="res://Assets/Textures/ItemTextures/WeaponTextures/LongSwordTextures/DubiousBlade.png" id="2_wfwd8"]
-[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/LongswordBase.cs" id="3_ylu0w"]
+[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/Systems/LongswordBase.cs" id="3_ylu0w"]
 
 [resource]
 script = ExtResource("3_ylu0w")

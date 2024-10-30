@@ -5,7 +5,7 @@ using System;
 public partial class BreakableCrate : Area2D
 {
 	[Export] Sprite2D CrateTexture;
-	[Export] GpuParticles2D DestroyedParticles;
+	[Export] Array<GpuParticles2D> DestroyedParticles = new Array<GpuParticles2D>();
 	[Export] ItemBase Item;
     [Export] int MaxDrop;
 
@@ -22,7 +22,10 @@ public partial class BreakableCrate : Area2D
 				GameManager.AddItemToInventory(ItemStack.SpawnItemStack(Item, (uint) Mathf.RoundToInt(Helpers.GetRandomNumberBetween(1, MaxDrop))));
 
 				CrateTexture.Visible = false;
-				DestroyedParticles.Emitting = true;
+                foreach (var particle in DestroyedParticles)
+                {
+                    particle.Emitting = true;
+                }
 			}
         }
     }

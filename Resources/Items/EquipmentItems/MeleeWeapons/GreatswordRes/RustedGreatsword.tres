@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://deedixakh7oux" path="res://GameObjects/Items/Equipment/Melee/GreatSword/RustedGreatsword.tscn" id="1_ni54f"]
 [ext_resource type="Texture2D" uid="uid://b5vsx2vyqhkn3" path="res://Assets/Textures/ItemTextures/WeaponTextures/GreatSwordTextures/Rusty_Greatsword_GreatSword.png" id="2_65o2j"]
-[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/GreatswordBase.cs" id="3_u5rp4"]
+[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/Systems/GreatswordBase.cs" id="3_u5rp4"]
 
 [resource]
 script = ExtResource("3_u5rp4")

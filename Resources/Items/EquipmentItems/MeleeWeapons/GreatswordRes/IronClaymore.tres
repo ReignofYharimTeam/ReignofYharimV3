@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://v0eghi0iyxfc" path="res://GameObjects/Items/Equipment/Melee/GreatSword/IronClaymore.tscn" id="1_x68gv"]
 [ext_resource type="Texture2D" uid="uid://c1ohoxm0j8w6i" path="res://Assets/Textures/ItemTextures/WeaponTextures/GreatSwordTextures/IronGreatsword.png" id="2_ygd1g"]
-[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/GreatswordBase.cs" id="3_q05f6"]
+[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/Systems/GreatswordBase.cs" id="3_q05f6"]
 
 [resource]
 script = ExtResource("3_q05f6")

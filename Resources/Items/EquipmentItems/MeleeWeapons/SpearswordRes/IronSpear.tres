@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://coq5lkkuenbmm" path="res://GameObjects/Items/Equipment/Melee/SpearSword/IronSpear.tscn" id="1_bbvjr"]
 [ext_resource type="Texture2D" uid="uid://birmjr80muypu" path="res://Assets/Textures/ItemTextures/WeaponTextures/SpearTextures/IronSpear.png" id="2_juvs3"]
-[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/SpearswordBase.cs" id="3_65lhs"]
+[ext_resource type="Script" path="res://Scripts/Items/EquipmentItem/WeaponBases/Swords/Systems/SpearswordBase.cs" id="3_65lhs"]
 
 [resource]
 script = ExtResource("3_65lhs")
