@@ -52,6 +52,8 @@ public partial class GreatswordBase : MeleeItemBase
             parryAttempting = false;
             MeleeHandle.Tree.Set(GREATSWORD_PARRY, parryAttempting);
         }
+
+        GameManager.playerScript.canFlip = value;
     }
 
     public override void PlayerInputDebounce()

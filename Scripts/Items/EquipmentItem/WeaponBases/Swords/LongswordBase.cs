@@ -46,6 +46,8 @@ public partial class LongswordBase : MeleeItemBase
             MeleeHandle.Tree.Set(LONGSWORD_PARRY, parryAttempt);
         }
 
+        GameManager.playerScript.canFlip = value;
+        
         base.ToggleStateSwitchable(value);
     }
 
