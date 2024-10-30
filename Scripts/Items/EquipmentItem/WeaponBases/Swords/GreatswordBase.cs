@@ -14,17 +14,11 @@ public partial class GreatswordBase : MeleeItemBase
 
     public override void onInteractionJustPressed()
     {
-        if (stateSwitchable)
+        if (!parryAttempting && !parrying)
         {
             Swinginging = true;
             MeleeHandle.Tree.Set(SWINGING, Swinginging);
         }
-    }
-
-    public override void onInteractionKeyRelease()
-    {
-        Swinginging = false;
-        MeleeHandle.Tree.Set(SWINGING, Swinginging);
     }
 
     public override void onAltInteractionJustPressed()
@@ -58,6 +52,12 @@ public partial class GreatswordBase : MeleeItemBase
             parryAttempting = false;
             MeleeHandle.Tree.Set(GREATSWORD_PARRY, parryAttempting);
         }
+    }
+
+    public override void PlayerInputDebounce()
+    {
+        Swinginging = false;
+        MeleeHandle.Tree.Set(SWINGING, Swinginging);
     }
 
     public override void onHitboxHit(NPCHitBox hitBox, MeleeItemHurtBox hurtBox)

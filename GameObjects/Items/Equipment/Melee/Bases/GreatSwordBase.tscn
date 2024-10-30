@@ -38,7 +38,7 @@ _data = {
 
 [node name="GreatSwordBase" type="Node2D" node_paths=PackedStringArray("hurtBox", "Tree")]
 rotation = 1.5708
-scale = Vector2(0.999834, 0.999834)
+scale = Vector2(0.99707, 0.99707)
 script = ExtResource("1_ijynx")
 hurtBox = []
 Tree = NodePath("AnimationTree")
