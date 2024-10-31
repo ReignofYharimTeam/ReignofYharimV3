@@ -5,10 +5,10 @@
 
 [resource]
 script = ExtResource("1_od7vm")
-BuffID = "SpearParry"
+BuffID = "SpearMastery"
 BuffImg = ExtResource("1_rlvcj")
-BuffName = "Spear Parry"
-BuffDescription = "guh lmao"
+BuffName = "Spear Mastery"
+BuffDescription = "Your melee attacks are empowered!"
 durationInSeconds = 1
 infiniteDuration = false
 GENERIC_speedMultiplierPercentage = 0.0
