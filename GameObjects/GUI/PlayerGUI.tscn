@@ -152,16 +152,16 @@ _data = {
 "RESET": SubResource("Animation_v0wt3")
 }
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_t3i4s"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_x5f1h"]
 gradient = SubResource("Gradient_ykrk5")
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_yi7sc"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_s80bp"]
 gradient = SubResource("Gradient_15kkl")
 
-[sub_resource type="CurveTexture" id="CurveTexture_tl02g"]
+[sub_resource type="CurveTexture" id="CurveTexture_swv2i"]
 curve = SubResource("Curve_f5ocl")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bsv4r"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_l3sib"]
 particle_flag_disable_z = true
 emission_shape = 3
 emission_box_extents = Vector3(46, 1, 0)
@@ -178,9 +178,9 @@ damping_min = 5.0
 damping_max = 5.0
 scale_min = 0.1
 scale_max = 0.5
-scale_curve = SubResource("CurveTexture_tl02g")
-color_ramp = SubResource("GradientTexture1D_yi7sc")
-color_initial_ramp = SubResource("GradientTexture1D_t3i4s")
+scale_curve = SubResource("CurveTexture_swv2i")
+color_ramp = SubResource("GradientTexture1D_s80bp")
+color_initial_ramp = SubResource("GradientTexture1D_x5f1h")
 
 [sub_resource type="Animation" id="Animation_tpbvx"]
 resource_name = "ManaMotion"
@@ -425,21 +425,21 @@ stretch_margin_right = 2
 texture_under = ExtResource("4_owlbk")
 texture_over = ExtResource("4_owlbk")
 texture_progress = ExtResource("5_7pwd1")
-texture_progress_offset = Vector2(4, 2)
+texture_progress_offset = Vector2(4, 3)
 
 [node name="HealthOverlay" type="Sprite2D" parent="OverUI/MarginContainer/VBoxContainer/Health/HealthBar"]
-modulate = Color(0.384314, 1, 1, 1)
 clip_children = 1
 position = Vector2(48.5, 12.5)
 texture = ExtResource("5_7pwd1")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="OverUI/MarginContainer/VBoxContainer/Health/HealthBar/HealthOverlay"]
-modulate = Color(1, 0.270082, 0.246221, 1)
-position = Vector2(8.833, 9.08)
+modulate = Color(1, 0.654002, 0.612175, 1)
+position = Vector2(8.16666, 10.1667)
 amount = 80
 process_material = SubResource("ParticleProcessMaterial_dwob5")
 texture = ExtResource("20_mbg4e")
 lifetime = 1.5
+preprocess = 5.0
 
 [node name="HealthHeart" type="TextureRect" parent="OverUI/MarginContainer/VBoxContainer/Health"]
 layout_mode = 1
@@ -511,11 +511,12 @@ texture = ExtResource("8_6khx5")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="OverUI/MarginContainer/VBoxContainer/Mana/ManaBar/ManaOverlay"]
 modulate = Color(0.537255, 0.6, 1, 1)
-position = Vector2(-1.2667, 10)
+position = Vector2(6.16665, 12.8333)
 amount = 80
-process_material = SubResource("ParticleProcessMaterial_bsv4r")
+process_material = SubResource("ParticleProcessMaterial_l3sib")
 texture = ExtResource("20_mbg4e")
 lifetime = 1.5
+preprocess = 5.0
 
 [node name="ManaStar" type="TextureRect" parent="OverUI/MarginContainer/VBoxContainer/Mana"]
 layout_mode = 1
