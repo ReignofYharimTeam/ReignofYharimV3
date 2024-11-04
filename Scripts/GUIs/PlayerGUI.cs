@@ -93,6 +93,8 @@ public partial class PlayerGUI : CanvasLayer
     [Export] public Control Flash;
     [Export] public AnimationPlayer FlashAnimator;
 
+    [Export] public PackedScene buffSlot;
+
     public CurrentOpenTab CurrentTab = CurrentOpenTab.Closed;
     public int CurrentlySelectedInvSlot = 0;
 

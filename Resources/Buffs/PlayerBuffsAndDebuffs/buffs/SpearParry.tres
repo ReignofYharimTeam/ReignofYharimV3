@@ -1,12 +1,12 @@
 [gd_resource type="Resource" load_steps=3 format=3 uid="uid://ds0s3cs4g531u"]
 
-[ext_resource type="Script" path="res://Scripts/Buffs/Systems/Buff.cs" id="1_od7vm"]
-[ext_resource type="Texture2D" uid="uid://d6aagemeg57c" path="res://Assets/Textures/ItemTextures/WeaponTextures/SpearTextures/Quartz_Spear.png" id="1_rlvcj"]
+[ext_resource type="Texture2D" uid="uid://birmjr80muypu" path="res://Assets/Textures/ItemTextures/WeaponTextures/SpearTextures/IronSpear.png" id="1_5ibue"]
+[ext_resource type="Script" path="res://Scripts/Buffs/Systems/PlayerBuff.cs" id="1_nr8nc"]
 
 [resource]
-script = ExtResource("1_od7vm")
+script = ExtResource("1_nr8nc")
 BuffID = "SpearMastery"
-BuffImg = ExtResource("1_rlvcj")
+BuffImg = ExtResource("1_5ibue")
 BuffName = "Spear Mastery"
 BuffDescription = "Your melee attacks are empowered!"
 durationInSeconds = 1

@@ -1,7 +1,7 @@
 ﻿using Godot;
 using System;
 
-public partial class ElectrifiedDebuff : Buff
+public partial class ElectrifiedDebuff : PlayerBuff
 {
     [Export] public int damage;
 

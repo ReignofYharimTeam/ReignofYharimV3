@@ -1,4 +1,4 @@
-[gd_scene load_steps=52 format=3 uid="uid://tk53bql4t0yb"]
+[gd_scene load_steps=53 format=3 uid="uid://tk53bql4t0yb"]
 
 [ext_resource type="Script" path="res://Scripts/GUIs/PlayerGUI.cs" id="1_6f0f7"]
 [ext_resource type="Texture2D" uid="uid://dgy103hcwuf2x" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryBottom.png" id="2_b7efn"]
@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://dc4wp36y2y8qr" path="res://Assets/Textures/UITextures/InventoryUI/EquipmentTabSelected.png" id="14_e6u13"]
 [ext_resource type="Texture2D" uid="uid://bb5bqx4wbu0ux" path="res://Assets/Textures/UITextures/InventoryUI/InventoryTabUnselected.png" id="15_t7d3r"]
 [ext_resource type="Texture2D" uid="uid://bgrutycgls8i3" path="res://Assets/Textures/UITextures/InventoryUI/InventoryTabSelected.png" id="16_4hbq3"]
+[ext_resource type="PackedScene" uid="uid://cyrfwppgnebas" path="res://GameObjects/GUI/BuffSlot.tscn" id="17_um3m3"]
 [ext_resource type="Texture2D" uid="uid://dep2jk05msu0u" path="res://Assets/Textures/UITextures/InventoryUI/MaterialUnselected.png" id="18_ws22h"]
 [ext_resource type="Texture2D" uid="uid://8onyyikacaow" path="res://Assets/Textures/UITextures/InventoryUI/MaterialSelected.png" id="19_cqpwb"]
 [ext_resource type="Texture2D" uid="uid://bgxid6oqesh08" path="res://Assets/Textures/UITextures/InventoryUI/IngredientUnselected.png" id="20_k4ykw"]
@@ -301,6 +302,7 @@ EquipmentChestEquipmentSlotGrid = NodePath("EquipmentChestUI/NinePatchRect2/Scro
 EquipmentChestDescriptionLabel = NodePath("EquipmentChestDescriptionLabel")
 Flash = NodePath("Flash")
 FlashAnimator = NodePath("Flash/Epilepsy")
+buffSlot = ExtResource("17_um3m3")
 
 [node name="OverUI" type="Control" parent="."]
 layout_mode = 3

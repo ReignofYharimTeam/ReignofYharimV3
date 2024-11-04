@@ -1,11 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://du7w2ysm6fpiy"]
+[gd_scene load_steps=10 format=3 uid="uid://du7w2ysm6fpiy"]
 
 [ext_resource type="Script" path="res://Scripts/GameManager.cs" id="1_fcbhq"]
 [ext_resource type="PackedScene" uid="uid://tc0eouch7sy8" path="res://GameObjects/Player/Player.tscn" id="2_pdsoj"]
 [ext_resource type="Texture2D" uid="uid://b4p7tfo25vjhr" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryTopMeleeSelected.png" id="3_qgec8"]
 [ext_resource type="PackedScene" uid="uid://c1ik3broq2gn4" path="res://GameObjects/Player/MainCamera.tscn" id="3_wpdiu"]
 [ext_resource type="Texture2D" uid="uid://6418ade4nc5" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryTopRangedSelected.png" id="4_ejkwc"]
-[ext_resource type="PackedScene" uid="uid://b6fyf5nnuvx5b" path="res://GameObjects/Buffs/BuffSystem.tscn" id="4_icl10"]
 [ext_resource type="Texture2D" uid="uid://bi7slo6t8gnue" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryTopMagicSelected.png" id="5_3mlv6"]
 [ext_resource type="Resource" uid="uid://ds0s3cs4g531u" path="res://Resources/Buffs/PlayerBuffsAndDebuffs/buffs/SpearParry.tres" id="6_a4mdl"]
 [ext_resource type="PackedScene" uid="uid://tk53bql4t0yb" path="res://GameObjects/GUI/PlayerGUI.tscn" id="6_br7sj"]
@@ -32,7 +31,5 @@ texture_scale = 0.5
 [node name="MainCamera" parent="." instance=ExtResource("3_wpdiu")]
 process_callback = 0
 position_smoothing_speed = 15.0
-
-[node name="BuffSystem" parent="." instance=ExtResource("4_icl10")]
 
 [node name="PlayerGUI" parent="." instance=ExtResource("6_br7sj")]

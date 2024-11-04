@@ -1,7 +1,7 @@
 ﻿using Godot;
 using System;
 
-public partial class Buff : Resource
+public partial class PlayerBuff : Resource
 {
     [Export] public string BuffID;
     [Export] public Texture2D BuffImg;

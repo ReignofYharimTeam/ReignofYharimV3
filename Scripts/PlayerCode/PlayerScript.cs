@@ -63,7 +63,7 @@ public partial class PlayerScript : CharacterBody2D
 		if (!invulnerable && !meleeInvulnerablility)
 		{
 			playerAudio.Play();
-			health = Mathf.FloorToInt(health - (damage * (1 / GameManager.buffSystem.GENERIC_damageReductionMultiplierPercentage)));
+			health = Mathf.FloorToInt(health - (damage * (1 / GameManager.manager.GENERIC_damageReductionMultiplierPercentage)));
 			if (health <= 0)
 			{
 				OnPlayerDeath();
