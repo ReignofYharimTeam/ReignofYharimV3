@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://ex35blx2i5nn"]
+
+[ext_resource type="Script" path="res://Scripts/Buffs/Systems/PlayerBuff.cs" id="1_8ytuc"]
+
+[resource]
+script = ExtResource("1_8ytuc")
+BuffID = ""
+BuffName = ""
+BuffDescription = ""
+durationInSeconds = 30
+infiniteDuration = false
+GENERIC_speedMultiplierPercentage = 0.0
+GENERIC_maxHealthMultiplierPercentage = 0.0
+GENERIC_accelerationMultiplierPercentage = 0.0
+GENERIC_damageMultiplierPercentage = 0.0
+GENERIC_jumpVelocityMultiplierPercentage = 0.0
+GENERIC_damageReductionMultiplierPercentage = 0.0

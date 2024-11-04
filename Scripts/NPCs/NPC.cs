@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 using System;
 
 public partial class NPC : CharacterBody2D
@@ -10,6 +11,7 @@ public partial class NPC : CharacterBody2D
     [Export] public bool Invulnerable = true;
     [Export] public bool TakesKnockback = false;
     [Export] public bool canBeStunned = false;
+    [Export] bool CanBuffAffect = false;
     [Export] public float StunSeconds = 2;
     [Export] public float ShortStunSeconds = 0.5f;
 
@@ -19,6 +21,7 @@ public partial class NPC : CharacterBody2D
     [Export] public PackedScene BloodParticles;
     [Export] public PackedScene StunParticles;
     [Export] public GpuParticles2D StunnedParticles;
+    [Export] public Array<EnemyBuff> Buffs;
 
     public int health;
     public bool parryable = false;
@@ -43,6 +46,7 @@ public partial class NPC : CharacterBody2D
 
     public override void _Ready()
     {
+        Buffs = new Array<EnemyBuff>();
         health = MaxHealth;
 
         AIStart();
@@ -50,6 +54,17 @@ public partial class NPC : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
+        foreach (var buff in Buffs)
+        {
+            buff.buffActionOnUpdate(this);
+            buff.durationInSeconds -= delta;
+            if (buff.durationInSeconds <= 0)
+            {
+                buff.buffOnEnd(this);
+                Buffs.Remove(buff);
+            }
+        }
+
         Vector2 velocity = Velocity;
 
 
@@ -156,5 +171,11 @@ public partial class NPC : CharacterBody2D
                 iFrameImmune = false;
             });
         }
+    }
+
+    public void addBuff(EnemyBuff buff)
+    {
+        buff.buffOnStart(this);
+        Buffs.Add(buff);
     }
 }

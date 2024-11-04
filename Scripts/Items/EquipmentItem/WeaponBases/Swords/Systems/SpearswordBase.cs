@@ -111,7 +111,7 @@ public partial class SpearswordBase : MeleeItemBase
             hitBox.AddChild(stunParticles);
             stunParticles.Emitting = true;
 
-            GameManager.buffSystem.addBuff<Buff>(GameManager.manager.SpearParryBuff);
+            GameManager.manager.addBuff<PlayerBuff>(GameManager.manager.SpearParryBuff);
         }
     }
 }

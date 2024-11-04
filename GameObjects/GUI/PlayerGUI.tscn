@@ -1,4 +1,4 @@
-[gd_scene load_steps=52 format=3 uid="uid://tk53bql4t0yb"]
+[gd_scene load_steps=65 format=3 uid="uid://tk53bql4t0yb"]
 
 [ext_resource type="Script" path="res://Scripts/GUIs/PlayerGUI.cs" id="1_6f0f7"]
 [ext_resource type="Texture2D" uid="uid://dgy103hcwuf2x" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryBottom.png" id="2_b7efn"]
@@ -20,9 +20,11 @@
 [ext_resource type="Texture2D" uid="uid://dc4wp36y2y8qr" path="res://Assets/Textures/UITextures/InventoryUI/EquipmentTabSelected.png" id="14_e6u13"]
 [ext_resource type="Texture2D" uid="uid://bb5bqx4wbu0ux" path="res://Assets/Textures/UITextures/InventoryUI/InventoryTabUnselected.png" id="15_t7d3r"]
 [ext_resource type="Texture2D" uid="uid://bgrutycgls8i3" path="res://Assets/Textures/UITextures/InventoryUI/InventoryTabSelected.png" id="16_4hbq3"]
+[ext_resource type="PackedScene" uid="uid://cyrfwppgnebas" path="res://GameObjects/GUI/BuffSlot.tscn" id="17_um3m3"]
 [ext_resource type="Texture2D" uid="uid://dep2jk05msu0u" path="res://Assets/Textures/UITextures/InventoryUI/MaterialUnselected.png" id="18_ws22h"]
 [ext_resource type="Texture2D" uid="uid://8onyyikacaow" path="res://Assets/Textures/UITextures/InventoryUI/MaterialSelected.png" id="19_cqpwb"]
 [ext_resource type="Texture2D" uid="uid://bgxid6oqesh08" path="res://Assets/Textures/UITextures/InventoryUI/IngredientUnselected.png" id="20_k4ykw"]
+[ext_resource type="Texture2D" uid="uid://4a5bkn7a8jld" path="res://Assets/Textures/ParticleTextures/BubbleParticle.png" id="20_mbg4e"]
 [ext_resource type="Texture2D" uid="uid://c3iawd2rql6e7" path="res://Assets/Textures/UITextures/InventoryUI/IngredientSelected.png" id="21_ctma5"]
 [ext_resource type="Texture2D" uid="uid://bi0cdhi4e3wdg" path="res://Assets/Textures/UITextures/InventoryUI/KeyItemUnselected.png" id="22_kalqy"]
 [ext_resource type="Texture2D" uid="uid://c31f83ubq4cv0" path="res://Assets/Textures/UITextures/InventoryUI/KeyItemSelected.png" id="23_5xh8e"]
@@ -37,6 +39,52 @@
 [ext_resource type="PackedScene" uid="uid://30nk043yhd44" path="res://GameObjects/GUI/AccessorySlot.tscn" id="32_ru82d"]
 [ext_resource type="Texture2D" uid="uid://c4w3pcnbq2o8" path="res://Assets/Textures/MiscTextures/Black.png" id="36_x18jd"]
 [ext_resource type="Texture2D" uid="uid://6bmu2h6i46m7" path="res://Assets/Textures/ItemTextures/MaterialTextures/WulfrumScrap.png" id="37_u26p8"]
+
+[sub_resource type="Gradient" id="Gradient_ykrk5"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.705882, 0.705882, 0.705882, 1, 0.784314, 0.784314, 0.784314, 1, 1, 1, 1, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_japje"]
+gradient = SubResource("Gradient_ykrk5")
+
+[sub_resource type="Gradient" id="Gradient_15kkl"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mssxi"]
+gradient = SubResource("Gradient_15kkl")
+
+[sub_resource type="Curve" id="Curve_f5ocl"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25, 0.9), 1.0, 1.0, 0, 0, Vector2(0.5, 0.65), 0.0, 0.0, 0, 0, Vector2(0.75, 0.9), -1.0, -1.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+metadata/_snap_enabled = true
+metadata/_snap_count = 20
+
+[sub_resource type="CurveTexture" id="CurveTexture_t7fcj"]
+curve = SubResource("Curve_f5ocl")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dwob5"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(53, 1, 0)
+angle_min = -720.0
+angle_max = 720.0
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 5.0
+initial_velocity_max = 20.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+gravity = Vector3(0, 0, 0)
+damping_min = 5.0
+damping_max = 5.0
+scale_min = 0.1
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_t7fcj")
+color_ramp = SubResource("GradientTexture1D_mssxi")
+color_initial_ramp = SubResource("GradientTexture1D_japje")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4d6k"]
 shader = ExtResource("7_hx6yg")
@@ -68,7 +116,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 2.5, 5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(576, 0), Vector2(576, -2), Vector2(576, 0)]
+"values": [Vector2(576, -1), Vector2(576, -2), Vector2(576, -1)]
 }
 
 [sub_resource type="Animation" id="Animation_v0wt3"]
@@ -104,6 +152,36 @@ _data = {
 "RESET": SubResource("Animation_v0wt3")
 }
 
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_x5f1h"]
+gradient = SubResource("Gradient_ykrk5")
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_s80bp"]
+gradient = SubResource("Gradient_15kkl")
+
+[sub_resource type="CurveTexture" id="CurveTexture_swv2i"]
+curve = SubResource("Curve_f5ocl")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_l3sib"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(46, 1, 0)
+angle_min = -720.0
+angle_max = 720.0
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 5.0
+initial_velocity_max = 20.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+gravity = Vector3(0, 0, 0)
+damping_min = 5.0
+damping_max = 5.0
+scale_min = 0.1
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_swv2i")
+color_ramp = SubResource("GradientTexture1D_s80bp")
+color_initial_ramp = SubResource("GradientTexture1D_x5f1h")
+
 [sub_resource type="Animation" id="Animation_tpbvx"]
 resource_name = "ManaMotion"
 length = 6.0
@@ -130,7 +208,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 3, 6),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(-17, 2), Vector2(-17, 0), Vector2(-17, 2)]
+"values": [Vector2(-25, -6), Vector2(-25, -7), Vector2(-25, -6)]
 }
 
 [sub_resource type="Animation" id="Animation_f3dt4"]
@@ -301,6 +379,7 @@ EquipmentChestEquipmentSlotGrid = NodePath("EquipmentChestUI/NinePatchRect2/Scro
 EquipmentChestDescriptionLabel = NodePath("EquipmentChestDescriptionLabel")
 Flash = NodePath("Flash")
 FlashAnimator = NodePath("Flash/Epilepsy")
+buffSlot = ExtResource("17_um3m3")
 
 [node name="OverUI" type="Control" parent="."]
 layout_mode = 3
@@ -336,17 +415,31 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -40.0
+offset_left = -106.0
 offset_bottom = 40.0
 grow_horizontal = 0
-value = 39.0
+value = 100.0
 fill_mode = 1
 stretch_margin_left = 2
 stretch_margin_right = 2
 texture_under = ExtResource("4_owlbk")
 texture_over = ExtResource("4_owlbk")
 texture_progress = ExtResource("5_7pwd1")
-texture_progress_offset = Vector2(8, 3)
+texture_progress_offset = Vector2(4, 3)
+
+[node name="HealthOverlay" type="Sprite2D" parent="OverUI/MarginContainer/VBoxContainer/Health/HealthBar"]
+clip_children = 1
+position = Vector2(48.5, 12.5)
+texture = ExtResource("5_7pwd1")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="OverUI/MarginContainer/VBoxContainer/Health/HealthBar/HealthOverlay"]
+modulate = Color(1, 0.654002, 0.612175, 1)
+position = Vector2(8.16666, 10.1667)
+amount = 80
+process_material = SubResource("ParticleProcessMaterial_dwob5")
+texture = ExtResource("20_mbg4e")
+lifetime = 1.5
+preprocess = 5.0
 
 [node name="HealthHeart" type="TextureRect" parent="OverUI/MarginContainer/VBoxContainer/Health"]
 layout_mode = 1
@@ -397,18 +490,33 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
+offset_left = -102.0
+offset_top = -5.0
+offset_right = -9.0
+offset_bottom = 35.0
 grow_horizontal = 0
-value = 52.0
+value = 100.0
 fill_mode = 1
 stretch_margin_left = 2
 stretch_margin_right = 2
 texture_under = ExtResource("7_jgt1y")
 texture_over = ExtResource("7_jgt1y")
 texture_progress = ExtResource("8_6khx5")
-texture_progress_offset = Vector2(8, 3)
-tint_progress = Color(0.357571, 0.468953, 0.843972, 1)
+texture_progress_offset = Vector2(4, 2)
+
+[node name="ManaOverlay" type="Sprite2D" parent="OverUI/MarginContainer/VBoxContainer/Mana/ManaBar"]
+clip_children = 1
+position = Vector2(46.5, 11.5)
+texture = ExtResource("8_6khx5")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="OverUI/MarginContainer/VBoxContainer/Mana/ManaBar/ManaOverlay"]
+modulate = Color(0.537255, 0.6, 1, 1)
+position = Vector2(6.16665, 12.8333)
+amount = 80
+process_material = SubResource("ParticleProcessMaterial_l3sib")
+texture = ExtResource("20_mbg4e")
+lifetime = 1.5
+preprocess = 5.0
 
 [node name="ManaStar" type="TextureRect" parent="OverUI/MarginContainer/VBoxContainer/Mana"]
 layout_mode = 1
@@ -416,10 +524,10 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -17.0
-offset_right = 7.0
-offset_bottom = 22.0
+offset_right = 13.0
+offset_bottom = 30.0
 grow_horizontal = 0
-pivot_offset = Vector2(12, 11)
+pivot_offset = Vector2(15, 15)
 size_flags_horizontal = 8
 size_flags_vertical = 0
 texture = ExtResource("9_en06i")
