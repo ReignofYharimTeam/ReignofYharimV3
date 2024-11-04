@@ -228,7 +228,7 @@ public partial class GameManager : Node2D
 
         for (int i = 0; i < ActiveBuffs.Count; i++)
         {
-            ActiveBuffs[i].buff.buffActionOnUpdate();
+            ActiveBuffs[i].buff.buffActionOnUpdate(delta);
             ActiveBuffs[i].SecondsLeft -= delta;
             buffGUISlots[i].GetNode<BuffSlot>(".").buffLabel.Text = Mathf.RoundToInt(ActiveBuffs[i].SecondsLeft).ToString();
 

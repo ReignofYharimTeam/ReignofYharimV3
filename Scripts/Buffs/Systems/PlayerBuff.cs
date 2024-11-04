@@ -18,7 +18,7 @@ public partial class PlayerBuff : Resource
     [Export] public float GENERIC_jumpVelocityMultiplierPercentage;
     [Export] public float GENERIC_damageReductionMultiplierPercentage;
 
-    public virtual void buffActionOnUpdate() { /*...*/ }
+    public virtual void buffActionOnUpdate(double Delta) { /*...*/ }
     public virtual void buffOnStart() { /*...*/ }
     public virtual void buffOnEnd() { /*...*/ }
 }
