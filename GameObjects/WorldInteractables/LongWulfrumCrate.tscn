@@ -1,7 +1,8 @@
-[gd_scene load_steps=20 format=3 uid="uid://m3ayylutld0l"]
+[gd_scene load_steps=21 format=3 uid="uid://m3ayylutld0l"]
 
 [ext_resource type="Script" path="res://Scripts/WorldInteractables/BreakableCrate/BreakableCrate.cs" id="1_882rc"]
 [ext_resource type="Texture2D" uid="uid://oadh4hujqvni" path="res://Assets/Textures/WorldInteractables/BreakableCrates/LongWulfrumBox.png" id="2_40iea"]
+[ext_resource type="Resource" uid="uid://knd67qkm31l1" path="res://Resources/Items/InventoryItems/Materials/WulfrumPlating.tres" id="2_nasno"]
 [ext_resource type="Texture2D" uid="uid://bm15i0i0myoal" path="res://Assets/Textures/ParticleTextures/Crates/Crate_piece_W1.png" id="3_agshf"]
 [ext_resource type="Texture2D" uid="uid://ddpbmgyavbh7t" path="res://Assets/Textures/ParticleTextures/Crates/Crate_piece_W2.png" id="4_41rj6"]
 [ext_resource type="Texture2D" uid="uid://46wm6ryfv8ce" path="res://Assets/Textures/ParticleTextures/Crates/Crate_piece_W3.png" id="5_s1wne"]
@@ -97,6 +98,8 @@ collision_mask = 512
 script = ExtResource("1_882rc")
 CrateTexture = NodePath("LongWulfrumBox")
 DestroyedParticles = [NodePath("GPUParticles2D"), NodePath("GPUParticles2D2"), NodePath("GPUParticles2D3"), NodePath("GPUParticles2D4"), NodePath("GPUParticles2D5")]
+Item = ExtResource("2_nasno")
+MaxDrop = 2
 
 [node name="LongWulfrumBox" type="Sprite2D" parent="."]
 texture = ExtResource("2_40iea")

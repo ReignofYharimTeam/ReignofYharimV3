@@ -5,14 +5,14 @@
 
 [resource]
 script = ExtResource("2_rd4xj")
-damage = 1
+damage = 2
 BuffID = "ElectrifiedDebuff"
 BuffImg = ExtResource("1_n1tl8")
 BuffName = "Electrified"
-BuffDescription = "Zap zap zap or something idk"
-durationInSeconds = 5
+BuffDescription = "Electricity halts your movement and damages you!"
+durationInSeconds = 3
 infiniteDuration = false
-GENERIC_speedMultiplierPercentage = -0.1
+GENERIC_speedMultiplierPercentage = -0.2
 GENERIC_maxHealthMultiplierPercentage = 0.0
 GENERIC_accelerationMultiplierPercentage = 0.0
 GENERIC_damageMultiplierPercentage = 0.0
