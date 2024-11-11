@@ -3,6 +3,7 @@ using System;
 
 public partial class GluttonBug : NPC
 {
+	//Jay- I either refactor this for readablity, or edit it
 	private Sprite2D sprite;
 	private ShaderMaterial material;
 	private RayCast2D leftCast;
@@ -51,10 +52,11 @@ public partial class GluttonBug : NPC
 
 		if (Helpers.DistanceBetweenTwoVectors(Position, GameManager.playerScript.Position) < 40)
 		{
+			//Jay's interpretation of this: if the player is within 40 units of the enemy, the bug spotted the player
 			spotted = true;
 		}
 
-		if (attacking)
+		if (attacking)//Jay- if the bug is attacking and on the floor, the player can damage it, and it's not attacking anymore
 		{
 			if (IsOnFloor())
 			{
@@ -63,7 +65,7 @@ public partial class GluttonBug : NPC
 			}
 		}
 
-		if (spotted)
+		if (spotted)//Jay- this causes the bug to face the player by calculating the player's position relative to the bug's position
 		{
 			if (GameManager.playerScript.Position.X > Position.X)
 			{
@@ -77,7 +79,7 @@ public partial class GluttonBug : NPC
 			}
 		}
 
-		if (!attacking && !JumpAttackDebounce)
+		if (!attacking && !JumpAttackDebounce)//Jay- Idk what the fuck a debounce is
 			velocity.X = Mathf.MoveToward(velocity.X, direction * speed, DeltaTime * speed);
 
 		if (Helpers.DistanceBetweenTwoVectors(Position, GameManager.playerScript.Position) < 50)

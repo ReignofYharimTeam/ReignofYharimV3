@@ -415,8 +415,9 @@ position = Vector2(144, -8)
 scale = Vector2(2, 5)
 SceneTransitioningTo = ExtResource("12_8van7")
 
-[node name="WulfrumCrate" parent="." instance=ExtResource("12_b30i3")]
+[node name="WulfrumCrate" parent="." node_paths=PackedStringArray("DestroyedParticles") instance=ExtResource("12_b30i3")]
 position = Vector2(64, 8)
+DestroyedParticles = []
 Item = ExtResource("13_x6prx")
 MaxDrop = 3
 

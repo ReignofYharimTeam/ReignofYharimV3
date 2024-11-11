@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dlf6ugu2pir28"]
+
+[ext_resource type="Script" path="res://Scripts/Modules/Enemies/AI/EnemyAi.cs" id="1_3r5fp"]
+
+[node name="EnemyAI" type="Node2D"]
+script = ExtResource("1_3r5fp")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]

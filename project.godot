@@ -208,6 +208,16 @@ Player_CamRight={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="Terrain"
+2d_physics/layer_2="Player"
+2d_physics/layer_3="PlayerAttacks"
+2d_physics/layer_4="Enemies"
+2d_physics/layer_5="EnemyAttacks"
+2d_physics/layer_6="NPCS"
+2d_physics/layer_7="Interactables"
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0

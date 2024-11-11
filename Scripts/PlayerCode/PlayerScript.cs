@@ -3,7 +3,7 @@ using System;
 
 public partial class PlayerScript : CharacterBody2D
 {
-	[Export] public float frictionCoefficient = 0.5f;
+	[Export] public float frictionCoefficient = 0.2f;
 	[Export] public float accelerationCoefficient = .3f;
 	[Export] public float baseAccelerationCoefficient = .3f;
 	[Export] public float maxSpeed = 170.0f;
@@ -129,6 +129,8 @@ public partial class PlayerScript : CharacterBody2D
 
         if (GameManager.CurrentlySelectedHotbar.Equals(HotbarValues.Melee) && GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.InHandUpdate();
 
+
+		// This can be modularized into it's own node and script, and then attached to the player.
 		if (!GameManager.playerGUI.inventoryOpened && !GameManager.playerGUI.equipmentChestOpened)
 		{
 			// Weapon interactions
@@ -246,13 +248,13 @@ public partial class PlayerScript : CharacterBody2D
 				jumpTimeTimer.Start();
 			}
 
-			if (Jumping && Input.IsActionPressed("Player_Jump"))
+			if (Jumping && Input.IsActionPressed("Player_Jump")) 
 			{
 				velocity.Y = jumpVelocity;
 			}
 		}
 
-		// Basic bitch movement lmao
+		// Basic bitch movement lmao //Jay - Refactor This
 		if (Input.IsActionPressed("Player_RightMovement") && Input.IsActionPressed("Player_LeftMovement"))
 			velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
 		else if (Input.IsActionPressed("Player_RightMovement") && !GameManager.playerGUI.inventoryOpened && !GameManager.playerGUI.equipmentChestOpened)

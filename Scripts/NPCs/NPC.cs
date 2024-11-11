@@ -6,7 +6,7 @@ public partial class NPC : CharacterBody2D
 {
     [Export] public int MaxHealth = 100;
     [Export] public int ContactDamage = 2;
-    [Export] public bool CanContactDamage = false;
+    [Export] public bool CanContactDamage = false; // TODO: Remove contact damage as a whole
     [Export] public bool DiesInWater = true; // TODO: ADD WATER
     [Export] public bool Invulnerable = true;
     [Export] public bool TakesKnockback = false;
