@@ -401,7 +401,7 @@ tile_set = SubResource("TileSet_yafs2")
 metadata/_edit_group_ = true
 
 [node name="EquipmentChest" parent="." instance=ExtResource("8_hlwnf")]
-position = Vector2(-176, 0)
+position = Vector2(-176, 7)
 
 [node name="GluttonBug" parent="." instance=ExtResource("9_tx5gi")]
 position = Vector2(-64, -16)

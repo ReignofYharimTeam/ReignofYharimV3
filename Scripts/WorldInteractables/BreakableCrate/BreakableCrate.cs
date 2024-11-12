@@ -15,10 +15,12 @@ public partial class BreakableCrate : Area2D
 	{
         foreach (var area in GetOverlappingAreas())
         {
-			MeleeItemHurtBox box = area.GetNodeOrNull<MeleeItemHurtBox>(".");
-            if (box != null && GameManager.MeleeItemEquipped.Attacking && !broken)
+			bool attacking = GameManager.MeleeItemEquipped.Attacking;
+			MeleeItemHurtBox boxArea = area.GetNodeOrNull<MeleeItemHurtBox>(".");
+			
+            if (boxArea != null && attacking && !broken)
 			{
-				broken = true;
+				broken = true;//Jay- does this do anything?
 				GameManager.AddItemToInventory(ItemStack.SpawnItemStack(Item, (uint) Mathf.RoundToInt(Helpers.GetRandomNumberBetween(1, MaxDrop))));
 
 				CrateTexture.Visible = false;

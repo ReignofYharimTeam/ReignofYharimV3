@@ -1,8 +1,11 @@
 using Godot;
+using Microsoft.VisualBasic;
 using System;
 
 public partial class PlayerScript : CharacterBody2D
-{
+{ //Jay- This is the player script(duh), It's a mix of movement, weapon interactions, and other things. It can be modularized and refactored.
+
+	[ExportCategory("Player Movement")]
 	[Export] public float frictionCoefficient = 0.2f;
 	[Export] public float accelerationCoefficient = .3f;
 	[Export] public float baseAccelerationCoefficient = .3f;
@@ -12,8 +15,9 @@ public partial class PlayerScript : CharacterBody2D
 	[Export] public float baseJumpVelocity = -170.0f;
 	[Export] public float slamSpeedCoefficient = 5f;
 	[Export] public float slamSpeed = 350.0f;
-	[Export] public bool Jumping = false;
+	public bool Jumping = false;
 
+	[ExportCategory("Player Misc")]//Jay- for now this is classified as misc
 	[Export] public Node2D Hand;
 	[Export] public AudioStreamPlayer playerAudio;
 
@@ -58,8 +62,8 @@ public partial class PlayerScript : CharacterBody2D
 	Timer timer;
 	Timer jumpTimeTimer;
 
-	public void Damage(int damage)
-	{
+	public void Damage(int damage) //Jaay- Basic damage function, the parameter is the amount of damage taken.
+	{//Jay- If the player isn't invulnerable and the player isn't in melee invulnerability, then play the player damage audio and take damage.
 		if (!invulnerable && !meleeInvulnerablility)
 		{
 			playerAudio.Play();
@@ -85,19 +89,22 @@ public partial class PlayerScript : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
+		bool inventoryOpened = GameManager.playerGUI.inventoryOpened;
+		bool equipmentChestOpened = GameManager.playerGUI.equipmentChestOpened;
+		Vector2 controllerCameraDirection = GameManager.cameraController.controllerCameraDirection;
         GameManager.cameraController.controllerCameraDirection = Vector2.Zero;
 
-        if (Input.IsActionPressed("Player_CamUp") || Input.IsActionPressed("Player_CamDown") ||
+        if (Input.IsActionPressed("Player_CamUp") || Input.IsActionPressed("Player_CamDown") || //Jay- Can this be replaced with GetVector() Input?
             Input.IsActionPressed("Player_CamLeft") || Input.IsActionPressed("Player_CamRight"))
         {
             GameManager.lastInput = LastInput.controller;
 
             Input.MouseMode = Input.MouseModeEnum.Hidden;
 
-            if (Input.IsActionPressed("Player_CamUp")) GameManager.cameraController.controllerCameraDirection.Y -= 1;
-            if (Input.IsActionPressed("Player_CamDown")) GameManager.cameraController.controllerCameraDirection.Y += 1;
-            if (Input.IsActionPressed("Player_CamLeft")) GameManager.cameraController.controllerCameraDirection.X -= 1;
-            if (Input.IsActionPressed("Player_CamRight")) GameManager.cameraController.controllerCameraDirection.X += 1;
+            if (Input.IsActionPressed("Player_CamUp")) controllerCameraDirection.Y -= 1; //Jay- this may also be able to be replaced with GetVector() Input.
+            if (Input.IsActionPressed("Player_CamDown")) controllerCameraDirection.Y += 1;
+            if (Input.IsActionPressed("Player_CamLeft")) controllerCameraDirection.X -= 1;
+            if (Input.IsActionPressed("Player_CamRight")) controllerCameraDirection.X += 1;
         }
 
         Vector2 velocity = Velocity;
@@ -105,7 +112,7 @@ public partial class PlayerScript : CharacterBody2D
 		// Add the gravity
 		if (!IsOnFloor())
 		{
-			if (Input.IsActionPressed("Player_SlamDown") && !GameManager.playerGUI.inventoryOpened && GameManager.CanSlam)
+			if (Input.IsActionPressed("Player_SlamDown") && !inventoryOpened && GameManager.CanSlam)
 			{
 				velocity = GameManager.CalculatePlayerSlamVelocity(velocity, GetGravity(), (float)delta, slamSpeed, slamSpeedCoefficient);
 			}
@@ -115,8 +122,8 @@ public partial class PlayerScript : CharacterBody2D
             }
 		}
 
-        if (Input.IsActionPressed("Player_SlamDown") && !GameManager.playerGUI.inventoryOpened)
-        {
+        if (Input.IsActionPressed("Player_SlamDown") && !inventoryOpened) //Jay- if slam down is pressed and the inventory isn't opened
+        {//Jay- Set the collision layer and mask to 2, so the player can go through the floor. I think lol
             SetCollisionLayerValue(2, false);
             SetCollisionMaskValue(2, false);
         }
@@ -126,12 +133,12 @@ public partial class PlayerScript : CharacterBody2D
             SetCollisionMaskValue(2, true);
         }
 
-
+		//Jay- If the players current hotbar slot is a melee weapon and the melee weapon isn't unequipped(Null), then update the weapon.(It's in your hand now)
         if (GameManager.CurrentlySelectedHotbar.Equals(HotbarValues.Melee) && GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.InHandUpdate();
 
 
-		// This can be modularized into it's own node and script, and then attached to the player.
-		if (!GameManager.playerGUI.inventoryOpened && !GameManager.playerGUI.equipmentChestOpened)
+		//Jay- This can be modularized into it's own node and script, and then attached to the player.
+		if (!inventoryOpened && !equipmentChestOpened)
 		{
 			// Weapon interactions
 			if (Input.IsActionJustPressed("Weapon_InteractionOne"))
@@ -257,9 +264,9 @@ public partial class PlayerScript : CharacterBody2D
 		// Basic bitch movement lmao //Jay - Refactor This
 		if (Input.IsActionPressed("Player_RightMovement") && Input.IsActionPressed("Player_LeftMovement"))
 			velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
-		else if (Input.IsActionPressed("Player_RightMovement") && !GameManager.playerGUI.inventoryOpened && !GameManager.playerGUI.equipmentChestOpened)
+		else if (Input.IsActionPressed("Player_RightMovement") && !inventoryOpened && !equipmentChestOpened)
 			velocity.X = Mathf.MoveToward(velocity.X, maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
-		else if (Input.IsActionPressed("Player_LeftMovement") && !GameManager.playerGUI.inventoryOpened && !GameManager.playerGUI.equipmentChestOpened)
+		else if (Input.IsActionPressed("Player_LeftMovement") && !inventoryOpened && !equipmentChestOpened)
 			velocity.X = Mathf.MoveToward(velocity.X, -maxSpeed, (float)delta * maxSpeed / accelerationCoefficient);
 		else velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta * maxSpeed / frictionCoefficient);
 
@@ -271,8 +278,8 @@ public partial class PlayerScript : CharacterBody2D
             }
             else
             {
-                if (GameManager.cameraController.controllerCameraDirection.X > 0) flipped = false;
-                else if (GameManager.cameraController.controllerCameraDirection.X < 0) flipped = true;
+                if (controllerCameraDirection.X > 0) flipped = false;
+                else if (controllerCameraDirection.X < 0) flipped = true;
             }
 
 		Velocity = velocity;
@@ -281,7 +288,7 @@ public partial class PlayerScript : CharacterBody2D
 
     public override void _Input(InputEvent @event)
     {
-        if (@event is InputEventMouseMotion)
+        if (@event is InputEventMouseMotion)//Jay- If you move the mouse, the set inputs are keyboard and mouse
         {
             Input.MouseMode = Input.MouseModeEnum.Visible;
             GameManager.lastInput = LastInput.KBM;

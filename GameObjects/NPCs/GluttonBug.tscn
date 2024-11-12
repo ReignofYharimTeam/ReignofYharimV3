@@ -18,8 +18,9 @@ shader_parameter/AlphaChannelMultiplier = 0.0
 [sub_resource type="CanvasTexture" id="CanvasTexture_oms63"]
 diffuse_texture = ExtResource("1_c1jfa")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8csug"]
-size = Vector2(32, 12)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pgexb"]
+radius = 7.0
+height = 32.0
 
 [sub_resource type="Animation" id="Animation_7aw4r"]
 length = 0.001
@@ -80,8 +81,9 @@ texture = SubResource("CanvasTexture_oms63")
 hframes = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 1.5)
-shape = SubResource("RectangleShape2D_8csug")
+position = Vector2(0, 0.5)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_pgexb")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -105,10 +107,11 @@ scale = Vector2(3.5, 2)
 scale = Vector2(2.7, 1)
 
 [node name="TextureProgressBar" parent="." instance=ExtResource("6_4yd32")]
-offset_left = -20.0
-offset_top = -17.8
-offset_right = 60.0
-offset_bottom = 22.2
+offset_left = -15.0
+offset_top = -16.0
+offset_right = 65.0
+offset_bottom = 24.0
+scale = Vector2(0.35, 0.175)
 
 [node name="StunnedParticles" parent="." instance=ExtResource("7_attrd")]
 position = Vector2(-8, 0)

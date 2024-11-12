@@ -4,6 +4,8 @@ using System;
 public partial class GluttonBug : NPC
 {
 	//Jay- I either refactor this for readablity, or edit it
+	//Jay- All comments added are my own thoughts, they are all subject to change and are not final.
+	//Jay- Keep in mind they could be completely wrong as well.
 	private Sprite2D sprite;
 	private ShaderMaterial material;
 	private RayCast2D leftCast;
@@ -30,6 +32,8 @@ public partial class GluttonBug : NPC
 
 	public override Vector2 AI(float DeltaTime, Vector2 velocity)
 	{
+		Vector2 playerPosition = GameManager.playerScript.Position; //Jay- I'm just going to use this variable to make the code more readable
+
 		if (CanDamage)
 		{
 			redflash = Mathf.Clamp(redflash + 1f, 0, 1f);
@@ -39,7 +43,7 @@ public partial class GluttonBug : NPC
 			redflash = Mathf.Clamp(redflash - 1f, 0, 1f);
 		}
 
-		if (rightCast.IsColliding())
+		if (rightCast.IsColliding()) //Jay- if the right or left raycast is colliding, the sprite will flip in the opposite direction
 		{
 			sprite.FlipH = false;
 			direction = -1;
@@ -50,7 +54,7 @@ public partial class GluttonBug : NPC
 			direction = 1;
 		}
 
-		if (Helpers.DistanceBetweenTwoVectors(Position, GameManager.playerScript.Position) < 40)
+		if (Helpers.DistanceBetweenTwoVectors(Position, playerPosition) < 40)
 		{
 			//Jay's interpretation of this: if the player is within 40 units of the enemy, the bug spotted the player
 			spotted = true;
@@ -67,7 +71,7 @@ public partial class GluttonBug : NPC
 
 		if (spotted)//Jay- this causes the bug to face the player by calculating the player's position relative to the bug's position
 		{
-			if (GameManager.playerScript.Position.X > Position.X)
+			if (playerPosition.X > Position.X)
 			{
 				direction = 1;
 				sprite.FlipH = true;
@@ -82,18 +86,19 @@ public partial class GluttonBug : NPC
 		if (!attacking && !JumpAttackDebounce)//Jay- Idk what the fuck a debounce is
 			velocity.X = Mathf.MoveToward(velocity.X, direction * speed, DeltaTime * speed);
 
-		if (Helpers.DistanceBetweenTwoVectors(Position, GameManager.playerScript.Position) < 50)
+		if (Helpers.DistanceBetweenTwoVectors(Position, playerPosition) < 50)
 		{
 			if (!attacking && !JumpAttackDebounce)
 			{
 				attacking = true;
 				CanDamage = true;
 				JumpAttackDebounce = true;
-				Vector2 vel = (GameManager.playerScript.Position - Position).Normalized();
+				Vector2 normalizedPosition = (playerPosition - Position).Normalized();
+				//Jay- replaced "vel" with "normalizedPosition" (I think that's what epic meant)
 
-				if (vel.Y < -0.8f)
+				if (normalizedPosition.Y < -0.8f)
 				{
-					vel.Y = -80f;
+					normalizedPosition.Y = -80f;
 				}
 
 				velocity.X = speed * 2 * direction;
@@ -105,7 +110,7 @@ public partial class GluttonBug : NPC
 				});
 			}
 		}
-		material.SetDeferred("AlphaChannelMultiplier", redflash);
+		material.SetDeferred("AlphaChannelMultiplier", redflash); //Jay- I think this makes the bug flash red
 
 		return velocity;
 

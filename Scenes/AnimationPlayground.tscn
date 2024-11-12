@@ -63,7 +63,7 @@ texture = ExtResource("1_t4dxb")
 
 [node name="LongSwordHandle" type="Node2D" parent="."]
 visible = false
-scale = Vector2(0.994605, 0.994605)
+scale = Vector2(0.993753, 0.993753)
 
 [node name="WulfrumSaberLongSword" type="Sprite2D" parent="LongSwordHandle"]
 position = Vector2(15, 0)
@@ -76,13 +76,12 @@ libraries = {
 }
 tree_root = ExtResource("3_0kr23")
 parameters/conditions/Parry = false
-parameters/conditions/ParryBuffer = false
 parameters/conditions/ParrySuccess = false
 parameters/conditions/Swinging = false
 
 [node name="GreatSwordHandle" type="Node2D" parent="."]
 visible = false
-scale = Vector2(0.994528, 0.994528)
+scale = Vector2(0.993691, 0.993691)
 
 [node name="WulfrumSaberLongSword" type="Sprite2D" parent="GreatSwordHandle"]
 position = Vector2(20, 0)
