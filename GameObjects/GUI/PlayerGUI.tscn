@@ -326,7 +326,7 @@ font_size = 32
 outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 
-[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "MoneyPlayer", "moneyCounter", "Hotbar", "BuffSlots", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel", "Flash", "FlashAnimator")]
+[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "MoneyPlayer", "moneyCounter", "Hotbar", "BuffSlots", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel", "ItemNotifier", "ItemNotifierLabel", "Flash", "FlashAnimator")]
 layer = 2
 script = ExtResource("1_6f0f7")
 OverMelee = NodePath("OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect/OverMelee")
@@ -377,6 +377,8 @@ EquipmentChestMagicButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContai
 EquipmentChestAccessoryButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContainer/AccessoryButton")
 EquipmentChestEquipmentSlotGrid = NodePath("EquipmentChestUI/NinePatchRect2/ScrollContainer/GridContainer")
 EquipmentChestDescriptionLabel = NodePath("EquipmentChestDescriptionLabel")
+ItemNotifier = NodePath("ItemNotifier")
+ItemNotifierLabel = NodePath("ItemNotifier/Label")
 Flash = NodePath("Flash")
 FlashAnimator = NodePath("Flash/Epilepsy")
 buffSlot = ExtResource("17_um3m3")
@@ -1591,6 +1593,32 @@ offset_right = 236.0
 offset_bottom = 54.0
 text = "0"
 label_settings = SubResource("LabelSettings_dsgnc")
+
+[node name="ItemNotifier" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -517.0
+offset_top = -199.0
+offset_right = -477.0
+offset_bottom = -159.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="ItemNotifier"]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 10.0
+offset_right = 76.0
+offset_bottom = 59.0
+theme_override_colors/font_color = Color(0.745098, 0.0862745, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 36
 
 [connection signal="timeout" from="OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HeatBeat" to="." method="HeartBeat"]
 [connection signal="pressed" from="InventoryUI/VBoxContainer/MainTabButton" to="." method="MainTabButtonPressed"]

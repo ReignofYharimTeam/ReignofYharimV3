@@ -400,7 +400,7 @@ color = Color(0.197937, 0.197937, 0.197937, 1)
 position = Vector2(-1148, 84)
 
 [node name="LongWoodCrate" parent="." instance=ExtResource("7_5va26")]
-position = Vector2(-1212, 84)
+position = Vector2(-1207, 78)
 
 [node name="WoodCrate2" parent="." instance=ExtResource("6_kr74a")]
 position = Vector2(2025, 179)
@@ -425,3 +425,15 @@ position = Vector2(6738, -159)
 
 [node name="GluttonBug4" parent="." instance=ExtResource("4_wpl8p")]
 position = Vector2(8319, -890)
+
+[node name="WoodCrate3" parent="." instance=ExtResource("6_kr74a")]
+position = Vector2(-1105, 84)
+
+[node name="WoodCrate4" parent="." instance=ExtResource("6_kr74a")]
+position = Vector2(-1071, 84)
+
+[node name="WoodCrate5" parent="." instance=ExtResource("6_kr74a")]
+position = Vector2(-608, 68)
+
+[node name="WoodCrate6" parent="." instance=ExtResource("6_kr74a")]
+position = Vector2(-547, 68)
