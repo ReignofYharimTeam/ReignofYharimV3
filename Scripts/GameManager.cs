@@ -77,6 +77,7 @@ public partial class GameManager : Node2D
 
 	// Metroidvania powerups
 	public static bool CanSlam = false;
+	public static bool SuckBeamActive = false;
 
 
 	public static Vector2 CalculateGravity(Vector2 currentVel, Vector2 GravityVector, float deltaTime, float? TerminalVel = null)
@@ -165,7 +166,7 @@ public partial class GameManager : Node2D
 		Timer NotifierTimer = new();
 		GD.Print("Item Found!"); //Jay- Debugging
 		ItemNotifier.Visible = true;
-		ItemNotifier.GetChild<Label>(0).Text = $"{item.Num} {item.Item.ItemName} Obtained!";
+		ItemNotifier.GetChild<Label>(0).Text = $"{item.Num} {item.Item.ItemName} Obtained!".Capitalize();
 		ItemNotifier.AddChild(NotifierTimer);
 		NotifierTimer.OneShot = true;
 		NotifierTimer.Start(1.5f);

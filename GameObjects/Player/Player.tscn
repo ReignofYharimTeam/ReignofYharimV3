@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://tc0eouch7sy8"]
+[gd_scene load_steps=12 format=3 uid="uid://tc0eouch7sy8"]
 
 [ext_resource type="Script" path="res://Scripts/PlayerCode/PlayerScript.cs" id="1_7bor8"]
 [ext_resource type="Texture2D" uid="uid://co7b0cplc78er" path="res://Assets/Textures/PlayerTextures/Player.png" id="1_nvdgw"]
@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://c44ms2yioixpx" path="res://Assets/Sounds/SFX/PlayerHit1.wav" id="5_0eg1u"]
 [ext_resource type="AudioStream" uid="uid://df6ogmhs6tfw6" path="res://Assets/Sounds/SFX/PlayerHit2.wav" id="6_th1ac"]
 [ext_resource type="AudioStream" uid="uid://di0s4tnf2wrxb" path="res://Assets/Sounds/SFX/PlayerHit3.wav" id="7_na3qq"]
+[ext_resource type="PackedScene" uid="uid://bvo7cxj1v4ncy" path="res://GameObjects/Particles/ManaSucker.tscn" id="8_fink1"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_u517h"]
 diffuse_texture = ExtResource("1_nvdgw")
@@ -21,7 +22,7 @@ stream_0/stream = ExtResource("5_0eg1u")
 stream_1/stream = ExtResource("6_th1ac")
 stream_2/stream = ExtResource("7_na3qq")
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("Hand", "playerAudio")]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("sucker", "Hand", "playerAudio")]
 disable_mode = 2
 collision_layer = 3
 collision_mask = 3
@@ -29,6 +30,7 @@ platform_on_leave = 2
 platform_floor_layers = 4278190081
 platform_wall_layers = 1
 script = ExtResource("1_7bor8")
+sucker = NodePath("Sucker")
 Hand = NodePath("Hand")
 playerAudio = NodePath("PlayerAudio")
 
@@ -58,6 +60,9 @@ position = Vector2(-5, 9)
 
 [node name="PlayerAudio" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamRandomizer_886bi")
+
+[node name="Sucker" parent="." node_paths=PackedStringArray("pullArea") instance=ExtResource("8_fink1")]
+pullArea = NodePath("../PlayerHitBox")
 
 [connection signal="timeout" from="CoyoteTimer" to="." method="onCoyoteTimerTimeOut"]
 [connection signal="timeout" from="JumpVerticalVelocityHeldTimer" to="." method="onJumpHeldTimerTimeOut"]

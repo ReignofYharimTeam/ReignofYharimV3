@@ -15,6 +15,7 @@ public partial class PlayerScript : CharacterBody2D
 	[Export] public float baseJumpVelocity = -170.0f;
 	[Export] public float slamSpeedCoefficient = 5f;
 	[Export] public float slamSpeed = 350.0f;
+	[Export] public ManaSucker sucker;
 	public bool Jumping = false;
 
 	[ExportCategory("Player Misc")]//Jay- for now this is classified as misc
@@ -91,23 +92,28 @@ public partial class PlayerScript : CharacterBody2D
 	{
 		bool inventoryOpened = GameManager.playerGUI.inventoryOpened;
 		bool equipmentChestOpened = GameManager.playerGUI.equipmentChestOpened;
-		Vector2 controllerCameraDirection = GameManager.cameraController.controllerCameraDirection;
-		GameManager.cameraController.controllerCameraDirection = Vector2.Zero;
+		Vector2 controllerCameraDirection = Vector2.Zero;
 		
-		if (Input.IsActionPressed("Player_CamUp") || Input.IsActionPressed("Player_CamDown") || //Jay- Can this be replaced with GetVector() Input?
+		//Epic- this may be refactored a lil
+		if (Input.IsActionPressed("Player_CamUp") || Input.IsActionPressed("Player_CamDown") || //Jay- Can this be replaced with GetVector() Input? //Epic- I gotchu
 			Input.IsActionPressed("Player_CamLeft") || Input.IsActionPressed("Player_CamRight"))
 		{
+            controllerCameraDirection = Input.GetVector("Player_CamLeft", "Player_CamRight", "Player_CamUp", "Player_CamDown");
+			GD.Print(Input.GetVector("Player_CamLeft", "Player_CamRight", "Player_CamUp", "Player_CamDown"));
 			GameManager.lastInput = LastInput.controller;
 
 			Input.MouseMode = Input.MouseModeEnum.Hidden;
 
-			if (Input.IsActionPressed("Player_CamUp")) controllerCameraDirection.Y -= 1; //Jay- this may also be able to be replaced with GetVector() Input.
-			if (Input.IsActionPressed("Player_CamDown")) controllerCameraDirection.Y += 1;
-			if (Input.IsActionPressed("Player_CamLeft")) controllerCameraDirection.X -= 1;
-			if (Input.IsActionPressed("Player_CamRight")) controllerCameraDirection.X += 1;
+			/* commented this out for the switch to getvector, this can be removed later if nothing breaks
+			 * if (Input.IsActionPressed("Player_CamUp")) controllerCameraDirection.Y -= 1; //Jay- this may also be able to be replaced with GetVector() Input.
+			 * if (Input.IsActionPressed("Player_CamDown")) controllerCameraDirection.Y += 1;
+			 * if (Input.IsActionPressed("Player_CamLeft")) controllerCameraDirection.X -= 1;
+			 * if (Input.IsActionPressed("Player_CamRight")) controllerCameraDirection.X += 1;
+			 */
 		}
+        GameManager.cameraController.controllerCameraDirection = controllerCameraDirection;
 
-		Vector2 velocity = Velocity;
+        Vector2 velocity = Velocity;
 
 		// Add the gravity
 		if (!IsOnFloor())
@@ -259,7 +265,34 @@ public partial class PlayerScript : CharacterBody2D
 			{
 				velocity.Y = jumpVelocity;
 			}
-		}
+
+			if (Input.IsActionPressed("Player_SuckMana"))
+			{
+                Vector2 Cpos;
+				float TargetDegree = 0;
+                if (GameManager.lastInput.Equals(LastInput.KBM)) Cpos = GameManager.manager.GetGlobalMousePosition();
+                else Cpos = GameManager.cameraController.Position;
+
+                Cpos.X += 1;
+
+                if (Cpos.X > GameManager.playerScript.Position.X)
+                    TargetDegree = Mathf.Atan((Cpos.Y - GameManager.playerScript.Position.Y) / (Cpos.X - GameManager.playerScript.Position.X));
+                else
+                    TargetDegree = -Mathf.Atan((Cpos.Y - GameManager.playerScript.Position.Y) / (Cpos.X - GameManager.playerScript.Position.X));
+                TargetDegree = Mathf.RadToDeg(TargetDegree);
+
+				sucker.RotationDegrees = TargetDegree;
+				sucker.particles.Emitting = true;
+
+				GameManager.SuckBeamActive = true;
+            }
+
+			if (Input.IsActionJustReleased("Player_SuckMana"))
+			{
+				sucker.particles.Emitting = false;
+				GameManager.SuckBeamActive = false;
+			}
+        }
 
 		// Basic bitch movement lmao //Jay - Refactor This
 		if (Input.IsActionPressed("Player_RightMovement") && Input.IsActionPressed("Player_LeftMovement"))
