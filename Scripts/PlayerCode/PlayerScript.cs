@@ -15,6 +15,7 @@ public partial class PlayerScript : CharacterBody2D
 	[Export] public float baseJumpVelocity = -170.0f;
 	[Export] public float slamSpeedCoefficient = 5f;
 	[Export] public float slamSpeed = 350.0f;
+	[Export] public ManaSucker sucker;
 	public bool Jumping = false;
 
 	[ExportCategory("Player Misc")]//Jay- for now this is classified as misc
@@ -264,7 +265,34 @@ public partial class PlayerScript : CharacterBody2D
 			{
 				velocity.Y = jumpVelocity;
 			}
-		}
+
+			if (Input.IsActionPressed("Player_SuckMana"))
+			{
+                Vector2 Cpos;
+				float TargetDegree = 0;
+                if (GameManager.lastInput.Equals(LastInput.KBM)) Cpos = GameManager.manager.GetGlobalMousePosition();
+                else Cpos = GameManager.cameraController.Position;
+
+                Cpos.X += 1;
+
+                if (Cpos.X > GameManager.playerScript.Position.X)
+                    TargetDegree = Mathf.Atan((Cpos.Y - GameManager.playerScript.Position.Y) / (Cpos.X - GameManager.playerScript.Position.X));
+                else
+                    TargetDegree = -Mathf.Atan((Cpos.Y - GameManager.playerScript.Position.Y) / (Cpos.X - GameManager.playerScript.Position.X));
+                TargetDegree = Mathf.RadToDeg(TargetDegree);
+
+				sucker.RotationDegrees = TargetDegree;
+				sucker.particles.Emitting = true;
+
+				GameManager.SuckBeamActive = true;
+            }
+
+			if (Input.IsActionJustReleased("Player_SuckMana"))
+			{
+				sucker.particles.Emitting = false;
+				GameManager.SuckBeamActive = false;
+			}
+        }
 
 		// Basic bitch movement lmao //Jay - Refactor This
 		if (Input.IsActionPressed("Player_RightMovement") && Input.IsActionPressed("Player_LeftMovement"))

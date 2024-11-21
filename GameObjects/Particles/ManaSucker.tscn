@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3 uid="uid://bvo7cxj1v4ncy"]
+
+[ext_resource type="Texture2D" uid="uid://4nhfxybab23s" path="res://Assets/Textures/ParticleTextures/Fog.png" id="1_aiq6i"]
+[ext_resource type="Script" path="res://Scripts/Particle/ManaSucker.cs" id="2_1n0m6"]
+
+[sub_resource type="Curve" id="Curve_euim8"]
+min_value = -1.0
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 0), 1.0, 1.0, 0, 0, Vector2(1, 1), 1.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_rnteo"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 0, Vector2(1, 0), -1.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_xjqs0"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_s1oua"]
+colors = PackedColorArray(0.526784, 0.651234, 0.720194, 1, 1, 1, 1, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ntsgq"]
+radius = 16.0
+height = 96.0
+
+[node name="Sucker" type="Node2D" node_paths=PackedStringArray("particles")]
+script = ExtResource("2_1n0m6")
+particles = NodePath("CPUParticles2D")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+position = Vector2(88, 0)
+amount = 300
+lifetime = 0.3
+fract_delta = false
+local_coords = true
+texture = ExtResource("1_aiq6i")
+emission_shape = 2
+emission_sphere_radius = 16.0
+direction = Vector2(-1, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 300.0
+initial_velocity_max = 300.0
+radial_accel_min = -300.0
+radial_accel_max = -300.0
+tangential_accel_min = -150.0
+tangential_accel_max = 150.0
+tangential_accel_curve = SubResource("Curve_euim8")
+scale_amount_min = 0.1
+scale_amount_max = 0.1
+scale_amount_curve = SubResource("Curve_rnteo")
+color = Color(0.556863, 0.556863, 0.556863, 0.196078)
+color_ramp = SubResource("Gradient_xjqs0")
+color_initial_ramp = SubResource("Gradient_s1oua")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(48, 0)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_ntsgq")

@@ -77,6 +77,7 @@ public partial class GameManager : Node2D
 
 	// Metroidvania powerups
 	public static bool CanSlam = false;
+	public static bool SuckBeamActive = false;
 
 
 	public static Vector2 CalculateGravity(Vector2 currentVel, Vector2 GravityVector, float deltaTime, float? TerminalVel = null)

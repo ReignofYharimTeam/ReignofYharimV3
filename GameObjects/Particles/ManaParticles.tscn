@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://dwc7pifu4ifnb"]
+[gd_scene load_steps=10 format=3 uid="uid://dwc7pifu4ifnb"]
 
 [ext_resource type="Texture2D" uid="uid://4nhfxybab23s" path="res://Assets/Textures/ParticleTextures/Fog.png" id="1_7yppi"]
+[ext_resource type="Script" path="res://GameObjects/Particles/ManaParticles.cs" id="1_tb251"]
 [ext_resource type="Texture2D" uid="uid://dck7bk3vmflt5" path="res://Assets/Textures/ParticleTextures/Mana_mist.png" id="2_o0ktd"]
 [ext_resource type="Texture2D" uid="uid://bwyibwabu1d1u" path="res://Assets/Textures/ParticleTextures/SparkParticle.png" id="3_2krrc"]
 [ext_resource type="Texture2D" uid="uid://bet60x4v30tw6" path="res://Assets/Textures/MiscTextures/NeutralLight.webp" id="4_8i2cc"]
@@ -18,7 +19,11 @@ metadata/_snap_enabled = true
 [sub_resource type="Gradient" id="Gradient_qohxr"]
 colors = PackedColorArray(1, 1, 1, 0.501961, 1, 1, 1, 1)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_yuyv3"]
+radius = 20.0
+
 [node name="Node2D" type="Node2D"]
+script = ExtResource("1_tb251")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="."]
 amount = 100
@@ -86,3 +91,11 @@ color = Color(0.710048, 0.877231, 1, 1)
 energy = 1.25
 texture = ExtResource("4_8i2cc")
 texture_scale = 0.4
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_yuyv3")
+
+[connection signal="area_entered" from="Area2D" to="." method="Entered"]
+[connection signal="area_exited" from="Area2D" to="." method="Exited"]
