@@ -91,23 +91,28 @@ public partial class PlayerScript : CharacterBody2D
 	{
 		bool inventoryOpened = GameManager.playerGUI.inventoryOpened;
 		bool equipmentChestOpened = GameManager.playerGUI.equipmentChestOpened;
-		Vector2 controllerCameraDirection = GameManager.cameraController.controllerCameraDirection;
-		GameManager.cameraController.controllerCameraDirection = Vector2.Zero;
+		Vector2 controllerCameraDirection = Vector2.Zero;
 		
-		if (Input.IsActionPressed("Player_CamUp") || Input.IsActionPressed("Player_CamDown") || //Jay- Can this be replaced with GetVector() Input?
+		//Epic- this may be refactored a lil
+		if (Input.IsActionPressed("Player_CamUp") || Input.IsActionPressed("Player_CamDown") || //Jay- Can this be replaced with GetVector() Input? //Epic- I gotchu
 			Input.IsActionPressed("Player_CamLeft") || Input.IsActionPressed("Player_CamRight"))
 		{
+            controllerCameraDirection = Input.GetVector("Player_CamLeft", "Player_CamRight", "Player_CamUp", "Player_CamDown");
+			GD.Print(Input.GetVector("Player_CamLeft", "Player_CamRight", "Player_CamUp", "Player_CamDown"));
 			GameManager.lastInput = LastInput.controller;
 
 			Input.MouseMode = Input.MouseModeEnum.Hidden;
 
-			if (Input.IsActionPressed("Player_CamUp")) controllerCameraDirection.Y -= 1; //Jay- this may also be able to be replaced with GetVector() Input.
-			if (Input.IsActionPressed("Player_CamDown")) controllerCameraDirection.Y += 1;
-			if (Input.IsActionPressed("Player_CamLeft")) controllerCameraDirection.X -= 1;
-			if (Input.IsActionPressed("Player_CamRight")) controllerCameraDirection.X += 1;
+			/* commented this out for the switch to getvector, this can be removed later if nothing breaks
+			 * if (Input.IsActionPressed("Player_CamUp")) controllerCameraDirection.Y -= 1; //Jay- this may also be able to be replaced with GetVector() Input.
+			 * if (Input.IsActionPressed("Player_CamDown")) controllerCameraDirection.Y += 1;
+			 * if (Input.IsActionPressed("Player_CamLeft")) controllerCameraDirection.X -= 1;
+			 * if (Input.IsActionPressed("Player_CamRight")) controllerCameraDirection.X += 1;
+			 */
 		}
+        GameManager.cameraController.controllerCameraDirection = controllerCameraDirection;
 
-		Vector2 velocity = Velocity;
+        Vector2 velocity = Velocity;
 
 		// Add the gravity
 		if (!IsOnFloor())

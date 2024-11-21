@@ -15,7 +15,11 @@ public partial class BreakableCrate : Area2D
 	{
 		foreach (var area in GetOverlappingAreas())
 		{
-			bool attacking = GameManager.MeleeItemEquipped.Attacking;
+
+            /* Epic- Jay, meleeItemEquipped is sometimes null whenever no meleeitems are equipped,
+			 * i suggest only checking whether or not attacking is true when boxArea exists
+			*/
+            bool attacking = GameManager.MeleeItemEquipped.Attacking;
 			MeleeItemHurtBox boxArea = area.GetNodeOrNull<MeleeItemHurtBox>(".");
 			
 			if (boxArea != null && attacking && !broken)

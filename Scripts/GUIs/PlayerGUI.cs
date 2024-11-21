@@ -90,7 +90,7 @@ public partial class PlayerGUI : CanvasLayer
 	[Export] public GridContainer EquipmentChestEquipmentSlotGrid;
 	[Export] public RichTextLabel EquipmentChestDescriptionLabel;
 
-	[Export] public Control ItemNotifier;	
+	[Export] public Control ItemNotifier;
 	[Export] public Label ItemNotifierLabel;
 	[Export] public Control Flash;
 	[Export] public AnimationPlayer FlashAnimator;
