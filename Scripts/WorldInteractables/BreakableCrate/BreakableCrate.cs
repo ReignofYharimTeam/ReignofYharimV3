@@ -15,14 +15,9 @@ public partial class BreakableCrate : Area2D
 	{
 		foreach (var area in GetOverlappingAreas())
 		{
-
-            /* Epic- Jay, meleeItemEquipped is sometimes null whenever no meleeitems are equipped,
-			 * i suggest only checking whether or not attacking is true when boxArea exists
-			*/
-            bool attacking = GameManager.MeleeItemEquipped.Attacking;
 			MeleeItemHurtBox boxArea = area.GetNodeOrNull<MeleeItemHurtBox>(".");
 			
-			if (boxArea != null && attacking && !broken)
+			if (boxArea != null && GameManager.MeleeItemEquipped.Attacking && !broken)
 			{
 				broken = true;
 				//Jay- Is there a reason RandRange isn't being used here?
