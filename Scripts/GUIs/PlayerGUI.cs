@@ -96,6 +96,7 @@ public partial class PlayerGUI : CanvasLayer
 	[Export] public AnimationPlayer FlashAnimator;
 
 	[Export] public PackedScene buffSlot;
+	[Export] public TextureRect HurtAndManaFlashOverlay;
 
 	public CurrentOpenTab CurrentTab = CurrentOpenTab.Closed;
 	public int CurrentlySelectedInvSlot = 0;
@@ -109,7 +110,10 @@ public partial class PlayerGUI : CanvasLayer
 	public bool equipmentChestOpened = false;
 	public bool equipmentChestAccessoryEquipping = false;
 
-	public List<ItemSlot> InventorySlots;
+    private ShaderMaterial OverlayShaderMaterial;
+	public float OverlayAlpha;
+
+    public List<ItemSlot> InventorySlots;
 	public List<EquipmentSlot> EquipmentSlots;
 	public List<AccessorySlot> AccessorySlots;
 
@@ -125,6 +129,8 @@ public partial class PlayerGUI : CanvasLayer
 		InventorySlots = new List<ItemSlot>();
 		EquipmentSlots = new List<EquipmentSlot>();
 		AccessorySlots = new List<AccessorySlot>();
+
+		OverlayShaderMaterial = (ShaderMaterial)HurtAndManaFlashOverlay.Material;
 
 		foreach (var slot in InventoryTabGridContainer.GetChildren())
 		{
@@ -525,7 +531,10 @@ public partial class PlayerGUI : CanvasLayer
 				UnBeating = false;
 		}
 
+		OverlayAlpha = Mathf.MoveToward(OverlayAlpha, (1 - HealthPercentage) + HeartCrackVisibility, (float)delta * 4);
+
 		material.SetShaderParameter("AlphaChannelMultiplier", HeartCrackVisibility);
+		OverlayShaderMaterial.SetShaderParameter("AlphaChannelMultiplier", OverlayAlpha);
 	}
 
 
@@ -1061,5 +1070,10 @@ public partial class PlayerGUI : CanvasLayer
 			Beat = true;
 			BeatCount = 0;
 		}
+		else if (HealthPercentage <= 0) 
+		{
+            Beat = true;
+            BeatCount = 0;
+        }
 	}
 }

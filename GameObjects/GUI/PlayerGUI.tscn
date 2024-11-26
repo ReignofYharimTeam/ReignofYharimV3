@@ -52,8 +52,8 @@ noise = SubResource("FastNoiseLite_q5xro")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uw6e3"]
 shader = ExtResource("18_y7x2l")
-shader_parameter/AlphaChannelMultiplier = 1.0
-shader_parameter/whiterBlue = 0.25
+shader_parameter/AlphaChannelMultiplier = 0.0
+shader_parameter/whiterBlue = 0.7
 shader_parameter/whiterRed = 0.05
 shader_parameter/uvSpeed = 0.1
 shader_parameter/IsManaConsume = false
@@ -345,7 +345,7 @@ font_size = 32
 outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 
-[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "MoneyPlayer", "moneyCounter", "Hotbar", "BuffSlots", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel", "ItemNotifier", "ItemNotifierLabel", "Flash", "FlashAnimator")]
+[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "MoneyPlayer", "moneyCounter", "Hotbar", "BuffSlots", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel", "ItemNotifier", "ItemNotifierLabel", "Flash", "FlashAnimator", "HurtAndManaFlashOverlay")]
 layer = 2
 script = ExtResource("1_6f0f7")
 OverMelee = NodePath("OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect/OverMelee")
@@ -401,8 +401,9 @@ ItemNotifierLabel = NodePath("ItemNotifier/Label")
 Flash = NodePath("Flash")
 FlashAnimator = NodePath("Flash/Epilepsy")
 buffSlot = ExtResource("17_um3m3")
+HurtAndManaFlashOverlay = NodePath("HurtAndManaFlashOverlay")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="HurtAndManaFlashOverlay" type="TextureRect" parent="."]
 material = SubResource("ShaderMaterial_uw6e3")
 use_parent_material = true
 offset_right = 1920.0

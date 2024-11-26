@@ -12,8 +12,8 @@ uniform bool IsManaConsume;
 void fragment() {
 	vec4 tex = texture(TEXTURE, UV);
 	
-	vec2 UV1 = vec2(UV.x + TIME * uvSpeed, UV.y);
-	vec2 UV2 = vec2(UV.x - TIME * uvSpeed, UV.y);
+	vec2 UV1 = vec2(UV.x + TIME * uvSpeed, UV.y + TIME * uvSpeed);
+	vec2 UV2 = vec2(UV.x - TIME * uvSpeed, UV.y - TIME * uvSpeed);
 	vec2 UV3 = vec2(UV.x, UV.y + TIME * uvSpeed);
 	
 	vec4 noiseTex = texture(Noise, UV1);
@@ -28,15 +28,19 @@ void fragment() {
 	if (IsManaConsume)
 	{
 		COLOR = vec4(
-			whiterBlue + (0.0 * finalTex.r / 2.0), 
-			whiterBlue + (0.2 * finalTex.g / 2.0), 
-			whiterBlue + (1.0 * finalTex.b / 2.0),
-			tex.a
+			1.0 - whiterBlue + (0.0 * finalTex.r / 2.0), 
+			1.0 - whiterBlue + (0.2 * finalTex.g / 2.0), 
+			1.0 - whiterBlue + (1.0 * finalTex.b / 2.0),
+			tex.a * AlphaChannelMultiplier
 		);
-	} 
+	}
 	else 
 	{
-		COLOR = vec4(whiterRed + (0.75 * finalTex.r / 2.0), whiterRed, 
-			whiterRed, tex.a);
+		COLOR = vec4(
+			whiterRed + (0.75 * finalTex.r / 2.0), 
+			whiterRed,
+			whiterRed,
+			tex.a * AlphaChannelMultiplier
+		);
 	}
 }
