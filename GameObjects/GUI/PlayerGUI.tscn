@@ -1,4 +1,4 @@
-[gd_scene load_steps=70 format=3 uid="uid://tk53bql4t0yb"]
+[gd_scene load_steps=73 format=3 uid="uid://tk53bql4t0yb"]
 
 [ext_resource type="Script" path="res://Scripts/GUIs/PlayerGUI.cs" id="1_6f0f7"]
 [ext_resource type="Texture2D" uid="uid://dgy103hcwuf2x" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryBottom.png" id="2_b7efn"]
@@ -50,14 +50,37 @@ frequency = 0.05
 seamless = true
 noise = SubResource("FastNoiseLite_q5xro")
 
+[sub_resource type="Gradient" id="Gradient_yhixa"]
+colors = PackedColorArray(0, 0, 0, 1, 0.509286, 0.509286, 0.509286, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_igh1l"]
+noise_type = 3
+frequency = 0.0383
+fractal_type = 3
+fractal_octaves = 1
+fractal_lacunarity = 0.0
+fractal_gain = 0.0
+fractal_ping_pong_strength = -1.585
+domain_warp_enabled = true
+domain_warp_type = 2
+domain_warp_amplitude = 11.09
+domain_warp_frequency = 0.03
+domain_warp_fractal_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_77cu6"]
+width = 1920
+height = 1080
+seamless_blend_skirt = 1.0
+bump_strength = 0.0
+color_ramp = SubResource("Gradient_yhixa")
+noise = SubResource("FastNoiseLite_igh1l")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uw6e3"]
 shader = ExtResource("18_y7x2l")
 shader_parameter/AlphaChannelMultiplier = 0.0
-shader_parameter/whiterBlue = 0.7
-shader_parameter/whiterRed = 0.05
-shader_parameter/uvSpeed = 0.1
-shader_parameter/IsManaConsume = false
+shader_parameter/uvSpeed = 0.05
 shader_parameter/Noise = SubResource("NoiseTexture2D_tglrw")
+shader_parameter/Spikes = SubResource("NoiseTexture2D_77cu6")
 
 [sub_resource type="Gradient" id="Gradient_ykrk5"]
 offsets = PackedFloat32Array(0, 0.5, 1)

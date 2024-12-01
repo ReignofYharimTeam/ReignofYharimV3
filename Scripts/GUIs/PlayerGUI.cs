@@ -531,7 +531,7 @@ public partial class PlayerGUI : CanvasLayer
 				UnBeating = false;
 		}
 
-		OverlayAlpha = Mathf.MoveToward(OverlayAlpha, (1 - HealthPercentage) + HeartCrackVisibility, (float)delta * 4);
+		OverlayAlpha = Mathf.MoveToward(OverlayAlpha, (1 - HealthPercentage) + HeartCrackVisibility * 2f, (float)delta * 8);
 
 		material.SetShaderParameter("AlphaChannelMultiplier", HeartCrackVisibility);
 		OverlayShaderMaterial.SetShaderParameter("AlphaChannelMultiplier", OverlayAlpha);
