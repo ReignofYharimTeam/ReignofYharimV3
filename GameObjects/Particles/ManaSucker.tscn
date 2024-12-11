@@ -32,6 +32,7 @@ pullArea = NodePath("Area2D")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="."]
 position = Vector2(88, 0)
+emitting = false
 amount = 300
 lifetime = 0.3
 fract_delta = false
