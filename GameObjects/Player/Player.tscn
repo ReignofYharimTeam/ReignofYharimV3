@@ -1,9 +1,8 @@
-[gd_scene load_steps=17 format=3 uid="uid://tc0eouch7sy8"]
+[gd_scene load_steps=16 format=3 uid="uid://tc0eouch7sy8"]
 
 [ext_resource type="Script" path="res://Scripts/PlayerCode/PlayerScript.cs" id="1_7bor8"]
 [ext_resource type="Texture2D" uid="uid://co7b0cplc78er" path="res://Assets/Textures/PlayerTextures/Player.png" id="1_nvdgw"]
 [ext_resource type="PackedScene" uid="uid://dxspm5ao7d0n2" path="res://GameObjects/Boxes/Hitboxes/PlayerHitBox.tscn" id="3_mukj0"]
-[ext_resource type="Texture2D" path="res://Assets/Textures/PlayerTextures/SpecularMap.png" id="4_3mto0"]
 [ext_resource type="Texture2D" uid="uid://c8vr547sk18d4" path="res://Assets/Textures/PlayerTextures/P_Waist.png" id="6_omhsd"]
 [ext_resource type="Texture2D" uid="uid://bcmvdywr6hoqw" path="res://Assets/Textures/PlayerTextures/P_Torso.png" id="7_7mgup"]
 [ext_resource type="PackedScene" uid="uid://bvo7cxj1v4ncy" path="res://GameObjects/Particles/ManaSucker.tscn" id="8_fink1"]
@@ -17,7 +16,6 @@
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_u517h"]
 diffuse_texture = ExtResource("1_nvdgw")
-specular_texture = ExtResource("4_3mto0")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_enasi"]
 size = Vector2(13, 28)
@@ -33,9 +31,12 @@ sucker = NodePath("Sucker")
 Hand = NodePath("Hand")
 
 [node name="CoolSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-24, -8)
 texture = SubResource("CanvasTexture_u517h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 position = Vector2(-0.5, 4)
 shape = SubResource("RectangleShape2D_enasi")
 
@@ -50,100 +51,43 @@ wait_time = 0.2
 one_shot = true
 
 [node name="PlayerHitBox" parent="." instance=ExtResource("3_mukj0")]
+visible = false
 position = Vector2(0.5, 4)
 scale = Vector2(0.7, 2.4)
 
 [node name="Hand" type="Node2D" parent="."]
+visible = false
 position = Vector2(-5, 9)
 
 [node name="Sucker" parent="." node_paths=PackedStringArray("pullArea") instance=ExtResource("8_fink1")]
+visible = false
 pullArea = NodePath("../PlayerHitBox")
 
 [node name="ViewMask" type="Node2D" parent="."]
-position = Vector2(-40, 0)
 scale = Vector2(0.1, 0.1)
 
-[node name="PWaist" type="Sprite2D" parent="ViewMask"]
+[node name="WaistAnchor" type="Node2D" parent="ViewMask"]
+
+[node name="PWaist" type="Sprite2D" parent="ViewMask/WaistAnchor"]
+scale = Vector2(1, 1)
 texture = ExtResource("6_omhsd")
 hframes = 2
 region_rect = Rect2(0, 0, 335, 179)
 
-[node name="PTorso" type="Sprite2D" parent="ViewMask/PWaist"]
-position = Vector2(1, -105)
-texture = ExtResource("7_7mgup")
-hframes = 2
-frame = 1
-
-[node name="RShoulder" type="Sprite2D" parent="ViewMask/PWaist/PTorso"]
-show_behind_parent = true
-position = Vector2(-54, -7)
-texture = ExtResource("8_uq4t0")
-hframes = 4
-frame = 1
-
-[node name="RWrists" type="Sprite2D" parent="ViewMask/PWaist/PTorso/RShoulder"]
-show_behind_parent = true
-z_as_relative = false
-position = Vector2(-67, 96)
-texture = ExtResource("9_4jmqd")
-hframes = 4
-frame = 1
-
-[node name="RFists" type="Sprite2D" parent="ViewMask/PWaist/PTorso/RShoulder/RWrists"]
-show_behind_parent = true
-position = Vector2(-40, 64)
-rotation = -3.14159
-texture = ExtResource("10_l8ebg")
-hframes = 2
-vframes = 4
-frame = 1
-
-[node name="PNeck" type="Sprite2D" parent="ViewMask/PWaist/PTorso"]
-position = Vector2(7, -85)
-texture = ExtResource("11_6g1bc")
-hframes = 2
-frame = 1
-
-[node name="PHead" type="Sprite2D" parent="ViewMask/PWaist/PTorso/PNeck"]
-position = Vector2(-16, -66)
-texture = ExtResource("12_7c3n5")
-hframes = 2
-frame = 1
-
-[node name="LShoulder" type="Sprite2D" parent="ViewMask/PWaist/PTorso"]
-modulate = Color(0.607843, 1, 0, 1)
-position = Vector2(74, 1)
-texture = ExtResource("8_uq4t0")
-hframes = 4
-frame = 3
-
-[node name="LWrists" type="Sprite2D" parent="ViewMask/PWaist/PTorso/LShoulder"]
-position = Vector2(53, 96)
-texture = ExtResource("9_4jmqd")
-hframes = 4
-frame = 3
-
-[node name="LFists" type="Sprite2D" parent="ViewMask/PWaist/PTorso/LShoulder/LWrists"]
-position = Vector2(24, 56)
-texture = ExtResource("10_l8ebg")
-hframes = 2
-vframes = 4
-frame = 2
-
-[node name="LThighs" type="Sprite2D" parent="ViewMask/PWaist"]
+[node name="LThighs" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist"]
 show_behind_parent = true
 position = Vector2(-56, 112)
 texture = ExtResource("13_pf43u")
 hframes = 4
 frame = 2
 
-[node name="LShins" type="Sprite2D" parent="ViewMask/PWaist/LThighs"]
+[node name="LShins" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/LThighs"]
 position = Vector2(16, 160)
 texture = ExtResource("14_pcsrp")
 hframes = 4
 vframes = 2
 
-[node name="RThighs" type="Sprite2D" parent="ViewMask/PWaist"]
+[node name="RThighs" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist"]
 modulate = Color(1, 0.580392, 0.341176, 1)
 show_behind_parent = true
 position = Vector2(40, 120)
@@ -151,11 +95,92 @@ texture = ExtResource("13_pf43u")
 hframes = 4
 frame = 3
 
-[node name="RShins" type="Sprite2D" parent="ViewMask/PWaist/RThighs"]
+[node name="RShins" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/RThighs"]
 position = Vector2(40, 160)
 texture = ExtResource("14_pcsrp")
 hframes = 4
 vframes = 2
+frame = 1
+
+[node name="TorsoAnchor" type="Node2D" parent="ViewMask/WaistAnchor/PWaist"]
+position = Vector2(-24, -50)
+
+[node name="PTorso" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor"]
+position = Vector2(23, -55)
+texture = ExtResource("7_7mgup")
+hframes = 2
+frame = 1
+
+[node name="LShoulder" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/PTorso"]
+modulate = Color(0.607843, 1, 0, 1)
+position = Vector2(74, 1)
+texture = ExtResource("8_uq4t0")
+hframes = 4
+frame = 3
+
+[node name="LWrists" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/PTorso/LShoulder"]
+position = Vector2(53, 96)
+texture = ExtResource("9_4jmqd")
+hframes = 4
+frame = 3
+
+[node name="LFists" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/PTorso/LShoulder/LWrists"]
+position = Vector2(24, 56)
+texture = ExtResource("10_l8ebg")
+hframes = 2
+vframes = 4
+frame = 2
+
+[node name="RShoulderAnchor" type="Node2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor"]
+show_behind_parent = true
+z_as_relative = false
+position = Vector2(-32, -84)
+
+[node name="RWristAnchor" type="Node2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/RShoulderAnchor"]
+position = Vector2(-48, 78)
+
+[node name="RWrists" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/RShoulderAnchor/RWristAnchor"]
+show_behind_parent = true
+y_sort_enabled = true
+position = Vector2(-18, 40)
+texture = ExtResource("9_4jmqd")
+hframes = 4
+frame = 1
+
+[node name="RHandAnchor" type="Node2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/RShoulderAnchor/RWristAnchor"]
+position = Vector2(-38, 70)
+
+[node name="RFists" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/RShoulderAnchor/RWristAnchor/RHandAnchor"]
+show_behind_parent = true
+position = Vector2(-20, 34)
+rotation = -3.14159
+texture = ExtResource("10_l8ebg")
+hframes = 2
+vframes = 4
+frame = 1
+
+[node name="RShoulder" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/RShoulderAnchor"]
+position = Vector2(1, 22)
+texture = ExtResource("8_uq4t0")
+hframes = 4
+frame = 1
+
+[node name="NeckAnchor" type="Node2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor"]
+position = Vector2(21, -118)
+
+[node name="PNeck" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/NeckAnchor"]
+position = Vector2(9, -22)
+texture = ExtResource("11_6g1bc")
+hframes = 2
+frame = 1
+
+[node name="HeadAnchor" type="Node2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/NeckAnchor"]
+position = Vector2(14, -44)
+
+[node name="PHead" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/NeckAnchor/HeadAnchor"]
+position = Vector2(-21, -44)
+texture = ExtResource("12_7c3n5")
+hframes = 2
 frame = 1
 
 [connection signal="timeout" from="CoyoteTimer" to="." method="onCoyoteTimerTimeOut"]
