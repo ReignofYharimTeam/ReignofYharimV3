@@ -74,19 +74,6 @@ texture = ExtResource("6_omhsd")
 hframes = 2
 region_rect = Rect2(0, 0, 335, 179)
 
-[node name="LThighs" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist"]
-show_behind_parent = true
-position = Vector2(-56, 112)
-texture = ExtResource("13_pf43u")
-hframes = 4
-frame = 2
-
-[node name="LShins" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/LThighs"]
-position = Vector2(16, 160)
-texture = ExtResource("14_pcsrp")
-hframes = 4
-vframes = 2
-
 [node name="RThighs" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist"]
 modulate = Color(1, 0.580392, 0.341176, 1)
 show_behind_parent = true
@@ -104,7 +91,6 @@ frame = 1
 
 [node name="TorsoAnchor" type="Node2D" parent="ViewMask/WaistAnchor/PWaist"]
 position = Vector2(-24, -50)
-rotation = -0.354302
 
 [node name="PTorso" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor"]
 position = Vector2(23, -55)
@@ -116,12 +102,10 @@ frame = 1
 show_behind_parent = true
 z_as_relative = false
 position = Vector2(-32, -84)
-rotation = 0.233874
 
 [node name="RWristAnchor" type="Node2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/RShoulderAnchor"]
 z_as_relative = false
 position = Vector2(-48, 78)
-rotation = -1.10654
 
 [node name="RWrists" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/RShoulderAnchor/RWristAnchor"]
 show_behind_parent = true
@@ -133,7 +117,6 @@ frame = 1
 
 [node name="RHandAnchor" type="Node2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/RShoulderAnchor/RWristAnchor"]
 position = Vector2(-38, 70)
-rotation = -0.18675
 
 [node name="RFists" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/RShoulderAnchor/RWristAnchor/RHandAnchor"]
 show_behind_parent = true
@@ -172,7 +155,6 @@ frame = 1
 
 [node name="LShoulderAnchor" type="Node2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor"]
 position = Vector2(88, -82)
-rotation = 1.50098
 
 [node name="LShoulder" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/LShoulderAnchor"]
 modulate = Color(0.607843, 1, 0, 1)
@@ -183,7 +165,6 @@ frame = 3
 
 [node name="LWristAnchor" type="Node2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/LShoulderAnchor"]
 position = Vector2(42, 80)
-rotation = 0.918043
 
 [node name="LWrists" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/LShoulderAnchor/LWristAnchor"]
 position = Vector2(20, 44)
@@ -193,13 +174,34 @@ frame = 3
 
 [node name="LHandAnchor" type="Node2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/LShoulderAnchor/LWristAnchor/LWrists"]
 position = Vector2(24, 42)
-rotation = 0.710349
 
 [node name="LFists" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/TorsoAnchor/LShoulderAnchor/LWristAnchor/LWrists/LHandAnchor"]
 position = Vector2(0, 14)
 texture = ExtResource("10_l8ebg")
 hframes = 2
 vframes = 4
+frame = 2
+
+[node name="LThighAnchor" type="Node2D" parent="ViewMask/WaistAnchor/PWaist"]
+show_behind_parent = true
+z_as_relative = false
+position = Vector2(-28, 42)
+
+[node name="LShinAnchor" type="Node2D" parent="ViewMask/WaistAnchor/PWaist/LThighAnchor"]
+position = Vector2(-16, 160)
+rotation = -0.706858
+
+[node name="LShins" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/LThighAnchor/LShinAnchor"]
+position = Vector2(4, 70)
+texture = ExtResource("14_pcsrp")
+hframes = 4
+vframes = 2
+
+[node name="LThighs" type="Sprite2D" parent="ViewMask/WaistAnchor/PWaist/LThighAnchor"]
+show_behind_parent = true
+position = Vector2(-28, 70)
+texture = ExtResource("13_pf43u")
+hframes = 4
 frame = 2
 
 [connection signal="timeout" from="CoyoteTimer" to="." method="onCoyoteTimerTimeOut"]
