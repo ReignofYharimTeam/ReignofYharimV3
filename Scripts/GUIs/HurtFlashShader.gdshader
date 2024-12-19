@@ -24,7 +24,7 @@ void fragment() {
 
 	
 		vec4 OutlinePain = vec4(
-			0.05 + (0.75 * finalTex.r / 2.0), 
+			0.05 + (0.75 * finalTex.r / 2.0),
 			0.05,
 			0.05,
 			tex.a
@@ -33,7 +33,7 @@ void fragment() {
 	vec4 spikes = texture(Spikes, UV1);
 	vec4 spikes2 = texture(Spikes, UV2);
 	vec4 spikes3 = texture(Spikes, UV3);
-	spikes.a = spikes.a - tex.a * 1.5;
+	spikes.a = spikes.a;
 	
 	vec4 combinedSpikes = vec4(spikes.r, spikes2.g, spikes3.b, spikes.a);
 	float avgCol = (combinedSpikes.r + combinedSpikes.g + combinedSpikes.b) / 3.0;
@@ -41,10 +41,11 @@ void fragment() {
 	if (avgCol < 0.9 / AlphaChannelMultiplier) {
 	combinedSpikes.a = 0.1;
 	}
-	combinedSpikes.a = clamp(combinedSpikes.a - tex.a * 1.75, 0, 1);
+	combinedSpikes.a = clamp(combinedSpikes.a, 0, 1);
 	
 	vec4 finalCol = vec4(
 		OutlinePain.rgb * OutlinePain.rgb,
+		//combinedSpikes.a
 		clamp(combinedSpikes.a + OutlinePain.a, 0, 1) * AlphaChannelMultiplier
 	);
 	COLOR = finalCol;
