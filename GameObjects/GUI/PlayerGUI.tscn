@@ -1,4 +1,4 @@
-[gd_scene load_steps=73 format=3 uid="uid://tk53bql4t0yb"]
+[gd_scene load_steps=75 format=3 uid="uid://tk53bql4t0yb"]
 
 [ext_resource type="Script" path="res://Scripts/GUIs/PlayerGUI.cs" id="1_6f0f7"]
 [ext_resource type="Texture2D" uid="uid://dgy103hcwuf2x" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryBottom.png" id="2_b7efn"]
@@ -41,6 +41,7 @@
 [ext_resource type="PackedScene" uid="uid://30nk043yhd44" path="res://GameObjects/GUI/AccessorySlot.tscn" id="32_ru82d"]
 [ext_resource type="Texture2D" uid="uid://c4w3pcnbq2o8" path="res://Assets/Textures/MiscTextures/Black.png" id="36_x18jd"]
 [ext_resource type="Texture2D" uid="uid://6bmu2h6i46m7" path="res://Assets/Textures/ItemTextures/MaterialTextures/WulfrumScrap.png" id="37_u26p8"]
+[ext_resource type="Shader" path="res://Scripts/GUIs/DamagedChromocast.gdshader" id="42_e8odo"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_q5xro"]
 noise_type = 4
@@ -367,6 +368,10 @@ _data = {
 font_size = 32
 outline_size = 12
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gb36x"]
+shader = ExtResource("42_e8odo")
+shader_parameter/fixedRange = null
 
 [node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "MoneyPlayer", "moneyCounter", "Hotbar", "BuffSlots", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel", "ItemNotifier", "ItemNotifierLabel", "Flash", "FlashAnimator", "HurtAndManaFlashOverlay")]
 layer = 2
@@ -1678,6 +1683,11 @@ theme_override_colors/font_color = Color(0.745098, 0.0862745, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 36
+
+[node name="DamagedShader" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_gb36x")
+offset_right = 1920.0
+offset_bottom = 1080.0
 
 [connection signal="timeout" from="OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HeatBeat" to="." method="HeartBeat"]
 [connection signal="pressed" from="InventoryUI/VBoxContainer/MainTabButton" to="." method="MainTabButtonPressed"]
