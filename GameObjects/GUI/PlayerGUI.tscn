@@ -371,7 +371,7 @@ outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gb36x"]
 shader = ExtResource("42_e8odo")
-shader_parameter/fixedRange = null
+shader_parameter/fixedRange = 1.0
 
 [node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "MoneyPlayer", "moneyCounter", "Hotbar", "BuffSlots", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel", "ItemNotifier", "ItemNotifierLabel", "Flash", "FlashAnimator", "HurtAndManaFlashOverlay")]
 layer = 2
@@ -1688,6 +1688,7 @@ theme_override_font_sizes/font_size = 36
 material = SubResource("ShaderMaterial_gb36x")
 offset_right = 1920.0
 offset_bottom = 1080.0
+texture = ExtResource("36_x18jd")
 
 [connection signal="timeout" from="OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HeatBeat" to="." method="HeartBeat"]
 [connection signal="pressed" from="InventoryUI/VBoxContainer/MainTabButton" to="." method="MainTabButtonPressed"]

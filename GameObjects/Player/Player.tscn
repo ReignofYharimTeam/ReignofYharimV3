@@ -69,7 +69,6 @@ scale = Vector2(0.1, 0.1)
 [node name="WaistAnchor" type="Node2D" parent="ViewMask"]
 
 [node name="PWaist" type="Sprite2D" parent="ViewMask/WaistAnchor"]
-scale = Vector2(1, 1)
 texture = ExtResource("6_omhsd")
 hframes = 2
 region_rect = Rect2(0, 0, 335, 179)
@@ -82,7 +81,6 @@ rotation = -0.645772
 [node name="RThighs" type="Sprite2D" parent="ViewMask/WaistAnchor/RThighAnchor"]
 show_behind_parent = true
 position = Vector2(0, 84)
-scale = Vector2(1, 1)
 texture = ExtResource("13_pf43u")
 hframes = 4
 frame = 3
@@ -93,7 +91,6 @@ rotation = -0.42237
 
 [node name="RShins" type="Sprite2D" parent="ViewMask/WaistAnchor/RThighAnchor/RShinAnchor"]
 position = Vector2(38, 80)
-scale = Vector2(1, 1)
 texture = ExtResource("14_pcsrp")
 hframes = 4
 vframes = 2
@@ -104,7 +101,6 @@ show_behind_parent = true
 z_as_relative = false
 position = Vector2(-28, 42)
 rotation = 1.12923
-scale = Vector2(1, 1)
 
 [node name="LShinAnchor" type="Node2D" parent="ViewMask/WaistAnchor/LThighAnchor"]
 position = Vector2(-16, 160)
@@ -125,7 +121,6 @@ frame = 2
 
 [node name="TorsoAnchor" type="Node2D" parent="ViewMask/WaistAnchor"]
 position = Vector2(-24, -50)
-scale = Vector2(1, 1)
 
 [node name="PTorso" type="Sprite2D" parent="ViewMask/WaistAnchor/TorsoAnchor"]
 position = Vector2(23, -55)
