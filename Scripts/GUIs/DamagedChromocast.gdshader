@@ -16,9 +16,9 @@ void fragment() {
 
 	texcoord0 = kCenter + rad * unit * kCenter;
 
-	float r = texture(screen_texture, texcoord0 + vec2(0.01f, 0.01f) * fixedRange * sin(TIME), 0.0).r;
-	float g = texture(screen_texture, texcoord0 + vec2(0.01f, 0.01f) * fixedRange * cos(TIME), 0.0).g;
-	float b = texture(screen_texture, texcoord0 - vec2(0.01f, 0.01f) * fixedRange * sin(TIME), 0.0).b;
+	float r = texture(screen_texture, texcoord0 + vec2(0.01f, 0.01f) * fixedRange * sin(TIME * 1.5), 0.0).r;
+	float g = texture(screen_texture, texcoord0 + vec2(0.01f, 0.01f) * fixedRange * cos(TIME * 1.5), 0.0).g;
+	float b = texture(screen_texture, texcoord0 - vec2(0.01f, 0.01f) * fixedRange * sin(TIME * 1.5), 0.0).b;
 
-	COLOR = vec4(r, g, b, 1.0);
+	COLOR = vec4(r, g, b, 1) + (vec4(0.05, 0, 0, 1.0) * fixedRange);
 }
