@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\items\\equipmentitem\\accessorybases\\accessoryitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\equipmentitem\\accessorybases\\accessoryitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\guis\\playergui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\guis\\playergui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\playercode\\playerscript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\playercode\\playerscript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\items\\equipmentitem\\accessorybases\\accessoryitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\equipmentitem\\accessorybases\\accessoryitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\items\\equipmentitem\\weaponbases\\swords\\wulfrumsabre.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -38,11 +42,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 0,
+              "Title": "PlayerGUI.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\PlayerGUI.cs",
+              "RelativeDocumentMoniker": "Scripts\\GUIs\\PlayerGUI.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\GUIs\\PlayerGUI.cs",
+              "RelativeToolTip": "Scripts\\GUIs\\PlayerGUI.cs",
+              "ViewState": "AgIAAP4BAAAAAAAAAAAuwBsCAABhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-12-20T00:06:30.211Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "ProjectileBase.cs",
               "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Projectiles\\ProjectileBase.cs",
               "RelativeDocumentMoniker": "Scripts\\Projectiles\\ProjectileBase.cs",
@@ -50,12 +67,11 @@
               "RelativeToolTip": "Scripts\\Projectiles\\ProjectileBase.cs",
               "ViewState": "AgIAAAUAAAAAAAAAAAAQwBsAAAA2AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-12-17T01:59:21.962Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-12-17T01:59:21.962Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "FriendlyProjectile.cs",
               "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Projectiles\\FriendlyProjectile.cs",
               "RelativeDocumentMoniker": "Scripts\\Projectiles\\FriendlyProjectile.cs",
@@ -63,12 +79,11 @@
               "RelativeToolTip": "Scripts\\Projectiles\\FriendlyProjectile.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-12-17T01:59:21.293Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-12-17T01:59:21.293Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "EnemyProjectile.cs",
               "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Projectiles\\EnemyProjectile.cs",
               "RelativeDocumentMoniker": "Scripts\\Projectiles\\EnemyProjectile.cs",
@@ -76,12 +91,11 @@
               "RelativeToolTip": "Scripts\\Projectiles\\EnemyProjectile.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-12-17T01:59:20.21Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-12-17T01:59:20.21Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "AccessoryItem.cs",
               "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\AccessoryBases\\AccessoryItem.cs",
               "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\AccessoryBases\\AccessoryItem.cs",
@@ -94,7 +108,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "WeaponBase.cs",
               "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\WeaponBase.cs",
               "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\WeaponBases\\WeaponBase.cs",
@@ -102,8 +116,7 @@
               "RelativeToolTip": "Scripts\\Items\\EquipmentItem\\WeaponBases\\WeaponBase.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-12-17T01:43:13.066Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-12-17T01:43:13.066Z"
             },
             {
               "$type": "Document",
@@ -113,14 +126,14 @@
               "RelativeDocumentMoniker": "Scripts\\PlayerCode\\PlayerScript.cs",
               "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\PlayerCode\\PlayerScript.cs",
               "RelativeToolTip": "Scripts\\PlayerCode\\PlayerScript.cs",
-              "ViewState": "AgIAABwAAAAAAAAAAAAgwDYAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACAAAAAAAAAAAAAwwEUAAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2024-12-11T19:27:45.435Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "WulfrumSabre.cs",
               "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\WulfrumSabre.cs",
               "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\WulfrumSabre.cs",
@@ -128,8 +141,7 @@
               "RelativeToolTip": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\WulfrumSabre.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAABIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-12-17T01:43:10.228Z",
-              "EditorCaption": ""
+              "WhenOpened": "2024-12-17T01:43:10.228Z"
             }
           ]
         }

@@ -67,6 +67,7 @@ public partial class PlayerScript : CharacterBody2D
 		if (!invulnerable && !meleeInvulnerablility)
 		{
 			health = Mathf.FloorToInt(health - (damage * (1 / GameManager.manager.GENERIC_damageReductionMultiplierPercentage)));
+			GameManager.playerGUI.DamagedShaderMaterialValue = 1f;
 			if (health <= 0)
 			{
 				OnPlayerDeath();

@@ -97,8 +97,9 @@ public partial class PlayerGUI : CanvasLayer
 
 	[Export] public PackedScene buffSlot;
 	[Export] public TextureRect HurtAndManaFlashOverlay;
+    [Export] public TextureRect DamagedShader;
 
-	public CurrentOpenTab CurrentTab = CurrentOpenTab.Closed;
+    public CurrentOpenTab CurrentTab = CurrentOpenTab.Closed;
 	public int CurrentlySelectedInvSlot = 0;
 
 	public bool Beat = false;
@@ -112,6 +113,8 @@ public partial class PlayerGUI : CanvasLayer
 
     private ShaderMaterial OverlayShaderMaterial;
 	public float OverlayAlpha;
+    private ShaderMaterial DamagedShaderMaterial;
+    public float DamagedShaderMaterialValue;
 
     public List<ItemSlot> InventorySlots;
 	public List<EquipmentSlot> EquipmentSlots;
@@ -131,8 +134,9 @@ public partial class PlayerGUI : CanvasLayer
 		AccessorySlots = new List<AccessorySlot>();
 
 		OverlayShaderMaterial = (ShaderMaterial)HurtAndManaFlashOverlay.Material;
+        DamagedShaderMaterial = (ShaderMaterial)DamagedShader.Material;
 
-		foreach (var slot in InventoryTabGridContainer.GetChildren())
+        foreach (var slot in InventoryTabGridContainer.GetChildren())
 		{
 			InventorySlots.Add(slot.GetNode<ItemSlot>("."));
 		}
@@ -533,8 +537,11 @@ public partial class PlayerGUI : CanvasLayer
 
 		OverlayAlpha = Mathf.MoveToward(OverlayAlpha, (1 - HealthPercentage) + HeartCrackVisibility * 2f, (float)delta * 8);
 
-		material.SetShaderParameter("AlphaChannelMultiplier", HeartCrackVisibility);
+		DamagedShaderMaterialValue = Mathf.MoveToward(DamagedShaderMaterialValue, 0, (float)delta * 4);
+
+        material.SetShaderParameter("AlphaChannelMultiplier", HeartCrackVisibility);
 		OverlayShaderMaterial.SetShaderParameter("AlphaChannelMultiplier", OverlayAlpha);
+		DamagedShaderMaterial.SetShaderParameter("fixedRange", DamagedShaderMaterialValue);
 	}
 
 

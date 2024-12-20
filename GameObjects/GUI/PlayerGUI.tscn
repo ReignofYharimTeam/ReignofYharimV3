@@ -371,9 +371,9 @@ outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gb36x"]
 shader = ExtResource("42_e8odo")
-shader_parameter/fixedRange = 1.0
+shader_parameter/fixedRange = 0.0
 
-[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "MoneyPlayer", "moneyCounter", "Hotbar", "BuffSlots", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel", "ItemNotifier", "ItemNotifierLabel", "Flash", "FlashAnimator", "HurtAndManaFlashOverlay")]
+[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "MoneyPlayer", "moneyCounter", "Hotbar", "BuffSlots", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel", "ItemNotifier", "ItemNotifierLabel", "Flash", "FlashAnimator", "HurtAndManaFlashOverlay", "DamagedShader")]
 layer = 2
 script = ExtResource("1_6f0f7")
 OverMelee = NodePath("OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect/OverMelee")
@@ -430,6 +430,7 @@ Flash = NodePath("Flash")
 FlashAnimator = NodePath("Flash/Epilepsy")
 buffSlot = ExtResource("17_um3m3")
 HurtAndManaFlashOverlay = NodePath("HurtAndManaFlashOverlay")
+DamagedShader = NodePath("DamagedShader")
 
 [node name="HurtAndManaFlashOverlay" type="TextureRect" parent="."]
 material = SubResource("ShaderMaterial_uw6e3")
