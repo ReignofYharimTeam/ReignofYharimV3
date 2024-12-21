@@ -67,62 +67,60 @@ pullArea = NodePath("../PlayerHitBox")
 scale = Vector2(0.1, 0.1)
 
 [node name="WaistAnchor" type="Node2D" parent="ViewMask"]
-scale = Vector2(1, 1)
 
 [node name="PWaist" type="Sprite2D" parent="ViewMask/WaistAnchor"]
 texture = ExtResource("6_omhsd")
 hframes = 2
 region_rect = Rect2(0, 0, 335, 179)
 
-[node name="LThighAnchor" type="Node2D" parent="ViewMask/WaistAnchor"]
+[node name="RThighAnchor" type="Node2D" parent="ViewMask/WaistAnchor"]
 modulate = Color(1, 0.6, 1, 1)
 position = Vector2(40, 36)
-scale = Vector2(1, 1)
+rotation = -0.645772
 
-[node name="LThighs" type="Sprite2D" parent="ViewMask/WaistAnchor/LThighAnchor"]
+[node name="RThighs" type="Sprite2D" parent="ViewMask/WaistAnchor/RThighAnchor"]
 show_behind_parent = true
 position = Vector2(0, 84)
 texture = ExtResource("13_pf43u")
 hframes = 4
 frame = 3
 
-[node name="LShinAnchor" type="Node2D" parent="ViewMask/WaistAnchor/LThighAnchor"]
-position = Vector2(0, 164)
-scale = Vector2(1, 1)
+[node name="RShinAnchor" type="Node2D" parent="ViewMask/WaistAnchor/RThighAnchor"]
+position = Vector2(2, 164)
+rotation = -0.42237
 
-[node name="LShins" type="Sprite2D" parent="ViewMask/WaistAnchor/LThighAnchor/LShinAnchor"]
-position = Vector2(40, 88)
+[node name="RShins" type="Sprite2D" parent="ViewMask/WaistAnchor/RThighAnchor/RShinAnchor"]
+position = Vector2(38, 80)
 texture = ExtResource("14_pcsrp")
 hframes = 4
 vframes = 2
 frame = 1
 
-[node name="RThighAnchor" type="Node2D" parent="ViewMask/WaistAnchor"]
+[node name="LThighAnchor" type="Node2D" parent="ViewMask/WaistAnchor"]
 show_behind_parent = true
 z_as_relative = false
 position = Vector2(-28, 42)
-scale = Vector2(1, 1)
+rotation = 1.12923
 
-[node name="RThighs" type="Sprite2D" parent="ViewMask/WaistAnchor/RThighAnchor"]
+[node name="LShinAnchor" type="Node2D" parent="ViewMask/WaistAnchor/LThighAnchor"]
+position = Vector2(-16, 160)
+rotation = 0.366519
+
+[node name="LShins" type="Sprite2D" parent="ViewMask/WaistAnchor/LThighAnchor/LShinAnchor"]
+position = Vector2(4, 70)
+texture = ExtResource("14_pcsrp")
+hframes = 4
+vframes = 2
+
+[node name="LThighs" type="Sprite2D" parent="ViewMask/WaistAnchor/LThighAnchor"]
 show_behind_parent = true
 position = Vector2(-28, 70)
 texture = ExtResource("13_pf43u")
 hframes = 4
 frame = 2
 
-[node name="RShinAnchor" type="Node2D" parent="ViewMask/WaistAnchor/RThighAnchor"]
-position = Vector2(-12, 158)
-scale = Vector2(1, 1)
-
-[node name="RShins" type="Sprite2D" parent="ViewMask/WaistAnchor/RThighAnchor/RShinAnchor"]
-position = Vector2(4, 70)
-texture = ExtResource("14_pcsrp")
-hframes = 4
-vframes = 2
-
 [node name="TorsoAnchor" type="Node2D" parent="ViewMask/WaistAnchor"]
 position = Vector2(-24, -50)
-scale = Vector2(1, 1)
 
 [node name="PTorso" type="Sprite2D" parent="ViewMask/WaistAnchor/TorsoAnchor"]
 position = Vector2(23, -55)
@@ -134,12 +132,12 @@ frame = 1
 show_behind_parent = true
 z_as_relative = false
 position = Vector2(-32, -84)
-scale = Vector2(1, 1)
+rotation = 1.45386
 
 [node name="RWristAnchor" type="Node2D" parent="ViewMask/WaistAnchor/TorsoAnchor/RShoulderAnchor"]
 z_as_relative = false
 position = Vector2(-48, 78)
-scale = Vector2(1, 1)
+rotation = -0.553269
 
 [node name="RWrists" type="Sprite2D" parent="ViewMask/WaistAnchor/TorsoAnchor/RShoulderAnchor/RWristAnchor"]
 show_behind_parent = true
@@ -151,7 +149,7 @@ frame = 1
 
 [node name="RHandAnchor" type="Node2D" parent="ViewMask/WaistAnchor/TorsoAnchor/RShoulderAnchor/RWristAnchor"]
 position = Vector2(-38, 70)
-scale = Vector2(1, 1)
+rotation = -0.0244346
 
 [node name="RFists" type="Sprite2D" parent="ViewMask/WaistAnchor/TorsoAnchor/RShoulderAnchor/RWristAnchor/RHandAnchor"]
 show_behind_parent = true
@@ -170,7 +168,7 @@ frame = 1
 
 [node name="NeckAnchor" type="Node2D" parent="ViewMask/WaistAnchor/TorsoAnchor"]
 position = Vector2(21, -118)
-scale = Vector2(1, 1)
+rotation = -0.549779
 
 [node name="PNeck" type="Sprite2D" parent="ViewMask/WaistAnchor/TorsoAnchor/NeckAnchor"]
 position = Vector2(9, -22)
@@ -180,7 +178,7 @@ frame = 1
 
 [node name="HeadAnchor" type="Node2D" parent="ViewMask/WaistAnchor/TorsoAnchor/NeckAnchor"]
 position = Vector2(14, -44)
-scale = Vector2(1, 1)
+rotation = 0.968658
 
 [node name="PHead" type="Sprite2D" parent="ViewMask/WaistAnchor/TorsoAnchor/NeckAnchor/HeadAnchor"]
 position = Vector2(-21, -44)
@@ -191,7 +189,7 @@ frame = 1
 [node name="LShoulderAnchor" type="Node2D" parent="ViewMask/WaistAnchor/TorsoAnchor"]
 modulate = Color(0.592157, 1, 0.372549, 1)
 position = Vector2(88, -82)
-scale = Vector2(1, 1)
+rotation = -1.0821
 
 [node name="LShoulder" type="Sprite2D" parent="ViewMask/WaistAnchor/TorsoAnchor/LShoulderAnchor"]
 position = Vector2(9, 28)
@@ -201,7 +199,7 @@ frame = 3
 
 [node name="LWristAnchor" type="Node2D" parent="ViewMask/WaistAnchor/TorsoAnchor/LShoulderAnchor"]
 position = Vector2(42, 80)
-scale = Vector2(1, 1)
+rotation = -0.53058
 
 [node name="LWrists" type="Sprite2D" parent="ViewMask/WaistAnchor/TorsoAnchor/LShoulderAnchor/LWristAnchor"]
 position = Vector2(20, 44)
@@ -211,7 +209,7 @@ frame = 3
 
 [node name="LHandAnchor" type="Node2D" parent="ViewMask/WaistAnchor/TorsoAnchor/LShoulderAnchor/LWristAnchor/LWrists"]
 position = Vector2(24, 42)
-scale = Vector2(1, 1)
+rotation = -0.863938
 
 [node name="LFists" type="Sprite2D" parent="ViewMask/WaistAnchor/TorsoAnchor/LShoulderAnchor/LWristAnchor/LWrists/LHandAnchor"]
 position = Vector2(0, 14)
@@ -219,120 +217,6 @@ texture = ExtResource("10_l8ebg")
 hframes = 2
 vframes = 4
 frame = 2
-
-[node name="Skeleton2D" type="Skeleton2D" parent="ViewMask"]
-
-[node name="Waist" type="Bone2D" parent="ViewMask/Skeleton2D"]
-rest = Transform2D(1, 0, 0, 1, 0, 0)
-
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="ViewMask/Skeleton2D/Waist"]
-remote_path = NodePath("../../../WaistAnchor")
-
-[node name="Chest" type="Bone2D" parent="ViewMask/Skeleton2D/Waist"]
-position = Vector2(-24, -50)
-rest = Transform2D(1, 0, 0, 1, -24, -50)
-
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="ViewMask/Skeleton2D/Waist/Chest"]
-remote_path = NodePath("../../../../WaistAnchor/TorsoAnchor")
-
-[node name="RightShoulder" type="Bone2D" parent="ViewMask/Skeleton2D/Waist/Chest"]
-position = Vector2(-32, -84)
-rest = Transform2D(1, 0, 0, 1, -32, -84)
-
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="ViewMask/Skeleton2D/Waist/Chest/RightShoulder"]
-remote_path = NodePath("../../../../../WaistAnchor/TorsoAnchor/RShoulderAnchor")
-
-[node name="RightArm" type="Bone2D" parent="ViewMask/Skeleton2D/Waist/Chest/RightShoulder"]
-position = Vector2(-48, 78)
-rest = Transform2D(1, 0, 0, 1, -48, 78)
-
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="ViewMask/Skeleton2D/Waist/Chest/RightShoulder/RightArm"]
-remote_path = NodePath("../../../../../../WaistAnchor/TorsoAnchor/RShoulderAnchor/RWristAnchor")
-
-[node name="RightHand" type="Bone2D" parent="ViewMask/Skeleton2D/Waist/Chest/RightShoulder/RightArm"]
-position = Vector2(-38, 70)
-rest = Transform2D(1, 0, 0, 1, -38, 70)
-auto_calculate_length_and_angle = false
-length = 50.0
-bone_angle = 90.0
-
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="ViewMask/Skeleton2D/Waist/Chest/RightShoulder/RightArm/RightHand"]
-remote_path = NodePath("../../../../../../../WaistAnchor/TorsoAnchor/RShoulderAnchor/RWristAnchor/RHandAnchor")
-
-[node name="LeftShoulder" type="Bone2D" parent="ViewMask/Skeleton2D/Waist/Chest"]
-position = Vector2(88, -82)
-rest = Transform2D(1, 0, 0, 1, 88, -82)
-
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="ViewMask/Skeleton2D/Waist/Chest/LeftShoulder"]
-remote_path = NodePath("../../../../../WaistAnchor/TorsoAnchor/LShoulderAnchor")
-
-[node name="LeftArm" type="Bone2D" parent="ViewMask/Skeleton2D/Waist/Chest/LeftShoulder"]
-position = Vector2(42, 80)
-rest = Transform2D(1, 0, 0, 1, 42, 80)
-
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="ViewMask/Skeleton2D/Waist/Chest/LeftShoulder/LeftArm"]
-remote_path = NodePath("../../../../../../WaistAnchor/TorsoAnchor/LShoulderAnchor/LWristAnchor")
-
-[node name="LeftHand" type="Bone2D" parent="ViewMask/Skeleton2D/Waist/Chest/LeftShoulder/LeftArm"]
-position = Vector2(44, 86)
-rest = Transform2D(1, 0, 0, 1, 44, 86)
-auto_calculate_length_and_angle = false
-length = 50.0
-bone_angle = 90.0
-
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="ViewMask/Skeleton2D/Waist/Chest/LeftShoulder/LeftArm/LeftHand"]
-remote_path = NodePath("../../../../../../../WaistAnchor/TorsoAnchor/LShoulderAnchor/LWristAnchor/LWrists/LHandAnchor")
-
-[node name="Neck" type="Bone2D" parent="ViewMask/Skeleton2D/Waist/Chest"]
-position = Vector2(21, -118)
-rest = Transform2D(1, 0, 0, 1, 21, -118)
-
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="ViewMask/Skeleton2D/Waist/Chest/Neck"]
-remote_path = NodePath("../../../../../WaistAnchor/TorsoAnchor/NeckAnchor")
-
-[node name="Head" type="Bone2D" parent="ViewMask/Skeleton2D/Waist/Chest/Neck"]
-position = Vector2(14, -44)
-rest = Transform2D(1, 0, 0, 1, 14, -44)
-auto_calculate_length_and_angle = false
-length = 100.0
-bone_angle = -90.0
-
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="ViewMask/Skeleton2D/Waist/Chest/Neck/Head"]
-remote_path = NodePath("../../../../../../WaistAnchor/TorsoAnchor/NeckAnchor/HeadAnchor")
-
-[node name="LeftThigh" type="Bone2D" parent="ViewMask/Skeleton2D/Waist"]
-position = Vector2(40, 36)
-rest = Transform2D(1, 0, 0, 1, 40, 36)
-
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="ViewMask/Skeleton2D/Waist/LeftThigh"]
-remote_path = NodePath("../../../../WaistAnchor/LThighAnchor")
-
-[node name="LeftShin" type="Bone2D" parent="ViewMask/Skeleton2D/Waist/LeftThigh"]
-position = Vector2(0, 164)
-rest = Transform2D(1, 0, 0, 1, 0, 164)
-auto_calculate_length_and_angle = false
-length = 180.0
-bone_angle = 80.0
-
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="ViewMask/Skeleton2D/Waist/LeftThigh/LeftShin"]
-remote_path = NodePath("../../../../../WaistAnchor/LThighAnchor/LShinAnchor")
-
-[node name="RightThigh" type="Bone2D" parent="ViewMask/Skeleton2D/Waist"]
-position = Vector2(-28, 42)
-rest = Transform2D(1, 0, 0, 1, -28, 42)
-
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="ViewMask/Skeleton2D/Waist/RightThigh"]
-remote_path = NodePath("../../../../WaistAnchor/RThighAnchor")
-
-[node name="RightShin" type="Bone2D" parent="ViewMask/Skeleton2D/Waist/RightThigh"]
-position = Vector2(-12, 158)
-rest = Transform2D(1, 0, 0, 1, -12, 158)
-auto_calculate_length_and_angle = false
-length = 180.0
-bone_angle = 80.0
-
-[node name="RemoteTransform2D" type="RemoteTransform2D" parent="ViewMask/Skeleton2D/Waist/RightThigh/RightShin"]
-remote_path = NodePath("../../../../../WaistAnchor/RThighAnchor/RShinAnchor")
 
 [connection signal="timeout" from="CoyoteTimer" to="." method="onCoyoteTimerTimeOut"]
 [connection signal="timeout" from="JumpVerticalVelocityHeldTimer" to="." method="onJumpHeldTimerTimeOut"]
