@@ -34,12 +34,6 @@ public partial class EquipmentSlot : TextureButton
         {
             switch (GameManager.playerGUI.CurrentTab)
             {
-                case CurrentOpenTab.EquipmentChestUI_Armour:
-                    GameManager.playerGUI.EquipmentChestArmourSlot.GetNode<TextureRect>("TextureRect").Texture =
-                        GameManager.playerGUI.EquipmentSlots[GameManager.playerGUI.CurrentlySelectedInvSlot].item.ItemSlotTexture;
-
-                    GameManager.ArmourEquipped = GameManager.AvailableArmours[GameManager.playerGUI.CurrentlySelectedInvSlot];
-                    break;
                 case CurrentOpenTab.EquipmentChestUI_Melee:
                     GameManager.playerGUI.EquipmentChestMeleeSlot.GetNode<TextureRect>("TextureRect").Texture =
                         GameManager.playerGUI.EquipmentSlots[GameManager.playerGUI.CurrentlySelectedInvSlot].item.ItemSlotTexture;

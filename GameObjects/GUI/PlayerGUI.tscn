@@ -412,12 +412,12 @@ TabLabel = NodePath("TabLabel")
 InventoryTabGridContainer = NodePath("InventoryTab/ScrollContainer/InventoryTabGridContainer")
 AccessoryTabGridContainer = NodePath("MainTab/AccessoryGrid")
 EquipmentChestUI = NodePath("EquipmentChestUI")
-EquipmentChestArmourSlot = NodePath("EquipmentChestUI/NinePatchRect/HBoxContainer/ArmourSlot")
+EquipmentChestArmourSlot = NodePath("")
 EquipmentChestMeleeSlot = NodePath("EquipmentChestUI/NinePatchRect/HBoxContainer/MeleeSlot")
 EquipmentChestRangeSlot = NodePath("EquipmentChestUI/NinePatchRect/HBoxContainer/RangeSlot")
 EquipmentChestMagicSlot = NodePath("EquipmentChestUI/NinePatchRect/HBoxContainer/MagicSlot")
 EquipmentChestAccessoryGrid = NodePath("EquipmentChestUI/NinePatchRect/AccessoryGrid")
-EquipmentChestArmourButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContainer/ArmourButton")
+EquipmentChestArmourButton = NodePath("")
 EquipmentChestMeleeButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContainer/MeleeWeaponButton")
 EquipmentChestRangeButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContainer/RangeWeaponButton")
 EquipmentChestMagicButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContainer/MagicWeaponButton")
@@ -437,6 +437,7 @@ material = SubResource("ShaderMaterial_uw6e3")
 use_parent_material = true
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 2
 texture = ExtResource("18_lfey2")
 
 [node name="OverUI" type="Control" parent="."]
@@ -808,27 +809,6 @@ offset_bottom = 50.0
 grow_horizontal = 2
 alignment = 1
 
-[node name="ArmourSlot" type="TextureButton" parent="EquipmentChestUI/NinePatchRect/HBoxContainer"]
-layout_mode = 2
-texture_normal = ExtResource("15_t7d3r")
-texture_hover = ExtResource("16_4hbq3")
-
-[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect/HBoxContainer/ArmourSlot"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -14.0
-offset_right = 14.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 4
-stretch_mode = 5
-
 [node name="MeleeSlot" type="TextureButton" parent="EquipmentChestUI/NinePatchRect/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("13_dbul4")
@@ -941,27 +921,6 @@ offset_bottom = 50.0
 grow_horizontal = 2
 scale = Vector2(0.9, 0.9)
 alignment = 1
-
-[node name="ArmourButton" type="TextureButton" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer"]
-layout_mode = 2
-texture_normal = ExtResource("15_t7d3r")
-texture_hover = ExtResource("16_4hbq3")
-
-[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer/ArmourButton"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -14.0
-offset_right = 14.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 4
-stretch_mode = 5
 
 [node name="MeleeWeaponButton" type="TextureButton" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer"]
 layout_mode = 2
@@ -1404,30 +1363,6 @@ offset_right = 840.0
 offset_bottom = 440.0
 scale = Vector2(3, 3)
 
-[node name="TextureButton3" type="TextureButton" parent="MainTab"]
-layout_mode = 1
-offset_right = 40.0
-offset_bottom = 40.0
-scale = Vector2(2, 2)
-texture_normal = ExtResource("15_t7d3r")
-texture_hover = ExtResource("16_4hbq3")
-
-[node name="TextureRect" type="TextureRect" parent="MainTab/TextureButton3"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -14.0
-offset_right = 14.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 4
-stretch_mode = 5
-
 [node name="HBoxContainer" type="HBoxContainer" parent="MainTab"]
 layout_mode = 1
 anchors_preset = 1
@@ -1689,12 +1624,12 @@ theme_override_font_sizes/font_size = 36
 material = SubResource("ShaderMaterial_gb36x")
 offset_right = 1920.0
 offset_bottom = 1080.0
+mouse_filter = 2
 texture = ExtResource("36_x18jd")
 
 [connection signal="timeout" from="OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HeatBeat" to="." method="HeartBeat"]
 [connection signal="pressed" from="InventoryUI/VBoxContainer/MainTabButton" to="." method="MainTabButtonPressed"]
 [connection signal="pressed" from="InventoryUI/VBoxContainer/InventoryTabButton" to="." method="InventoryTabButtonPressed"]
-[connection signal="pressed" from="EquipmentChestUI/NinePatchRect2/HBoxContainer/ArmourButton" to="." method="EquipmentChestArmourButtonPressed"]
 [connection signal="pressed" from="EquipmentChestUI/NinePatchRect2/HBoxContainer/MeleeWeaponButton" to="." method="EquipmentChestMeleeButtonPressed"]
 [connection signal="pressed" from="EquipmentChestUI/NinePatchRect2/HBoxContainer/RangeWeaponButton" to="." method="EquipmentChestRangeButtonPressed"]
 [connection signal="pressed" from="EquipmentChestUI/NinePatchRect2/HBoxContainer/MagicWeaponButton" to="." method="EquipmentChestMagicButtonPressed"]
