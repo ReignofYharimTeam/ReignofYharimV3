@@ -3,10 +3,10 @@ using System;
 
 public partial class EnemyHealthbar : TextureProgressBar
 {
-	private NPC parentNPC;
+	private Enemy parentNPC;
 	public override void _Ready()
 	{
-		parentNPC = GetNode<NPC>("..");
+		parentNPC = GetNode<Enemy>("..");
 		MaxValue = parentNPC.MaxHealth;
 		Value = parentNPC.health;
 	}

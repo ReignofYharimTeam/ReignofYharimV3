@@ -2,7 +2,7 @@ using Godot;
 using Godot.Collections;
 using System;
 
-public partial class NPC : CharacterBody2D
+public partial class Enemy : CharacterBody2D
 {
     [Export] public int MaxHealth = 100;
     [Export] public int ContactDamage = 2;

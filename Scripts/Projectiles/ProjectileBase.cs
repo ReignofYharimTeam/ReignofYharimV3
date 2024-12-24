@@ -35,7 +35,7 @@ public partial class ProjectileBase : Node2D
         return newProjectile;
     }
 
-    public static T SpawnEnemyProjectile<T>(PackedScene Projectile, Vector2 spawnPos, Vector2? LookAt = null, NPC Parent = null) where T : EnemyProjectile
+    public static T SpawnEnemyProjectile<T>(PackedScene Projectile, Vector2 spawnPos, Vector2? LookAt = null, Enemy Parent = null) where T : EnemyProjectile
     {
         T newProjectile = Projectile.Instantiate<T>();
         newProjectile.Position = spawnPos;

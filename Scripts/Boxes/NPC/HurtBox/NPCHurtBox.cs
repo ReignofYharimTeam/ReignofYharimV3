@@ -4,11 +4,11 @@ using System;
 
 public partial class NPCHurtBox : Area2D
 {
-	public NPC ParentNPC;
+	public Enemy ParentNPC;
 
 	public override void _Ready()
 	{
-		ParentNPC = GetParent<NPC>();
+		ParentNPC = GetParent<Enemy>();
 	}
 
 	public override void _PhysicsProcess(double delta)
