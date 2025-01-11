@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class GluttonBug : NPC
+public partial class GluttonBug : Enemy
 {
 	//Jay- I either refactor this for readablity, or edit it
 	//Jay- All comments added are my own thoughts, they are all subject to change and are not final.

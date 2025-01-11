@@ -2,7 +2,7 @@ using Godot;
 using System;
 
 public enum Interactions { Normal, Alternative }
-public enum EquipmentItemTypes { MeleeItem, RangeItem, MagicItem, AccessoryItem, ArmourItem }
+public enum EquipmentItemTypes { MeleeItem, RangeItem, MagicItem, AccessoryItem }
 
 public abstract partial class EquipmentItem : Resource
 {

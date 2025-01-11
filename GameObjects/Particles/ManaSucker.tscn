@@ -25,12 +25,14 @@ metadata/_snap_enabled = true
 radius = 16.0
 height = 96.0
 
-[node name="Sucker" type="Node2D" node_paths=PackedStringArray("particles")]
+[node name="Sucker" type="Node2D" node_paths=PackedStringArray("particles", "pullArea")]
 script = ExtResource("2_1n0m6")
 particles = NodePath("CPUParticles2D")
+pullArea = NodePath("Area2D")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="."]
 position = Vector2(88, 0)
+emitting = false
 amount = 300
 lifetime = 0.3
 fract_delta = false

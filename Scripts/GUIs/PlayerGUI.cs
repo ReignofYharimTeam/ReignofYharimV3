@@ -10,7 +10,6 @@ public enum CurrentOpenTab
 	InventoryTab_Ingredient,
 	InventoryTab_KeyItem,
 
-	EquipmentChestUI_Armour,
 	EquipmentChestUI_Melee,
 	EquipmentChestUI_Range,
 	EquipmentChestUI_Magic,
@@ -39,9 +38,6 @@ public partial class PlayerGUI : CanvasLayer
 	[Export] public PackedScene AccessorySlotBase;
 	[Export] public Texture2D selectedAccessorySlot;
 	[Export] public Texture2D unselectedAccessorySlot;
-
-	[Export] public Texture2D selectedArmourSlot;
-	[Export] public Texture2D unselectedArmourSlot;
 
 	[Export] public Texture2D selectedMeleeSlot;
 	[Export] public Texture2D unselectedMeleeSlot;
@@ -77,12 +73,10 @@ public partial class PlayerGUI : CanvasLayer
 	[Export] public Control AccessoryTabGridContainer;
 
 	[Export] public Control EquipmentChestUI;
-	[Export] public TextureButton EquipmentChestArmourSlot;
 	[Export] public TextureButton EquipmentChestMeleeSlot;
 	[Export] public TextureButton EquipmentChestRangeSlot;
 	[Export] public TextureButton EquipmentChestMagicSlot;
 	[Export] public GridContainer EquipmentChestAccessoryGrid;
-	[Export] public TextureButton EquipmentChestArmourButton;
 	[Export] public TextureButton EquipmentChestMeleeButton;
 	[Export] public TextureButton EquipmentChestRangeButton;
 	[Export] public TextureButton EquipmentChestMagicButton;
@@ -96,8 +90,10 @@ public partial class PlayerGUI : CanvasLayer
 	[Export] public AnimationPlayer FlashAnimator;
 
 	[Export] public PackedScene buffSlot;
+	[Export] public TextureRect HurtAndManaFlashOverlay;
+    [Export] public TextureRect DamagedShader;
 
-	public CurrentOpenTab CurrentTab = CurrentOpenTab.Closed;
+    public CurrentOpenTab CurrentTab = CurrentOpenTab.Closed;
 	public int CurrentlySelectedInvSlot = 0;
 
 	public bool Beat = false;
@@ -109,7 +105,12 @@ public partial class PlayerGUI : CanvasLayer
 	public bool equipmentChestOpened = false;
 	public bool equipmentChestAccessoryEquipping = false;
 
-	public List<ItemSlot> InventorySlots;
+    private ShaderMaterial OverlayShaderMaterial;
+	public float OverlayAlpha;
+    private ShaderMaterial DamagedShaderMaterial;
+    public float DamagedShaderMaterialValue;
+
+    public List<ItemSlot> InventorySlots;
 	public List<EquipmentSlot> EquipmentSlots;
 	public List<AccessorySlot> AccessorySlots;
 
@@ -126,7 +127,10 @@ public partial class PlayerGUI : CanvasLayer
 		EquipmentSlots = new List<EquipmentSlot>();
 		AccessorySlots = new List<AccessorySlot>();
 
-		foreach (var slot in InventoryTabGridContainer.GetChildren())
+		OverlayShaderMaterial = (ShaderMaterial)HurtAndManaFlashOverlay.Material;
+        DamagedShaderMaterial = (ShaderMaterial)DamagedShader.Material;
+
+        foreach (var slot in InventoryTabGridContainer.GetChildren())
 		{
 			InventorySlots.Add(slot.GetNode<ItemSlot>("."));
 		}
@@ -332,9 +336,6 @@ public partial class PlayerGUI : CanvasLayer
 			{
 				switch (CurrentTab)
 				{
-					case CurrentOpenTab.EquipmentChestUI_Melee:
-						EquipmentChestArmourButtonPressed();
-						break;
 					case CurrentOpenTab.EquipmentChestUI_Range:
 						EquipmentChestMeleeButtonPressed();
 						break;
@@ -350,9 +351,6 @@ public partial class PlayerGUI : CanvasLayer
 			{
 				switch (CurrentTab)
 				{
-					case CurrentOpenTab.EquipmentChestUI_Armour:
-						EquipmentChestMeleeButtonPressed();
-						break;
 					case CurrentOpenTab.EquipmentChestUI_Melee:
 						EquipmentChestRangeButtonPressed();
 						break;
@@ -373,10 +371,6 @@ public partial class PlayerGUI : CanvasLayer
 					{
 						switch (CurrentTab)
 						{
-							case CurrentOpenTab.EquipmentChestUI_Armour:
-								EquipmentChestArmourSlot.GetNode<TextureRect>("TextureRect").Texture = EquipmentSlots[CurrentlySelectedInvSlot].item.ItemSlotTexture;
-								GameManager.ArmourEquipped = GameManager.AvailableArmours[CurrentlySelectedInvSlot];
-								break;
 							case CurrentOpenTab.EquipmentChestUI_Melee:
 								EquipmentChestMeleeSlot.GetNode<TextureRect>("TextureRect").Texture = EquipmentSlots[CurrentlySelectedInvSlot].item.ItemSlotTexture;
 								if (GameManager.MeleeItemEquipped != null) GameManager.MeleeItemEquipped.onUnequip();
@@ -525,7 +519,13 @@ public partial class PlayerGUI : CanvasLayer
 				UnBeating = false;
 		}
 
-		material.SetShaderParameter("AlphaChannelMultiplier", HeartCrackVisibility);
+		OverlayAlpha = Mathf.MoveToward(OverlayAlpha, (1 - HealthPercentage) + HeartCrackVisibility * 2f, (float)delta * 8);
+
+		DamagedShaderMaterialValue = Mathf.MoveToward(DamagedShaderMaterialValue, 0, (float)delta * 4);
+
+        material.SetShaderParameter("AlphaChannelMultiplier", HeartCrackVisibility);
+		OverlayShaderMaterial.SetShaderParameter("AlphaChannelMultiplier", OverlayAlpha);
+		DamagedShaderMaterial.SetShaderParameter("fixedRange", DamagedShaderMaterialValue);
 	}
 
 
@@ -533,11 +533,10 @@ public partial class PlayerGUI : CanvasLayer
 	public void OpenEquipmentChestUI()
 	{
 		equipmentChestOpened = true;
-		EquipmentChestArmourButtonPressed();
+		EquipmentChestMeleeButtonPressed();
 		EquipmentChestUI.Show();
 		EquipmentChestDescriptionLabel.Show();
 
-		EquipmentChestArmourSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.ArmourEquipped != null ? GameManager.ArmourEquipped.ItemSlotTexture : null;
 		EquipmentChestMeleeSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.MeleeItemEquipped != null ? GameManager.MeleeItemEquipped.ItemSlotTexture : null;
 		EquipmentChestRangeSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.RangeItemEquipped != null ? GameManager.RangeItemEquipped.ItemSlotTexture : null;
 		EquipmentChestMagicSlot.GetNode<TextureRect>("TextureRect").Texture = GameManager.MagicItemEquipped != null ? GameManager.MagicItemEquipped.ItemSlotTexture : null;
@@ -564,63 +563,11 @@ public partial class PlayerGUI : CanvasLayer
 		}
 	}
 
-	private void EquipmentChestArmourButtonPressed()
-	{
-		CurrentlySelectedInvSlot = 0;
-		CurrentTab = CurrentOpenTab.EquipmentChestUI_Armour;
-
-		EquipmentChestArmourButton.TextureNormal = selectedArmourSlot;
-		EquipmentChestMeleeButton.TextureNormal = unselectedMeleeSlot;
-		EquipmentChestRangeButton.TextureNormal = unselectedRangeSlot;
-		EquipmentChestMagicButton.TextureNormal = unselectedMagicSlot;
-		EquipmentChestAccessoryButton.TextureNormal = unselectedAccessorySlot;
-
-		int requiredExtraInvSpace = EquipmentSlots.Count / ITEM_SLOT_ROW_NUM;
-
-		if (GameManager.AvailableArmours.Count / ITEM_SLOT_ROW_NUM > MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM)
-		{
-			requiredExtraInvSpace = Mathf.CeilToInt(GameManager.AvailableArmours.Count / ITEM_SLOT_ROW_NUM) - (MINIMUM_ITEM_SLOT / ITEM_SLOT_ROW_NUM);
-		}
-
-		if (requiredExtraInvSpace > EquipmentSlots.Count / ITEM_SLOT_ROW_NUM)
-		{
-			for (int i = 0; i < requiredExtraInvSpace * ITEM_SLOT_ROW_NUM; i++)
-			{
-				EquipmentSlot newSlot = EquipmentSlotBase.Instantiate<EquipmentSlot>();
-				EquipmentChestEquipmentSlotGrid.AddChild(newSlot);
-				EquipmentSlots.Add(newSlot);
-			}
-		}
-		else if (requiredExtraInvSpace < EquipmentSlots.Count / ITEM_SLOT_ROW_NUM)
-		{
-			for (int i = 0; i < ((requiredExtraInvSpace - (EquipmentSlots.Count / ITEM_SLOT_ROW_NUM)) * ITEM_SLOT_ROW_NUM); i++)
-			{
-				EquipmentSlots[EquipmentSlots.Count - 1].QueueFree();
-				EquipmentSlots.RemoveAt(EquipmentSlots.Count - 1);
-			}
-		}
-
-		for (int i = 0; i < EquipmentSlots.Count; i++)
-		{
-			EquipmentSlots[i].ItemImgContainer.Texture = null;
-			EquipmentSlots[i].item = null;
-			EquipmentSlots[i].slotNum = i;
-			EquipmentSlots[i].TextureNormal = unselectedSlotTex;
-		}
-
-		for (int i = 0; i < GameManager.AvailableArmours.Count; i++)
-		{
-			EquipmentSlots[i].ItemImgContainer.Texture = GameManager.AvailableArmours[i].ItemSlotTexture;
-			EquipmentSlots[i].item = GameManager.AvailableArmours[i];
-		}
-	}
-
 	private void EquipmentChestMeleeButtonPressed()
 	{
 		CurrentlySelectedInvSlot = 0;
 		CurrentTab = CurrentOpenTab.EquipmentChestUI_Melee;
 
-		EquipmentChestArmourButton.TextureNormal = unselectedArmourSlot;
 		EquipmentChestMeleeButton.TextureNormal = selectedMeleeSlot;
 		EquipmentChestRangeButton.TextureNormal = unselectedRangeSlot;
 		EquipmentChestMagicButton.TextureNormal = unselectedMagicSlot;
@@ -671,7 +618,6 @@ public partial class PlayerGUI : CanvasLayer
 		CurrentlySelectedInvSlot = 0;
 		CurrentTab = CurrentOpenTab.EquipmentChestUI_Range;
 
-		EquipmentChestArmourButton.TextureNormal = unselectedArmourSlot;
 		EquipmentChestMeleeButton.TextureNormal = unselectedMeleeSlot;
 		EquipmentChestRangeButton.TextureNormal = selectedRangeSlot;
 		EquipmentChestMagicButton.TextureNormal = unselectedMagicSlot;
@@ -722,7 +668,6 @@ public partial class PlayerGUI : CanvasLayer
 		CurrentlySelectedInvSlot = 0;
 		CurrentTab = CurrentOpenTab.EquipmentChestUI_Magic;
 
-		EquipmentChestArmourButton.TextureNormal = unselectedArmourSlot;
 		EquipmentChestMeleeButton.TextureNormal = unselectedMeleeSlot;
 		EquipmentChestRangeButton.TextureNormal = unselectedRangeSlot;
 		EquipmentChestMagicButton.TextureNormal = selectedMagicSlot;
@@ -773,7 +718,6 @@ public partial class PlayerGUI : CanvasLayer
 		CurrentlySelectedInvSlot = 0;
 		CurrentTab = CurrentOpenTab.EquipmentChestUI_Accessory;
 
-		EquipmentChestArmourButton.TextureNormal = unselectedArmourSlot;
 		EquipmentChestMeleeButton.TextureNormal = unselectedMeleeSlot;
 		EquipmentChestRangeButton.TextureNormal = unselectedRangeSlot;
 		EquipmentChestMagicButton.TextureNormal = unselectedMagicSlot;
@@ -1061,5 +1005,10 @@ public partial class PlayerGUI : CanvasLayer
 			Beat = true;
 			BeatCount = 0;
 		}
+		else if (HealthPercentage <= 0) 
+		{
+            Beat = true;
+            BeatCount = 0;
+        }
 	}
 }

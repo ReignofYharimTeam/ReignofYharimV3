@@ -3,12 +3,32 @@
   "WorkspaceRootPath": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\buffs\\systems\\buff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\buffs\\systems\\buff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\items\\equipmentitem\\accessorybases\\accessoryitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\equipmentitem\\accessorybases\\accessoryitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\buffs\\debuffs\\electrifieddebuff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\buffs\\debuffs\\electrifieddebuff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\playercode\\playerscript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\playercode\\playerscript.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\items\\equipmentitem\\weaponbases\\swords\\wulfrumsabre.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\equipmentitem\\weaponbases\\swords\\wulfrumsabre.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\projectiles\\friendlyprojectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\projectiles\\friendlyprojectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\projectiles\\enemyprojectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\projectiles\\enemyprojectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\projectiles\\projectilebase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\projectiles\\projectilebase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|c:\\users\\epicn\\documents\\github\\reignofyharim\\scripts\\items\\equipmentitem\\weaponbases\\weaponbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7DBA271-63C7-4712-AE53-E45E96EB4563}|ReignOfYharim.csproj|solutionrelative:scripts\\items\\equipmentitem\\weaponbases\\weaponbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,32 +38,97 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ElectrifiedDebuff.cs",
-              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Buffs\\Debuffs\\ElectrifiedDebuff.cs",
-              "RelativeDocumentMoniker": "Scripts\\Buffs\\Debuffs\\ElectrifiedDebuff.cs",
-              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Buffs\\Debuffs\\ElectrifiedDebuff.cs",
-              "RelativeToolTip": "Scripts\\Buffs\\Debuffs\\ElectrifiedDebuff.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAZAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "ProjectileBase.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Projectiles\\ProjectileBase.cs",
+              "RelativeDocumentMoniker": "Scripts\\Projectiles\\ProjectileBase.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Projectiles\\ProjectileBase.cs",
+              "RelativeToolTip": "Scripts\\Projectiles\\ProjectileBase.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAQwBsAAAA2AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-30T23:57:36.755Z",
+              "WhenOpened": "2024-12-17T01:59:21.962Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FriendlyProjectile.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Projectiles\\FriendlyProjectile.cs",
+              "RelativeDocumentMoniker": "Scripts\\Projectiles\\FriendlyProjectile.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Projectiles\\FriendlyProjectile.cs",
+              "RelativeToolTip": "Scripts\\Projectiles\\FriendlyProjectile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-12-17T01:59:21.293Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "EnemyProjectile.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Projectiles\\EnemyProjectile.cs",
+              "RelativeDocumentMoniker": "Scripts\\Projectiles\\EnemyProjectile.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Projectiles\\EnemyProjectile.cs",
+              "RelativeToolTip": "Scripts\\Projectiles\\EnemyProjectile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-12-17T01:59:20.21Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Buff.cs",
-              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Buffs\\Systems\\Buff.cs",
-              "RelativeDocumentMoniker": "Scripts\\Buffs\\Systems\\Buff.cs",
-              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Buffs\\Systems\\Buff.cs",
-              "RelativeToolTip": "Scripts\\Buffs\\Systems\\Buff.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
+              "Title": "AccessoryItem.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\AccessoryBases\\AccessoryItem.cs",
+              "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\AccessoryBases\\AccessoryItem.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\AccessoryBases\\AccessoryItem.cs",
+              "RelativeToolTip": "Scripts\\Items\\EquipmentItem\\AccessoryBases\\AccessoryItem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA9AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-10-30T23:56:40.194Z",
+              "WhenOpened": "2024-12-17T01:57:59.434Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "WeaponBase.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\WeaponBase.cs",
+              "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\WeaponBases\\WeaponBase.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\WeaponBase.cs",
+              "RelativeToolTip": "Scripts\\Items\\EquipmentItem\\WeaponBases\\WeaponBase.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-12-17T01:43:13.066Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PlayerScript.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\PlayerCode\\PlayerScript.cs",
+              "RelativeDocumentMoniker": "Scripts\\PlayerCode\\PlayerScript.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\PlayerCode\\PlayerScript.cs",
+              "RelativeToolTip": "Scripts\\PlayerCode\\PlayerScript.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAgwDYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-12-11T19:27:45.435Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "WulfrumSabre.cs",
+              "DocumentMoniker": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\WulfrumSabre.cs",
+              "RelativeDocumentMoniker": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\WulfrumSabre.cs",
+              "ToolTip": "C:\\Users\\epicn\\Documents\\Github\\ReignOfYharim\\Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\WulfrumSabre.cs",
+              "RelativeToolTip": "Scripts\\Items\\EquipmentItem\\WeaponBases\\Swords\\WulfrumSabre.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-12-17T01:43:10.228Z",
               "EditorCaption": ""
             }
           ]

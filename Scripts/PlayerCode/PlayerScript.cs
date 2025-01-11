@@ -20,7 +20,6 @@ public partial class PlayerScript : CharacterBody2D
 
 	[ExportCategory("Player Misc")]//Jay- for now this is classified as misc
 	[Export] public Node2D Hand;
-	[Export] public AudioStreamPlayer playerAudio;
 
 	private bool jumpBufferTicker = false;
 	public bool canFlip = true;
@@ -58,21 +57,32 @@ public partial class PlayerScript : CharacterBody2D
 
 	public bool invulnerable = false;
 	public bool meleeInvulnerablility = false;
+	public bool enemyHitInvul = false;
 
 	Sprite2D label;
 	Timer timer;
 	Timer jumpTimeTimer;
 
-	public void Damage(int damage) //Jay- Basic damage function, the parameter is the amount of damage taken.
+	private async void InvulTimeout()
+	{
+        await ToSignal(GetTree().CreateTimer(GameManager.PlayerIFrameTime, true, true, false), SceneTreeTimer.SignalName.Timeout);
+        enemyHitInvul = false;
+    }
+
+    public void Damage(int damage) //Jay- Basic damage function, the parameter is the amount of damage taken.
 	{//Jay- If the player isn't invulnerable and the player isn't in melee invulnerability, then play the player damage audio and take damage.
-		if (!invulnerable && !meleeInvulnerablility)
+		if (!invulnerable && !meleeInvulnerablility && !enemyHitInvul)
 		{
-			playerAudio.Play();
+			enemyHitInvul = true;
+
 			health = Mathf.FloorToInt(health - (damage * (1 / GameManager.manager.GENERIC_damageReductionMultiplierPercentage)));
+			GameManager.playerGUI.DamagedShaderMaterialValue = 1f;
 			if (health <= 0)
 			{
 				OnPlayerDeath();
 			}
+
+            InvulTimeout();
 		}
 	}
 

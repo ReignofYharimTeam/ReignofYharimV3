@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6ue7ydph8l53"
-path="res://.godot/imported/NormalMap.png-e009884c64279bf639317a3fca0c765b.ctex"
+uid="uid://c8vr547sk18d4"
+path="res://.godot/imported/P_Waist.png-9de37127d889bae7abe986cb7331cd9e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/PlayerTextures/NormalMap.png"
-dest_files=["res://.godot/imported/NormalMap.png-e009884c64279bf639317a3fca0c765b.ctex"]
+source_file="res://Assets/Textures/PlayerTextures/P_Waist.png"
+dest_files=["res://.godot/imported/P_Waist.png-9de37127d889bae7abe986cb7331cd9e.ctex"]
 
 [params]
 

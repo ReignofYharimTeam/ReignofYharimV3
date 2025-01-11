@@ -42,14 +42,12 @@ public partial class GameManager : Node2D
 
 	public static int MaximumAccessoriesAllowed = 2;
 
-	public static ArmourBase ArmourEquipped;
 	public static bool CanSwapItem = true;
 	public static MeleeItemBase MeleeItemEquipped;
 	public static RangeItemBase RangeItemEquipped;
 	public static MagicItemBase MagicItemEquipped;
 	public static List<AccessoryItem> EquippedAccessories;
 
-	public static List<ArmourBase> AvailableArmours;
 	public static List<AccessoryItem> AvailableAccessories;
 	public static List<MeleeItemBase> AvailableSwords;
 	public static List<RangeItemBase> AvailableRanges;
@@ -250,7 +248,6 @@ public partial class GameManager : Node2D
 		CurrentlySelectedHotbar = HotbarValues.Melee;
 		playerGUI.Hotbar.Texture = MeleeSelectedSlot;
 
-		AvailableArmours = new List<ArmourBase>();
 		AvailableSwords = new List<MeleeItemBase>();
 		AvailableRanges = new List<RangeItemBase>();
 		AvailableMagics = new List<MagicItemBase>();

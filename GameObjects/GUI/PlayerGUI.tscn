@@ -1,4 +1,4 @@
-[gd_scene load_steps=65 format=3 uid="uid://tk53bql4t0yb"]
+[gd_scene load_steps=75 format=3 uid="uid://tk53bql4t0yb"]
 
 [ext_resource type="Script" path="res://Scripts/GUIs/PlayerGUI.cs" id="1_6f0f7"]
 [ext_resource type="Texture2D" uid="uid://dgy103hcwuf2x" path="res://Assets/Textures/PlayerTextures/PlayerUI/InventoryBottom.png" id="2_b7efn"]
@@ -21,7 +21,9 @@
 [ext_resource type="Texture2D" uid="uid://bb5bqx4wbu0ux" path="res://Assets/Textures/UITextures/InventoryUI/InventoryTabUnselected.png" id="15_t7d3r"]
 [ext_resource type="Texture2D" uid="uid://bgrutycgls8i3" path="res://Assets/Textures/UITextures/InventoryUI/InventoryTabSelected.png" id="16_4hbq3"]
 [ext_resource type="PackedScene" uid="uid://cyrfwppgnebas" path="res://GameObjects/GUI/BuffSlot.tscn" id="17_um3m3"]
+[ext_resource type="Texture2D" uid="uid://ew3e08bader2" path="res://Assets/Textures/MiscTextures/FlashOverlay.png" id="18_lfey2"]
 [ext_resource type="Texture2D" uid="uid://dep2jk05msu0u" path="res://Assets/Textures/UITextures/InventoryUI/MaterialUnselected.png" id="18_ws22h"]
+[ext_resource type="Shader" path="res://Scripts/GUIs/HurtFlashShader.gdshader" id="18_y7x2l"]
 [ext_resource type="Texture2D" uid="uid://8onyyikacaow" path="res://Assets/Textures/UITextures/InventoryUI/MaterialSelected.png" id="19_cqpwb"]
 [ext_resource type="Texture2D" uid="uid://bgxid6oqesh08" path="res://Assets/Textures/UITextures/InventoryUI/IngredientUnselected.png" id="20_k4ykw"]
 [ext_resource type="Texture2D" uid="uid://4a5bkn7a8jld" path="res://Assets/Textures/ParticleTextures/BubbleParticle.png" id="20_mbg4e"]
@@ -39,6 +41,47 @@
 [ext_resource type="PackedScene" uid="uid://30nk043yhd44" path="res://GameObjects/GUI/AccessorySlot.tscn" id="32_ru82d"]
 [ext_resource type="Texture2D" uid="uid://c4w3pcnbq2o8" path="res://Assets/Textures/MiscTextures/Black.png" id="36_x18jd"]
 [ext_resource type="Texture2D" uid="uid://6bmu2h6i46m7" path="res://Assets/Textures/ItemTextures/MaterialTextures/WulfrumScrap.png" id="37_u26p8"]
+[ext_resource type="Shader" path="res://Scripts/GUIs/DamagedChromocast.gdshader" id="42_e8odo"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_q5xro"]
+noise_type = 4
+frequency = 0.05
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tglrw"]
+seamless = true
+noise = SubResource("FastNoiseLite_q5xro")
+
+[sub_resource type="Gradient" id="Gradient_yhixa"]
+colors = PackedColorArray(0, 0, 0, 1, 0.509286, 0.509286, 0.509286, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_igh1l"]
+noise_type = 3
+frequency = 0.0383
+fractal_type = 3
+fractal_octaves = 1
+fractal_lacunarity = 0.0
+fractal_gain = 0.0
+fractal_ping_pong_strength = -1.585
+domain_warp_enabled = true
+domain_warp_type = 2
+domain_warp_amplitude = 11.09
+domain_warp_frequency = 0.03
+domain_warp_fractal_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_77cu6"]
+width = 1920
+height = 1080
+seamless_blend_skirt = 1.0
+bump_strength = 0.0
+color_ramp = SubResource("Gradient_yhixa")
+noise = SubResource("FastNoiseLite_igh1l")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uw6e3"]
+shader = ExtResource("18_y7x2l")
+shader_parameter/AlphaChannelMultiplier = 0.0
+shader_parameter/uvSpeed = 0.05
+shader_parameter/Noise = SubResource("NoiseTexture2D_tglrw")
+shader_parameter/Spikes = SubResource("NoiseTexture2D_77cu6")
 
 [sub_resource type="Gradient" id="Gradient_ykrk5"]
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -326,7 +369,11 @@ font_size = 32
 outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 
-[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "MoneyPlayer", "moneyCounter", "Hotbar", "BuffSlots", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestArmourSlot", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestArmourButton", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel", "ItemNotifier", "ItemNotifierLabel", "Flash", "FlashAnimator")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gb36x"]
+shader = ExtResource("42_e8odo")
+shader_parameter/fixedRange = 0.0
+
+[node name="PlayerGUI" type="CanvasLayer" node_paths=PackedStringArray("OverMelee", "OverRange", "OverMagic", "HealthBar", "ManaBar", "HeartOverlay", "Heart", "HeartPlayer", "ManaPlayer", "MoneyPlayer", "moneyCounter", "Hotbar", "BuffSlots", "InventoryUI", "MainTab", "InventoryTab", "SideTabLabel", "TabLabel", "InventoryTabGridContainer", "AccessoryTabGridContainer", "EquipmentChestUI", "EquipmentChestMeleeSlot", "EquipmentChestRangeSlot", "EquipmentChestMagicSlot", "EquipmentChestAccessoryGrid", "EquipmentChestMeleeButton", "EquipmentChestRangeButton", "EquipmentChestMagicButton", "EquipmentChestAccessoryButton", "EquipmentChestEquipmentSlotGrid", "EquipmentChestDescriptionLabel", "ItemNotifier", "ItemNotifierLabel", "Flash", "FlashAnimator", "HurtAndManaFlashOverlay", "DamagedShader")]
 layer = 2
 script = ExtResource("1_6f0f7")
 OverMelee = NodePath("OverUI/MarginContainer/VBoxContainer2/Inventory/HotbarSelect/OverMelee")
@@ -339,8 +386,6 @@ unselectedSlotTex = ExtResource("4_yd4rg")
 AccessorySlotBase = ExtResource("32_ru82d")
 selectedAccessorySlot = ExtResource("31_e4cxl")
 unselectedAccessorySlot = ExtResource("30_kcb1g")
-selectedArmourSlot = ExtResource("16_4hbq3")
-unselectedArmourSlot = ExtResource("15_t7d3r")
 selectedMeleeSlot = ExtResource("14_e6u13")
 unselectedMeleeSlot = ExtResource("13_dbul4")
 selectedRangeSlot = ExtResource("27_ifpr3")
@@ -365,12 +410,10 @@ TabLabel = NodePath("TabLabel")
 InventoryTabGridContainer = NodePath("InventoryTab/ScrollContainer/InventoryTabGridContainer")
 AccessoryTabGridContainer = NodePath("MainTab/AccessoryGrid")
 EquipmentChestUI = NodePath("EquipmentChestUI")
-EquipmentChestArmourSlot = NodePath("EquipmentChestUI/NinePatchRect/HBoxContainer/ArmourSlot")
 EquipmentChestMeleeSlot = NodePath("EquipmentChestUI/NinePatchRect/HBoxContainer/MeleeSlot")
 EquipmentChestRangeSlot = NodePath("EquipmentChestUI/NinePatchRect/HBoxContainer/RangeSlot")
 EquipmentChestMagicSlot = NodePath("EquipmentChestUI/NinePatchRect/HBoxContainer/MagicSlot")
 EquipmentChestAccessoryGrid = NodePath("EquipmentChestUI/NinePatchRect/AccessoryGrid")
-EquipmentChestArmourButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContainer/ArmourButton")
 EquipmentChestMeleeButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContainer/MeleeWeaponButton")
 EquipmentChestRangeButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContainer/RangeWeaponButton")
 EquipmentChestMagicButton = NodePath("EquipmentChestUI/NinePatchRect2/HBoxContainer/MagicWeaponButton")
@@ -382,6 +425,16 @@ ItemNotifierLabel = NodePath("ItemNotifier/Label")
 Flash = NodePath("Flash")
 FlashAnimator = NodePath("Flash/Epilepsy")
 buffSlot = ExtResource("17_um3m3")
+HurtAndManaFlashOverlay = NodePath("HurtAndManaFlashOverlay")
+DamagedShader = NodePath("DamagedShader")
+
+[node name="HurtAndManaFlashOverlay" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_uw6e3")
+use_parent_material = true
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("18_lfey2")
 
 [node name="OverUI" type="Control" parent="."]
 layout_mode = 3
@@ -525,10 +578,9 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -25.0
-offset_top = -6.0
-offset_right = 5.0
-offset_bottom = 24.0
+offset_left = -17.0
+offset_right = 13.0
+offset_bottom = 30.0
 grow_horizontal = 0
 pivot_offset = Vector2(15, 15)
 size_flags_horizontal = 8
@@ -744,27 +796,6 @@ offset_bottom = 50.0
 grow_horizontal = 2
 alignment = 1
 
-[node name="ArmourSlot" type="TextureButton" parent="EquipmentChestUI/NinePatchRect/HBoxContainer"]
-layout_mode = 2
-texture_normal = ExtResource("15_t7d3r")
-texture_hover = ExtResource("16_4hbq3")
-
-[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect/HBoxContainer/ArmourSlot"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -14.0
-offset_right = 14.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 4
-stretch_mode = 5
-
 [node name="MeleeSlot" type="TextureButton" parent="EquipmentChestUI/NinePatchRect/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("13_dbul4")
@@ -877,27 +908,6 @@ offset_bottom = 50.0
 grow_horizontal = 2
 scale = Vector2(0.9, 0.9)
 alignment = 1
-
-[node name="ArmourButton" type="TextureButton" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer"]
-layout_mode = 2
-texture_normal = ExtResource("15_t7d3r")
-texture_hover = ExtResource("16_4hbq3")
-
-[node name="TextureRect" type="TextureRect" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer/ArmourButton"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -14.0
-offset_right = 14.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 4
-stretch_mode = 5
 
 [node name="MeleeWeaponButton" type="TextureButton" parent="EquipmentChestUI/NinePatchRect2/HBoxContainer"]
 layout_mode = 2
@@ -1340,30 +1350,6 @@ offset_right = 840.0
 offset_bottom = 440.0
 scale = Vector2(3, 3)
 
-[node name="TextureButton3" type="TextureButton" parent="MainTab"]
-layout_mode = 1
-offset_right = 40.0
-offset_bottom = 40.0
-scale = Vector2(2, 2)
-texture_normal = ExtResource("15_t7d3r")
-texture_hover = ExtResource("16_4hbq3")
-
-[node name="TextureRect" type="TextureRect" parent="MainTab/TextureButton3"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -14.0
-offset_top = -14.0
-offset_right = 14.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 4
-stretch_mode = 5
-
 [node name="HBoxContainer" type="HBoxContainer" parent="MainTab"]
 layout_mode = 1
 anchors_preset = 1
@@ -1621,10 +1607,16 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 36
 
+[node name="DamagedShader" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_gb36x")
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("36_x18jd")
+
 [connection signal="timeout" from="OverUI/MarginContainer/VBoxContainer/Health/HealthHeart/HeatBeat" to="." method="HeartBeat"]
 [connection signal="pressed" from="InventoryUI/VBoxContainer/MainTabButton" to="." method="MainTabButtonPressed"]
 [connection signal="pressed" from="InventoryUI/VBoxContainer/InventoryTabButton" to="." method="InventoryTabButtonPressed"]
-[connection signal="pressed" from="EquipmentChestUI/NinePatchRect2/HBoxContainer/ArmourButton" to="." method="EquipmentChestArmourButtonPressed"]
 [connection signal="pressed" from="EquipmentChestUI/NinePatchRect2/HBoxContainer/MeleeWeaponButton" to="." method="EquipmentChestMeleeButtonPressed"]
 [connection signal="pressed" from="EquipmentChestUI/NinePatchRect2/HBoxContainer/RangeWeaponButton" to="." method="EquipmentChestRangeButtonPressed"]
 [connection signal="pressed" from="EquipmentChestUI/NinePatchRect2/HBoxContainer/MagicWeaponButton" to="." method="EquipmentChestMagicButtonPressed"]

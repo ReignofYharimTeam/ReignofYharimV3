@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bapqq7m5l4jgt"
-path="res://.godot/imported/SpecularMap.png-4f0918650f98211ba2d41efc83e923a2.ctex"
+uid="uid://cgedqvprcudud"
+path="res://.godot/imported/P_Head.png-1a08f3b05a4ea1d93ee6d1b9ac2dec82.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/PlayerTextures/SpecularMap.png"
-dest_files=["res://.godot/imported/SpecularMap.png-4f0918650f98211ba2d41efc83e923a2.ctex"]
+source_file="res://Assets/Textures/PlayerTextures/P_Head.png"
+dest_files=["res://.godot/imported/P_Head.png-1a08f3b05a4ea1d93ee6d1b9ac2dec82.ctex"]
 
 [params]
 

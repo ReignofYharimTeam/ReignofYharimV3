@@ -3,10 +3,10 @@ using System;
 
 public partial class NPCHitBox : Area2D
 {
-	public NPC ParentNPC;
+	public Enemy ParentNPC;
 
 	public override void _Ready()
 	{
-		ParentNPC = GetParent<NPC>();
+		ParentNPC = GetParent<Enemy>();
 	}
 }

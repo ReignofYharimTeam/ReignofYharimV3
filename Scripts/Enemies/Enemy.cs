@@ -2,7 +2,7 @@ using Godot;
 using Godot.Collections;
 using System;
 
-public partial class NPC : CharacterBody2D
+public partial class Enemy : CharacterBody2D
 {
     [Export] public int MaxHealth = 100;
     [Export] public int ContactDamage = 2;
@@ -29,7 +29,6 @@ public partial class NPC : CharacterBody2D
     public bool isStunned = false;
 
     public bool iFrameImmune { get; private set; } = false;
-    public bool damageIFrame { get; private set; } = false;
 
     public virtual void AIStart() {/*...*/ }
     public virtual Vector2 AI(float DeltaTime, Vector2 velocity) { return velocity; }
@@ -90,11 +89,10 @@ public partial class NPC : CharacterBody2D
 
     public void DamagePlayer(float XKnockback, float YKnockback, float YKnockbackJumpUp, int damage, bool isContactDamage = true)
     {
-        if (CanDamage && !damageIFrame && !isStunned)
+        if (CanDamage && !isStunned)
         {
             if (isContactDamage == CanContactDamage)
             {
-                damageIFrame = true;
                 GameManager.playerScript.Damage(damage);
                 Vector2 knockback = (GameManager.playerScript.Position - Position).Normalized();
                 if (knockback.X >= 0) knockback.X = 1;
@@ -103,11 +101,6 @@ public partial class NPC : CharacterBody2D
                 GameManager.playerScript.Velocity = new Vector2(knockback.X * XKnockback, knockback.Y * YKnockback + YKnockbackJumpUp);
 
                 DamageDealt();
-
-                DoAfterPhysicsTime(GameManager.PlayerIFrameTime, () =>
-                {
-                    damageIFrame = false;
-                });
             }
         }
     }
