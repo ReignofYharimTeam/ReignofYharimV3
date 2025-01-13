@@ -416,15 +416,19 @@ position = Vector2(8462, -136)
 
 [node name="GluttonBug" parent="." instance=ExtResource("4_wpl8p")]
 position = Vector2(222, 35)
+script = null
 
 [node name="GluttonBug2" parent="." instance=ExtResource("4_wpl8p")]
 position = Vector2(2060, 178)
+script = null
 
 [node name="GluttonBug3" parent="." instance=ExtResource("4_wpl8p")]
 position = Vector2(6738, -159)
+script = null
 
 [node name="GluttonBug4" parent="." instance=ExtResource("4_wpl8p")]
 position = Vector2(8319, -890)
+script = null
 
 [node name="WoodCrate3" parent="." instance=ExtResource("6_kr74a")]
 position = Vector2(-1105, 84)

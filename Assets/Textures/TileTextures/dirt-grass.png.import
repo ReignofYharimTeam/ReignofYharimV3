@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvubbsli1awn6"
-path="res://.godot/imported/DirtSheetwrong.png-acd72a5b04d8c30bd1d3602744a27358.ctex"
+uid="uid://30bcbmfwpawc"
+path="res://.godot/imported/dirt-grass.png-ab8b86673cd7d86a3ff8248dd689af9b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/TileTextures/DirtSheetwrong.png"
-dest_files=["res://.godot/imported/DirtSheetwrong.png-acd72a5b04d8c30bd1d3602744a27358.ctex"]
+source_file="res://Assets/Textures/TileTextures/dirt-grass.png"
+dest_files=["res://.godot/imported/dirt-grass.png-ab8b86673cd7d86a3ff8248dd689af9b.ctex"]
 
 [params]
 
